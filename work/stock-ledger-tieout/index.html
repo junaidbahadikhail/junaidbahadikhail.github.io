@@ -36,7 +36,7 @@
   :root {
     --bg:#f5f1e7; --surface:#fff; --surface2:#faf8f3; --ink:#211d1a;
     --muted:#6b625a; --subtle:#948b81; --line:#e4ddd0; --line2:#cfc5b4;
-    --stop:#a8392f; --go:#2f6d4f; --amber:#db8a34;
+    --stop:#a8392f; --go:#2f6d4f; --amber:#0F7B6F;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
     color-scheme:light;
@@ -68,7 +68,7 @@
     padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;color:var(--muted);font-size:15px}
   .cta{display:inline-block;margin:12px 0;background:var(--amber);color:#fff;
     text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;font-size:15px}
-  .cta:hover{background:#b36b22}
+  .cta:hover{background:#0A6158}
   ol{padding-left:22px} li{margin-bottom:10px}
   code{font:400 13.5px var(--mono);background:var(--surface2);padding:2px 5px;
     border-radius:4px;border:1px solid var(--line)}
@@ -82,7 +82,16 @@
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
     font:400 12.5px var(--mono);color:var(--subtle)}
   a{color:var(--amber)}
-</style></head><body><div class="wrap">
+</style><style id="studio-skin">
+:root{color-scheme:light;--bg:#F4F2ED;--sand:#F4F2ED;--surface:#FFFFFF;--paper:#FFFFFF;--surface2:#FAF9F6;--ink:#16181A;
+--muted:#51565A;--subtle:#686D71;--line:#E1DED6;--line2:#C9C5BB;--amber:#0F7B6F;--amber-dark:#0A6158;--stop:#A8392F;--go:#2F6D4F}
+body{background:#F4F2ED;color:#16181A}
+h1{font-family:"Bahnschrift Condensed","Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1}
+a:not(.cta){color:#0F7B6F}
+.cta{background:#16181A;color:#fff}
+.cta:hover{background:#0F7B6F;color:#fff}
+</style>
+</head><body><div class="wrap">
 
 <header>
   <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a> &middot; Made by Claude, checked by Junaid</p>

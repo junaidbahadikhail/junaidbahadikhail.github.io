@@ -34,8 +34,8 @@
 </script>
 <style>
 :root{
-  --paper:#FFFFFF; --sand:#F5F1E7; --ink:#211D1A; --amber:#DB8A34;
-  --amber-dark:#B36B22; --line:#E2DBCB; --muted:#6B635B;
+  --paper:#FFFFFF; --sand:#F5F1E7; --ink:#211D1A; --amber:#0F7B6F;
+  --amber-dark:#0A6158; --line:#E2DBCB; --muted:#6B635B;
   --red:#C1666B; --green:#7A9E5C;
   --mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
   --sans:'IBM Plex Sans',ui-sans-serif,'Segoe UI',system-ui,sans-serif;
@@ -124,6 +124,17 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;
   header{padding-top:34px}
   .card .n{font-size:25px}
 }
+</style>
+<style id="studio-skin">
+:root{color-scheme:light;--bg:#F4F2ED;--sand:#F4F2ED;--surface:#FFFFFF;--paper:#FFFFFF;--surface2:#FAF9F6;--ink:#16181A;
+--muted:#51565A;--subtle:#686D71;--line:#E1DED6;--line2:#C9C5BB;--amber:#0F7B6F;--amber-dark:#0A6158;--stop:#A8392F;--go:#2F6D4F}
+body{background:#F4F2ED;color:#16181A}
+h1{font-family:"Bahnschrift Condensed","Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1}
+a:not(.cta){color:#0F7B6F}
+.prov.demo{background:var(--amber);color:#fff;border-color:var(--amber)}
+.prov.data{color:#fff}
+.cta{background:#16181A;color:#fff}
+.cta:hover{background:#0F7B6F;color:#fff}
 </style>
 </head><body><div class="wrap">
 
@@ -372,6 +383,14 @@ verifier. Python 3 standard library only: no pip installs, no API key, no paid
 service, and nothing on either of these pages is loaded from another host, so they
 open on a locked-down laptop that has never heard of this project.</p>
 
+<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#16181A;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
+  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Bahnschrift Condensed','Bahnschrift','Arial Narrow',sans-serif;text-transform:uppercase;color:#16181A">Need something like this?</p>
+  <p style="margin:0 0 18px;max-width:60ch;color:#44484C;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
+    <a href="../../contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0F7B6F;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
+    <a href="../../work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#16181A;text-decoration:none;font-weight:600">See all work</a>
+  </p>
+</aside>
 <footer>
   <p><strong>Provenance:</strong> self-built demonstration, published under a
   <code>demo</code> label. Synthetic outreach data; public Hacker News content. Not
