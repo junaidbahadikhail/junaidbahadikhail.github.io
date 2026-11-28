@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penguin: an offline ERP for a wholesale floor · Quillfield Studio</title>
+<meta name="description" content="Case study: Penguin, my own offline double-entry ERP at pilot stage. Billing, credit, recovery, day close and the ledger on one Windows PC. Test data only.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/penguin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Penguin: an offline ERP · Quillfield Studio">
+<meta property="og:description" content="Case study: Penguin, my own offline double-entry ERP at pilot stage. Billing, credit, recovery, day close and the ledger on one Windows PC. Test data only.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/penguin.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/penguin.html",
+  "name": "Penguin: an offline ERP for a wholesale floor",
+  "isPartOf": {
+    "@id": "https://junaidbahadikhail.github.io/#site"
+  },
+  "about": {
+    "@id": "https://junaidbahadikhail.github.io/#studio"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="index.html">Quillfield Studio<span>Remote, from Islamabad</span></a>
+    <nav aria-label="Main">
+      <a href="services.html">Services</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="video.html">Video</a>
+      <a href="shop.html">Shop</a>
+      <a href="resume.html">Resume</a>
+      <a class="cta" href="contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / <a href="work.html">Work</a> / Penguin</p>
+
+    <header class="cs-head">
+      <p class="code rise"><b>3100</b> Case study &middot; my own product</p>
+      <h1 class="rise d1">Penguin: an offline ERP for a wholesale floor</h1>
+      <p class="lede rise d2">Penguin is my own product, at pilot stage. It is built for the way a battery and electronics distributor in Pakistan works: billing at a counter, selling on credit to shops, sending collectors out to recover cash, and keeping stock in a warehouse and on a shop floor. It runs all of that on one Windows PC against a local PostgreSQL database, with no internet, no server and no network.</p>
+      <dl class="strip rise d3">
+        <div><dt>Latest release</dt><dd>0.5.3, production release signed off 14 Nov 2026</dd></div>
+        <div><dt>Built</dt><dd>25 Aug to 14 Nov 2026</dd></div>
+        <div><dt>Stack</dt><dd>Electron, React, TypeScript, PostgreSQL 16</dd></div>
+        <div><dt>Code</dt><dd>Private. Walkthrough on a call.</dd></div>
+      </dl>
+    </header>
+
+    <section class="prose" aria-labelledby="h-does">
+      <h2 id="h-does">What it does</h2>
+      <div class="body">
+        <ul>
+          <li><strong>Billing</strong> by barcode or search, for walk-in customers and for shops on credit. A sale that would push a shop past its credit limit is stopped, with the cash amount that would clear it.</li>
+          <li><strong>Serial numbers with warranty</strong> on every battery and charger, from stock intake to the invoice to a warranty claim sent back to the supplier.</li>
+          <li><strong>Stock</strong> in a warehouse and on a shop floor, with intake, transfers, customer returns and supplier returns.</li>
+          <li><strong>Recovery</strong> through collectors: what each collector took out, what came back, and the hand-over at the end of the day.</li>
+          <li><strong>Day close</strong>: each drawer counted against what the books expect. A difference needs a reason, and a closed day stays closed for billers and managers.</li>
+          <li><strong>A full double-entry ledger</strong> under every screen: day book, cash book, statements, aging, profit and loss, trial balance.</li>
+          <li><strong>Users</strong> with a role and a list of the screens each login may open.</li>
+          <li><strong>Silent thermal receipts</strong> through a small printing helper on the same PC.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-screens">
+      <h2 class="code" id="h-screens"><b>3110</b> Screens</h2>
+      <div class="gallery">
+        <figure class="shot wide">
+          <img src="img/penguin-00-dashboard.webp" width="1440" height="900" alt="Penguin dashboard: sales today, cash in hand, cash with the collector, receivables, a seven-day period panel and charts of sales and credit. Test data.">
+          <figcaption><b>Test data</b>The owner's day: sales, cash in hand, cash still with the collector, and what shops owe. The bar along the bottom compares total debits with total credits on every screen.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/penguin-02-billing-over-limit.webp" width="1440" height="900" loading="lazy" alt="Billing screen with a charger on the bill and a red notice that the sale would put the shop past its credit limit. Post invoice is disabled. Test data.">
+          <figcaption><b>Test data</b>A credit sale over the shop's limit. The invoice cannot be posted until more cash is taken or the limit is raised.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/penguin-05-dayclose-closed.webp" width="1440" height="900" loading="lazy" alt="Day close screen: sales and recovery drawers, expected against counted, a difference of minus 200 with its reason, and a Closed tag. Test data.">
+          <figcaption><b>Test data</b>Day close. Counted against expected for each drawer; the 200 short carries its reason, and the day is locked.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/penguin-08-trial-balance.webp" width="1440" height="900" loading="lazy" alt="Trial balance with account codes, account names, types, debits and credits, and a Debits equal credits tag. Test data.">
+          <figcaption><b>Test data</b>Trial balance straight from the ledger, with its own debits-equal-credits check.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/penguin-11-users-edit.webp" width="916" height="465" loading="lazy" alt="Edit login form for a recovery collector: role presets, name, role, and the screens this login may open. Test data.">
+          <figcaption><b>Test data</b>A login for a recovery collector, limited to the screens the job needs. A screen the role denies can never be granted.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <img src="img/penguin-12-versions.webp" width="776" height="141" loading="lazy" alt="Correction history for one invoice: versions 1 and 2 marked reversed with their reasons and reversal journal numbers, version 3 posted. Test data.">
+          <figcaption><b>Test data</b>A corrected bill keeps every earlier version. Each one is reversed by its own journal entry, with who changed it, when, and why.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="h-dec">
+      <h2 id="h-dec">Design decisions</h2>
+      <div class="body">
+        <ol class="decisions">
+          <li><div><h3>Money is whole paisa, never a float</h3><p>Every amount is stored as an integer count of paisa (rupees times 100). There is no floating point anywhere in the money path, so totals cannot drift by a fraction.</p></div></li>
+          <li><div><h3>The database keeps the books, not the screens</h3><p><span class="f" data-src="Penguin database migrations folder: 56 CREATE TRIGGER and 16 CREATE CONSTRAINT TRIGGER statements, counted 28 Nov 2026">72</span> database triggers (56 plain, 16 constraint) across <span class="f" data-src="Penguin database migrations folder: 49 numbered migration files">49</span> migrations. Among them are the checks that reject an unbalanced journal and the guards that refuse edits to posted entries, whatever the screen above them does.</p></div></li>
+          <li><div><h3>Correct by reversing, never by editing</h3><p>A mistake on a posted bill becomes a reversing entry plus a new version. The history stays readable, and the auditor's question "who changed this?" has an answer on screen.</p></div></li>
+          <li><div><h3>Offline first, ready to sync later</h3><p>Records carry the device they were made on, and their keys are generated on the PC, not by a server. Version 1 runs on one machine; a later sync has what it needs.</p></div></li>
+          <li><div><h3>Upgrades that cannot lose the books</h3><p>The latest update (049) was rehearsed on a synthetic book, ledger balanced before and after. Penguin backs up the database before any update and changes nothing if the backup fails.</p></div></li>
+          <li><div><h3>A trial, then a signed key</h3><p>A fresh install runs a trial; after that the shop enters a signed key, by the month or the year, tied to that computer. No account, no server.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-num">
+      <h2 class="code" id="h-num"><b>3120</b> The numbers</h2>
+      <table class="ledger">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td class="fig"><span class="f" data-src="Penguin git history (private repository)">251</span></td><td class="what">Commits, 25 Aug to 14 Nov 2026.</td><td class="src">Git history</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Penguin database migrations: CREATE TABLE statements">66</span></td><td class="what">Tables in the database schema.</td><td class="src">Database migrations</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Penguin release check log, 0.5.3 final commit, 14 Nov 2026">1,220</span></td><td class="what">Unit tests passing on the commit signed off for production, alongside 62 QA checks and 47 of 47 server checks.</td><td class="src">Release check log</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Penguin release check log, 0.5.3: full gates with UI checks 28/28 green">28 <small>/ 28</small></span></td><td class="what">Release gates green, including the screen checks, before production.</td><td class="src">Release check log</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Penguin gate ledger: 15 decisions, each recorded with approver, artifact, commit and time">15</span></td><td class="what">Sign-offs recorded in the gate ledger: intent, spec, plan, test promotion and production, each with the commit it covers.</td><td class="src">Gate ledger</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Penguin release check log, 0.5.3 speed probe: bill window opens in 10-340 ms">10&ndash;340 <small>ms</small></span></td><td class="what">Time for the bill window to open on 0.5.3.</td><td class="src">Speed probe, 14 Nov 2026</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="prose" aria-labelledby="h-time">
+      <h2 id="h-time">Releases</h2>
+      <div class="body">
+        <ol class="timeline">
+          <li><time>25 Aug 2026</time><span>First commit.</span></li>
+          <li><time>2 Nov 2026</time><span>0.4.0 release source committed with gates green. 0.4.1 adds the licence key at install.</span></li>
+          <li><time>9 Nov 2026</time><span>0.4.5 approved to production, bringing sorting on every list and Day Book filters.</span></li>
+          <li><time>13 Nov 2026</time><span>0.5.3 intent, spec and build plan signed off.</span></li>
+          <li class="on"><time>14 Nov 2026</time><span>28 of 28 release gates on the final commit. Production release signed off the same day.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <h2 class="code" id="h-role"><b>3130</b> My role</h2>
+        <blockquote>Built with AI coding agents (Claude, Codex) under my direction. I make the product decisions and every release decision.</blockquote>
+        <p>I set the accounting rules, decided what each screen must refuse and what the release checks had to prove, read the results, and signed off each release in the gate ledger. The code is private; I can walk through it on a call.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-lim">
+      <div class="limits">
+        <h2 id="h-lim">Limits I recorded</h2>
+        <ul>
+          <li>The latest update (049) was rehearsed on a synthetic book, not on a copy of the UAT book.</li>
+          <li>The installer is not code-signed yet, so Windows shows a warning on first run. Each installer ships with its SHA-256 so the file can be checked.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
+    <span>Screenshots from a 0.4.1 test build, made-up data.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> &middot; <span class="ok">BALANCED</span></span>
+</div>
+<script src="assets/ledger.js" defer></script>
+</body>
+</html>

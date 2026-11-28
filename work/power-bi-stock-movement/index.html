@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock roll-forward in Power BI&#x27;s shape: a worked demo · Quillfield Studio</title>
+<meta name="description" content="A stock roll-forward modelled as a Power BI star schema: opening, receipts, issues and adjustments by warehouse, checked by a second build. Synthetic data.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/power-bi-stock-movement/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Stock roll-forward in Power BI&#x27;s shape: a worked demo · Quillfield Studio">
+<meta property="og:description" content="A stock roll-forward modelled as a Power BI star schema: opening, receipts, issues and adjustments by warehouse, checked by a second build. Synthetic data.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/power-bi-stock-movement/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/work/power-bi-stock-movement/",
+  "name": "Stock roll-forward in Power BI's shape: a worked demo",
+  "isPartOf": {
+    "@id": "https://junaidbahadikhail.github.io/#site"
+  },
+  "about": {
+    "@id": "https://junaidbahadikhail.github.io/#studio"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg:#f5f1e7; --surface:#fff; --surface2:#faf8f3; --ink:#211d1a;
+    --muted:#6b625a; --subtle:#948b81; --line:#e4ddd0; --line2:#cfc5b4;
+    --stop:#a8392f; --go:#2f6d4f; --amber:#db8a34;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#16130f; --surface:#201c17; --surface2:#262119; --ink:#f2ece1;
+            --muted:#b3a998; --subtle:#8a8073; --line:#332c23; --line2:#453c30;
+            --stop:#e58575; --go:#6fbf92; color-scheme:dark; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+  header{padding:52px 0 30px;border-bottom:1px solid var(--line)}
+  h1{font:600 32px/1.2 var(--sans);margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:17px;margin:0}
+  .flag{display:inline-block;margin-top:18px;font:600 11px var(--mono);
+    text-transform:uppercase;letter-spacing:.08em;color:var(--amber);
+    border:1px solid var(--amber);border-radius:999px;padding:5px 13px}
+  h2{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;
+    color:var(--subtle);margin:44px 0 12px}
+  p{margin:0 0 16px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;margin:8px 0 4px}
+  @media(min-width:520px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+  .kpi .v{font:600 22px/1.15 var(--mono);letter-spacing:-.02em}
+  .kpi .l{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;
+    color:var(--subtle);margin-bottom:6px}
+  .kpi.go .v{color:var(--go)}
+  .callout{background:var(--surface2);border-left:3px solid var(--amber);
+    padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;color:var(--muted);font-size:15px}
+  .cta{display:inline-block;margin:12px 8px 12px 0;background:var(--amber);color:#fff;
+    text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;font-size:15px}
+  .cta:hover{background:#b36b22}
+  .cta.secondary{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+  .cta.secondary:hover{background:var(--surface2)}
+  ol,ul{padding-left:22px} li{margin-bottom:10px}
+  code{font:400 13.5px var(--mono);background:var(--surface2);padding:2px 5px;
+    border-radius:4px;border:1px solid var(--line)}
+  pre{background:var(--surface2);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6}
+  pre code{background:none;border:none;padding:0}
+  .sx{overflow-x:auto;margin:16px 0}
+  table{width:100%;min-width:480px;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font:600 10.5px var(--mono);text-transform:uppercase;
+    letter-spacing:.06em;color:var(--subtle);padding:9px 10px;
+    border-bottom:1px solid var(--line2);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    font:400 12.5px var(--mono);color:var(--subtle)}
+  a{color:var(--amber)}
+@media(max-width:519px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:19px;overflow-wrap:anywhere}}
+</style></head><body><div class="wrap">
+
+<header>
+  <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a> &middot; Made by Claude, checked by Junaid</p>
+  <h1>A stock movement roll-forward, in Power BI's own shape</h1>
+  <p class="lede">Opening, receipts, issues and adjustments rolling into a closing
+  quantity that a stock team and a finance team would both land on: modelled as a
+  Power BI star schema, verified in a second, independent implementation, and
+  rendered here as a report anyone can open without installing anything.</p>
+  <span class="flag">Synthetic dataset · four warehouses · self-built demonstration ·
+  not client work</span>
+</header>
+
+<h2>The result</h2>
+<div class="kpis">
+  <div class="kpi"><div class="l">Warehouses</div><div class="v">4</div></div>
+  <div class="kpi"><div class="l">Months</div><div class="v">18</div></div>
+  <div class="kpi go"><div class="l">Checks passed</div><div class="v">34 / 34</div></div>
+  <div class="kpi"><div class="l">Bidirectional relationships</div><div class="v">0</div></div>
+</div>
+
+<a class="cta" href="rollforward-report.html">Open the two-page report &rarr;</a>
+<a class="cta secondary" href="../stock-ledger-tieout/index.html">See the companion tie-out piece &rarr;</a>
+
+<h2>Why this exists</h2>
+<p><a href="../stock-ledger-tieout/index.html">A companion piece</a> already proved
+the method on the same kind of NAV/Business Central-shaped tables: plant faults at
+known figures, recover them by logic that never reads the answer, verify to the
+cent. Its own "honest limits" said plainly that it was SQL and HTML, not Power BI,
+which is the exact deliverable most buyers running this kind of stock question are
+actually asking for. This piece exists to close that specific gap: the same
+verification discipline, applied to a Power BI-shaped model instead of a database
+query.</p>
+
+<h2>The dataset</h2>
+<p>Eighteen months across four warehouses, 900 SKUs, ~45,000 item ledger entries. It uses the same generation method and the same random seed as the companion piece,
+extended by one warehouse and by the one movement type that dataset never had,
+stock adjustments. Every entry carries a signed quantity. It is positive for a receipt
+or a positive adjustment and negative for an issue or a negative adjustment, so a
+closing balance is just a running sum, the way a stock system actually keeps one.</p>
+
+<div class="callout"><strong>The decision, and the alternative rejected.</strong>
+Power BI Desktop is a GUI application. This was built in a non-interactive
+terminal with no Power BI Desktop installed and no way to script one, so
+hand-authoring a <code>.pbix</code> or a Power BI project file and calling it "the
+model" would have meant shipping a file nobody had opened, screenshotted
+or proved actually loads. The alternative was to write the real DAX for the five
+measures against a real star schema, then re-implement that same DAX logic a
+second time in plain Python and check the two against each other and against the
+SQL roll-forward, for every warehouse and every month. That is slower to build and less
+impressive to glance at, but it is a version that can be checked line by line. Every
+number in the report linked above passed that check before this page existed.</div>
+
+<h2>The model</h2>
+<p>One fact table at item-ledger-entry grain, four dimensions: Date, Item,
+Warehouse and Movement Type, each related to the fact in one direction only, dimension
+to fact. There are no bidirectional relationships anywhere in the model. There are five measures, and these three show the
+shape they would take in Power BI Desktop:</p>
+<pre><code>Receipts Stock Qty =
+CALCULATE ( SUM ( FactItemLedgerEntry[Quantity] ), FactItemLedgerEntry[EntryType] = "Purchase" )
+
+Closing Stock Qty =
+VAR PeriodEnd = MAX ( 'Date'[Date] )
+RETURN CALCULATE ( SUM ( FactItemLedgerEntry[Quantity] ),
+                    FILTER ( ALL ( 'Date' ), 'Date'[Date] &lt;= PeriodEnd ) )
+
+Opening Stock Qty =
+[Closing Stock Qty] - [Receipts Stock Qty] - [Issues Stock Qty] - [Adjustments Stock Qty]</code></pre>
+<p>The full five measures and the table-by-table model design are in the build files (private; walkthrough on a call). This is what would be pasted into Power BI Desktop; it has
+not been pasted into Power BI Desktop, for the reason above.</p>
+
+<h2>What the report shows</h2>
+<p>Two pages, matching the two things a stock-vs-finance argument actually needs.
+Page one puts all four warehouses side by side, one roll-forward per month, so
+"whose number is right" has a single visible answer. Page two drills from a
+closing-stock figure down to the individual item ledger entries that sum to it. It shows one worked warehouse-and-category example per warehouse, at item level, with the
+sum shown ticking against the figure above it.</p>
+
+<h2>How it was verified</h2>
+<p>The generator plants ground truth as it writes each entry: a running balance,
+kept the way a ledger keeper would keep one, never touched by the SQL or the DAX
+logic that gets checked against it. Two independent recoveries then have to agree
+with that ground truth and with each other: a SQL roll-forward using window
+functions over the raw entries, and a Python re-implementation of the DAX filter
+logic reading the same raw entries a second way. Thirty-four checks, each one
+independent: final closing quantity per warehouse, net adjustments per warehouse,
+continuity from one month's closing into the next month's opening, category-level
+detail under one warehouse, drill-through entries summing to the figure above them,
+and all five measures agreeing with the SQL for every one of the 72
+warehouse-months. <code>verify.py</code> was run against a deliberately broken
+version of the roll-forward during this build and it failed, as it should: a
+script that cannot fail proves nothing.</p>
+
+<h2>Honest limits</h2>
+<p>The dataset is synthetic and the adjustments were generated, not recovered from
+a real stock count: this demonstrates a method and a model design, not a client
+outcome. No <code>.pbix</code> file exists; see the decision above. The drill-through
+page shows one warehouse-and-category example per warehouse rather than every one
+of the 288 warehouse-category-month cells, to keep the page a reasonable size. The
+underlying view answers any of them. The reconciliation engine is SQLite, not
+Postgres like the companion piece, specifically so <code>verify.py</code> runs on any machine
+without a database server or a superuser password. The verifier and the build files are private, with a walkthrough on a call. The SQL
+itself would port to Postgres largely unchanged.</p>
+
+<footer>
+  Synthetic data. Reproducible from a fixed seed. No client information of any kind
+  appears in this piece, because none was used to build it.
+</footer>
+</div></body></html>

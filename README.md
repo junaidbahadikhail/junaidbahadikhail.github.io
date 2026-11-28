@@ -1,2 +1,0 @@
-# junaidbahadikhail.github.io
-Portfolio 

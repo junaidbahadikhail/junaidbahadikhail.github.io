@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the drift came from: stock ledger to GL tie-out · Quillfield Studio</title>
+<meta name="description" content="The variance report from the stock ledger to GL tie-out demo: total variance, four causes and every line classified. Synthetic data.">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg:#f5f1e7; --surface:#fff; --surface2:#faf8f3; --ink:#211d1a;
+    --muted:#6b625a; --subtle:#948b81; --line:#e4ddd0; --line2:#cfc5b4;
+    --stop:#a8392f; --go:#2f6d4f; --amber:#db8a34;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#16130f; --surface:#201c17; --surface2:#262119; --ink:#f2ece1;
+             --muted:#b3a998; --subtle:#8a8073; --line:#332c23; --line2:#453c30;
+             --stop:#e58575; --go:#6fbf92; color-scheme:dark; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px}
+  header{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+  h1{font:600 30px/1.2 var(--sans);margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);max-width:70ch;margin:0}
+  .flag{display:inline-block;margin-top:16px;font:600 11px var(--mono);
+    text-transform:uppercase;letter-spacing:.08em;color:var(--amber);
+    border:1px solid var(--amber);border-radius:999px;padding:4px 12px}
+  h2{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;
+    color:var(--subtle);margin:44px 0 14px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:24px;margin-bottom:20px}
+  .head{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .kpi{background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:18px}
+  .kpi .l{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--subtle)}
+  .kpi .v{font:600 25px/1.15 var(--mono);margin:8px 0 4px;letter-spacing:-.02em}
+  .kpi .m{font-size:12.5px;color:var(--muted)}
+  .kpi.stop .v{color:var(--stop)} .kpi.go .v{color:var(--go)}
+  .causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .cause{background:var(--surface2);border:1px solid var(--line);border-left:3px solid var(--stop);
+    border-radius:8px;padding:16px}
+  .cause .amt{font:600 20px var(--mono);color:var(--stop)}
+  .cause .nm{font-weight:600;margin:6px 0 6px;font-size:14px}
+  .cause p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .sx{overflow-x:auto}
+  table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font:600 10.5px var(--mono);text-transform:uppercase;
+    letter-spacing:.06em;color:var(--subtle);padding:9px 10px;
+    border-bottom:1px solid var(--line2);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+  td.big{font-weight:600} td.zero{color:var(--go)}
+  .note{background:var(--surface2);border-left:3px solid var(--amber);padding:14px 18px;
+    border-radius:0 8px 8px 0;font-size:13.5px;color:var(--muted);margin:16px 0}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    font:400 12px var(--mono);color:var(--subtle)}
+</style></head><body><div class="wrap">
+<p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="index.html">How this was built</a> &middot; <a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a></p>
+
+<header>
+  <h1>Where the drift came from</h1>
+  <p class="sub">Eighteen months of a three-warehouse food distributor, stock ledger
+  tied out against the general ledger, month by month and posting group by posting
+  group. Every dollar of variance is attributed to a named cause. The residual is zero.</p>
+  <span class="flag">Synthetic dataset · self-built demonstration</span>
+</header>
+
+<h2>The headline</h2>
+<div class="panel"><div class="head">
+  <div class="kpi stop"><div class="l">Total variance</div>
+    <div class="v">+$282,089.99</div>
+    <div class="m">General ledger minus stock ledger, all 18 months</div></div>
+  <div class="kpi go"><div class="l">Unexplained</div>
+    <div class="v">$0.00</div>
+    <div class="m">Every dollar lands in a named cause</div></div>
+  <div class="kpi"><div class="l">Worst month</div>
+    <div class="v">11</div>
+    <div class="m">+$172,253.33 in a single month</div></div>
+  <div class="kpi"><div class="l">Causes found</div>
+    <div class="v">4</div>
+    <div class="m">Three show as variance. One does not: see below.</div></div>
+</div></div>
+
+<h2>Variance by month</h2>
+<div class="panel"><svg viewBox="0 0 980 260" width="100%" role="img" aria-label="Monthly tie-out variance"><line x1="44" y1="175.8" x2="936" y2="175.8" stroke="#cfc5b4" stroke-width="1"/><rect x="52.9" y="168.0" width="31.7" height="7.9" fill="#a8392f" opacity=".85"><title>month 1: +$10,289.21</title></rect><rect x="102.5" y="168.2" width="31.7" height="7.6" fill="#a8392f" opacity=".85"><title>month 2: +$9,944.21</title></rect><rect x="152.0" y="167.4" width="31.7" height="8.4" fill="#a8392f" opacity=".85"><title>month 3: +$10,991.16</title></rect><rect x="201.6" y="135.8" width="31.7" height="40.0" fill="#a8392f" opacity=".85"><title>month 4: +$52,324.03</title></rect><rect x="251.1" y="166.9" width="31.7" height="8.9" fill="#a8392f" opacity=".85"><title>month 5: +$11,643.45</title></rect><rect x="300.7" y="168.0" width="31.7" height="7.8" fill="#a8392f" opacity=".85"><title>month 6: +$10,166.75</title></rect><rect x="350.3" y="76.5" width="31.7" height="99.3" fill="#a8392f" opacity=".85"><title>month 7: +$129,765.94</title></rect><rect x="399.8" y="168.9" width="31.7" height="7.0" fill="#a8392f" opacity=".85"><title>month 8: +$9,095.17</title></rect><rect x="449.4" y="143.8" width="31.7" height="32.0" fill="#a8392f" opacity=".85"><title>month 9: +$41,784.16</title></rect><rect x="498.9" y="167.8" width="31.7" height="8.0" fill="#a8392f" opacity=".85"><title>month 10: +$10,486.04</title></rect><rect x="548.5" y="44.0" width="31.7" height="131.8" fill="#a8392f" opacity=".85"><title>month 11: +$172,253.33</title></rect><rect x="598.0" y="175.8" width="31.7" height="31.3" fill="#2f6d4f" opacity=".85"><title>month 12: -$40,857.80</title></rect><rect x="647.6" y="175.8" width="31.7" height="29.5" fill="#2f6d4f" opacity=".85"><title>month 13: -$38,595.20</title></rect><rect x="697.1" y="126.8" width="31.7" height="49.0" fill="#a8392f" opacity=".85"><title>month 14: +$64,013.79</title></rect><rect x="746.7" y="175.8" width="31.7" height="30.7" fill="#2f6d4f" opacity=".85"><title>month 15: -$40,163.54</title></rect><rect x="796.3" y="175.8" width="31.7" height="40.2" fill="#2f6d4f" opacity=".85"><title>month 16: -$52,496.23</title></rect><rect x="845.8" y="175.8" width="31.7" height="32.7" fill="#2f6d4f" opacity=".85"><title>month 17: -$42,791.26</title></rect><rect x="895.4" y="175.8" width="31.7" height="27.4" fill="#2f6d4f" opacity=".85"><title>month 18: -$35,763.22</title></rect><text x="68.8" y="232" text-anchor="middle" font-size="10" fill="#948b81">1</text><text x="118.3" y="232" text-anchor="middle" font-size="10" fill="#948b81">2</text><text x="167.9" y="232" text-anchor="middle" font-size="10" fill="#948b81">3</text><text x="217.4" y="232" text-anchor="middle" font-size="10" fill="#948b81">4</text><text x="267.0" y="232" text-anchor="middle" font-size="10" fill="#948b81">5</text><text x="316.6" y="232" text-anchor="middle" font-size="10" fill="#948b81">6</text><text x="366.1" y="232" text-anchor="middle" font-size="10" fill="#948b81">7</text><text x="415.7" y="232" text-anchor="middle" font-size="10" fill="#948b81">8</text><text x="465.2" y="232" text-anchor="middle" font-size="10" fill="#948b81">9</text><text x="514.8" y="232" text-anchor="middle" font-size="10" fill="#948b81">10</text><text x="564.3" y="232" text-anchor="middle" font-size="10" fill="#948b81">11</text><text x="613.9" y="232" text-anchor="middle" font-size="10" fill="#948b81">12</text><text x="663.4" y="232" text-anchor="middle" font-size="10" fill="#948b81">13</text><text x="713.0" y="232" text-anchor="middle" font-size="10" fill="#948b81">14</text><text x="762.6" y="232" text-anchor="middle" font-size="10" fill="#948b81">15</text><text x="812.1" y="232" text-anchor="middle" font-size="10" fill="#948b81">16</text><text x="861.7" y="232" text-anchor="middle" font-size="10" fill="#948b81">17</text><text x="911.2" y="232" text-anchor="middle" font-size="10" fill="#948b81">18</text><text x="44" y="30" font-size="11" fill="#6b625a">variance by month, GL minus stock ledger</text></svg>
+  <div class="note">Drift is not a slow leak. It arrives in discrete events:
+  five manual journals, and a step change from month 11 when cost adjustments
+  stopped posting. That shape is the finding: a gradual divergence would point
+  at rounding or timing, and this does not.</div>
+</div>
+
+<h2>What caused it</h2>
+<div class="panel"><div class="causes"><div class="cause"><div class="amt">+$494,380.00</div><div class="nm">Manual journals into an inventory control account</div><p>G/L entries on account 1320 with no value entry behind them. Somebody forced a balance; the stock did not move.</p></div><div class="cause"><div class="amt">-$392,328.91</div><div class="nm">Cost adjustments that never reached the GL</div><p>Adjust Cost - Item Entries stopped completing. The value entries exist and the valuation report includes them; the ledger never heard.</p></div><div class="cause"><div class="amt">+$180,038.90</div><div class="nm">Freight charges never applied to the receipt</div><p>Item charges posted to the accounts but were never applied to the items, so stock valuation cannot see the landed cost.</p></div></div></div>
+
+<h2>The cause the tie-out cannot see</h2>
+<div class="panel">
+  <div class="sx"><table>
+    <thead><tr><th>category</th><th>expected group</th><th>actual group</th>
+      <th>from month</th><th>entries</th><th>displaced</th></tr></thead>
+    <tbody><tr><td>BEVERAGE</td><td>FOOD-BEV</td><td>FOOD-AMB</td><td class=n>6</td><td class=n>8,137</td><td class='n big'>$6,865,374.65</td></tr></tbody></table></div>
+  <div class="note"><strong>This is the one worth the fee.</strong> A mis-set
+  inventory posting group sends the value entry <em>and</em> the general ledger
+  posting to the same wrong control account. Both sides move together, so the
+  reconciliation is clean: while the beverage control account stops receiving
+  anything at all and ambient absorbs it. A tie-out that only subtracts would
+  sign this account off as correct.</div>
+</div>
+
+<h2>Every variance line, classified</h2>
+<div class="panel"><div class="sx"><table>
+  <thead><tr><th>month</th><th>posting group</th><th>stock ledger</th><th>general ledger</th>
+    <th>variance</th><th>manual journal</th><th>adj not posted</th><th>freight</th>
+    <th>unexplained</th></tr></thead>
+  <tbody><tr><td class=n>11</td><td>FOOD-AMB</td><td class=n>$1,055,771.13</td><td class=n>$1,243,915.70</td><td class='n big'>+$188,144.57</td><td class=n>+$214,000.00</td><td class=n>-$25,855.43</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>7</td><td>FOOD-AMB</td><td class=n>$978,770.69</td><td class=n>$1,099,660.69</td><td class='n big'>+$120,890.00</td><td class=n>+$120,890.00</td><td class=n>–</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>14</td><td>FOOD-AMB</td><td class=n>$984,513.81</td><td class=n>$1,059,423.92</td><td class='n big'>+$74,910.11</td><td class=n>+$87,745.00</td><td class=n>-$12,834.89</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>4</td><td>FOOD-AMB</td><td class=n>$516,180.69</td><td class=n>$557,415.69</td><td class='n big'>+$41,235.00</td><td class=n>+$41,235.00</td><td class=n>–</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>9</td><td>FOOD-AMB</td><td class=n>$1,000,770.07</td><td class=n>$1,031,280.07</td><td class='n big'>+$30,510.00</td><td class=n>+$30,510.00</td><td class=n>–</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>18</td><td>FOOD-AMB</td><td class=n>$1,147,585.02</td><td class=n>$1,117,379.23</td><td class='n big'>-$30,205.79</td><td class=n>–</td><td class=n>-$30,205.79</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>15</td><td>FOOD-AMB</td><td class=n>$1,096,654.94</td><td class=n>$1,067,224.35</td><td class='n big'>-$29,430.59</td><td class=n>–</td><td class=n>-$29,430.59</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>17</td><td>FOOD-AMB</td><td class=n>$1,072,695.62</td><td class=n>$1,046,272.85</td><td class='n big'>-$26,422.77</td><td class=n>–</td><td class=n>-$26,422.77</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>16</td><td>FOOD-AMB</td><td class=n>$1,056,119.01</td><td class=n>$1,030,128.12</td><td class='n big'>-$25,990.89</td><td class=n>–</td><td class=n>-$25,990.89</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>12</td><td>FOOD-AMB</td><td class=n>$1,100,212.91</td><td class=n>$1,075,558.90</td><td class='n big'>-$24,654.01</td><td class=n>–</td><td class=n>-$24,654.01</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>13</td><td>FOOD-AMB</td><td class=n>$1,071,228.25</td><td class=n>$1,048,302.19</td><td class='n big'>-$22,926.06</td><td class=n>–</td><td class=n>-$22,926.06</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>11</td><td>FOOD-FROZ</td><td class=n>$620,196.90</td><td class=n>$599,381.26</td><td class='n big'>-$20,815.64</td><td class=n>–</td><td class=n>-$20,815.64</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>16</td><td>FOOD-FROZ</td><td class=n>$686,870.99</td><td class=n>$670,847.72</td><td class='n big'>-$16,023.27</td><td class=n>–</td><td class=n>-$16,023.27</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>17</td><td>FOOD-FROZ</td><td class=n>$616,387.09</td><td class=n>$602,405.44</td><td class='n big'>-$13,981.65</td><td class=n>–</td><td class=n>-$13,981.65</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>15</td><td>FOOD-FROZ</td><td class=n>$519,495.51</td><td class=n>$505,733.62</td><td class='n big'>-$13,761.89</td><td class=n>–</td><td class=n>-$13,761.89</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>12</td><td>FOOD-FROZ</td><td class=n>$644,579.34</td><td class=n>$631,528.02</td><td class='n big'>-$13,051.32</td><td class=n>–</td><td class=n>-$13,051.32</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>5</td><td>FOOD-CHILL</td><td class=n>$631,994.52</td><td class=n>$643,637.97</td><td class='n big'>+$11,643.45</td><td class=n>–</td><td class=n>–</td><td class=n>+$11,643.45</td><td class='n zero'>$0.00</td></tr><tr><td class=n>9</td><td>FOOD-CHILL</td><td class=n>$587,462.11</td><td class=n>$598,736.27</td><td class='n big'>+$11,274.16</td><td class=n>–</td><td class=n>–</td><td class=n>+$11,274.16</td><td class='n zero'>$0.00</td></tr><tr><td class=n>4</td><td>FOOD-CHILL</td><td class=n>$599,278.07</td><td class=n>$610,367.10</td><td class='n big'>+$11,089.03</td><td class=n>–</td><td class=n>–</td><td class=n>+$11,089.03</td><td class='n zero'>$0.00</td></tr><tr><td class=n>3</td><td>FOOD-CHILL</td><td class=n>$599,571.87</td><td class=n>$610,563.03</td><td class='n big'>+$10,991.16</td><td class=n>–</td><td class=n>–</td><td class=n>+$10,991.16</td><td class='n zero'>$0.00</td></tr><tr><td class=n>10</td><td>FOOD-CHILL</td><td class=n>$529,069.52</td><td class=n>$539,555.56</td><td class='n big'>+$10,486.04</td><td class=n>–</td><td class=n>–</td><td class=n>+$10,486.04</td><td class='n zero'>$0.00</td></tr><tr><td class=n>16</td><td>FOOD-CHILL</td><td class=n>$554,350.18</td><td class=n>$543,868.11</td><td class='n big'>-$10,482.07</td><td class=n>–</td><td class=n>-$19,524.21</td><td class=n>+$9,042.14</td><td class='n zero'>$0.00</td></tr><tr><td class=n>18</td><td>FOOD-FROZ</td><td class=n>$571,211.95</td><td class=n>$560,776.48</td><td class='n big'>-$10,435.47</td><td class=n>–</td><td class=n>-$10,435.47</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>1</td><td>FOOD-CHILL</td><td class=n>$622,177.42</td><td class=n>$632,466.63</td><td class='n big'>+$10,289.21</td><td class=n>–</td><td class=n>–</td><td class=n>+$10,289.21</td><td class='n zero'>$0.00</td></tr><tr><td class=n>6</td><td>FOOD-CHILL</td><td class=n>$510,594.30</td><td class=n>$520,761.05</td><td class='n big'>+$10,166.75</td><td class=n>–</td><td class=n>–</td><td class=n>+$10,166.75</td><td class='n zero'>$0.00</td></tr><tr><td class=n>2</td><td>FOOD-CHILL</td><td class=n>$539,256.26</td><td class=n>$549,200.47</td><td class='n big'>+$9,944.21</td><td class=n>–</td><td class=n>–</td><td class=n>+$9,944.21</td><td class='n zero'>$0.00</td></tr><tr><td class=n>14</td><td>FOOD-FROZ</td><td class=n>$570,668.26</td><td class=n>$560,992.03</td><td class='n big'>-$9,676.23</td><td class=n>–</td><td class=n>-$9,676.23</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>13</td><td>FOOD-FROZ</td><td class=n>$532,309.55</td><td class=n>$523,126.42</td><td class='n big'>-$9,183.13</td><td class=n>–</td><td class=n>-$9,183.13</td><td class=n>–</td><td class='n zero'>$0.00</td></tr><tr><td class=n>8</td><td>FOOD-CHILL</td><td class=n>$581,250.95</td><td class=n>$590,346.12</td><td class='n big'>+$9,095.17</td><td class=n>–</td><td class=n>–</td><td class=n>+$9,095.17</td><td class='n zero'>$0.00</td></tr><tr><td class=n>7</td><td>FOOD-CHILL</td><td class=n>$508,553.57</td><td class=n>$517,429.51</td><td class='n big'>+$8,875.94</td><td class=n>–</td><td class=n>–</td><td class=n>+$8,875.94</td><td class='n zero'>$0.00</td></tr><tr><td class=n>13</td><td>FOOD-CHILL</td><td class=n>$497,707.52</td><td class=n>$491,221.51</td><td class='n big'>-$6,486.01</td><td class=n>–</td><td class=n>-$14,241.24</td><td class=n>+$7,755.23</td><td class='n zero'>$0.00</td></tr><tr><td class=n>11</td><td>FOOD-CHILL</td><td class=n>$605,710.84</td><td class=n>$610,635.24</td><td class='n big'>+$4,924.40</td><td class=n>–</td><td class=n>-$4,571.69</td><td class=n>+$9,496.09</td><td class='n zero'>$0.00</td></tr><tr><td class=n>18</td><td>FOOD-CHILL</td><td class=n>$556,075.69</td><td class=n>$560,953.73</td><td class='n big'>+$4,878.04</td><td class=n>–</td><td class=n>-$5,037.06</td><td class=n>+$9,915.10</td><td class='n zero'>$0.00</td></tr><tr><td class=n>12</td><td>FOOD-CHILL</td><td class=n>$535,135.24</td><td class=n>$531,982.77</td><td class='n big'>-$3,152.47</td><td class=n>–</td><td class=n>-$12,445.41</td><td class=n>+$9,292.94</td><td class='n zero'>$0.00</td></tr><tr><td class=n>15</td><td>FOOD-CHILL</td><td class=n>$604,040.40</td><td class=n>$607,069.34</td><td class='n big'>+$3,028.94</td><td class=n>–</td><td class=n>-$6,756.48</td><td class=n>+$9,785.42</td><td class='n zero'>$0.00</td></tr><tr><td class=n>17</td><td>FOOD-CHILL</td><td class=n>$670,574.56</td><td class=n>$668,187.72</td><td class='n big'>-$2,386.84</td><td class=n>–</td><td class=n>-$12,798.24</td><td class=n>+$10,411.40</td><td class='n zero'>$0.00</td></tr><tr><td class=n>14</td><td>FOOD-CHILL</td><td class=n>$561,272.31</td><td class=n>$560,052.22</td><td class='n big'>-$1,220.09</td><td class=n>–</td><td class=n>-$11,705.55</td><td class=n>+$10,485.46</td><td class='n zero'>$0.00</td></tr></tbody></table></div></div>
+
+<footer>
+  Generated 2026-09-06 from a synthetic dataset of
+  18 months. Reproducible with a fixed seed; the four causes are
+  planted at recorded figures and recovered by queries that never read them.
+  No external requests, no tracking, no fonts fetched.
+</footer>
+</div></body></html>

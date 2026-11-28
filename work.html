@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work: case studies and labelled samples · Quillfield Studio</title>
+<meta name="description" content="Case studies and demos: an offline ERP in production, a stock to GL tie-out, a Power BI roll-forward, an AI approval gate. Each says who made it and how.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Work · Quillfield Studio">
+<meta property="og:description" content="Real projects and labelled samples, each marked with who made it: Junaid, AI under his direction, or Claude checked by Junaid.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://junaidbahadikhail.github.io/work.html",
+  "name": "Work",
+  "isPartOf": {
+    "@id": "https://junaidbahadikhail.github.io/#site"
+  },
+  "about": {
+    "@id": "https://junaidbahadikhail.github.io/#studio"
+  }
+}
+</script>
+</head>
+<body class="nobar">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="index.html">Quillfield Studio<span>Remote, from Islamabad</span></a>
+    <nav aria-label="Main">
+      <a href="services.html">Services</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="video.html">Video</a>
+      <a href="shop.html">Shop</a>
+      <a href="resume.html">Resume</a>
+      <a class="cta" href="contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <header class="cs-head">
+      <p class="code rise"><b>3000</b> Work</p>
+      <h1 class="rise d1">Work, and who made it</h1>
+      <p class="lede rise d2">Every card carries one of three labels. Most of what is here was made with AI agents, so the label says how much of it I did and how much I checked. Nothing here is client work except where a page says so.</p>
+    </header>
+
+    <section aria-labelledby="h-all">
+      <h2 class="code" id="h-all">All projects</h2>
+      <div class="chips" role="group" aria-label="Filter by who made it" hidden>
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="junaid" aria-pressed="false">Made by Junaid</button>
+        <button class="chip" type="button" data-filter="ai" aria-pressed="false">Made with AI under Junaid's direction</button>
+        <button class="chip" type="button" data-filter="claude" aria-pressed="false">Made by Claude, checked by Junaid</button>
+      </div>
+      <p class="shown" aria-live="polite"></p>
+      <div class="grid work-grid">
+        <a class="card" href="penguin.html" data-maker="ai">
+          <span class="kind"><span>Case study</span><span>Test data only</span></span>
+          <span class="maker m-ai">Made with AI under Junaid's direction</span>
+          <span class="thumb"><img src="img/penguin-00-dashboard.webp" alt="Penguin dashboard: sales today, cash in hand, cash with the collector and receivables. Test data." width="1440" height="900"></span>
+          <h3>Penguin: an offline ERP</h3>
+          <p>My own product at pilot stage. Billing with credit limits, serials with warranty, recovery, day close and a full ledger, on one Windows PC.</p>
+          <span class="num">0.5.3, production release signed off 14 Nov 2026</span>
+        </a>
+
+        <a class="card" href="ops-system.html" data-maker="ai">
+          <span class="kind"><span>My own system</span><span>Private code</span></span>
+          <span class="maker m-ai">Made with AI under Junaid's direction</span>
+          <span class="thumb flow" aria-hidden="true"><div><i>01</i><s>Agent drafts</s></div><div><i>02</i><s>Reviewer: PASS</s></div><div><i>03</i><s>Queued with hash</s></div><div><i>04</i><s class="stop">I type: yes A-0007</s></div><div><i>05</i><s>One call, then closed</s></div></span>
+          <h3>An approval gate for AI agents</h3>
+          <p>Claude subagents draft work. None can send. One deny-by-default gate lets a call through only for an item I approved.</p>
+          <span class="num"><span class="f" data-src="Approval gate self-test, 27 Nov 2026">92 / 92</span> gate tests passing</span>
+        </a>
+
+        <a class="card" href="work/stock-ledger-tieout/" data-maker="claude">
+          <span class="kind"><span>Demo</span><span>Synthetic data</span></span>
+          <span class="maker m-claude">Made by Claude, checked by Junaid</span>
+          <span class="thumb"><img src="img/tieout.webp" alt="Tie-out report showing total variance, unexplained amount and four causes." width="1440" height="1800" loading="lazy"></span>
+          <h3>Stock ledger to GL tie-out</h3>
+          <p>Eighteen months and three warehouses of NAV-shaped tables. Every dollar of variance traced to a named cause.</p>
+          <span class="num">Unexplained $0.00</span>
+        </a>
+
+        <a class="card" href="work/power-bi-stock-movement/" data-maker="claude">
+          <span class="kind"><span>Demo</span><span>Synthetic data</span></span>
+          <span class="maker m-claude">Made by Claude, checked by Junaid</span>
+          <span class="thumb"><img src="img/rollforward.webp" alt="Stock roll-forward report: opening, receipts, issues, adjustments and closing by warehouse." width="1440" height="1800" loading="lazy"></span>
+          <h3>Stock roll-forward, in Power BI's shape</h3>
+          <p>Opening, receipts, issues and adjustments rolling into a closing quantity that stock and finance both land on.</p>
+          <span class="num">34 / 34 checks passed</span>
+        </a>
+
+        <a class="card" href="work/follow-up-tracker-claude/" data-maker="claude">
+          <span class="kind"><span>Demo</span><span>Synthetic + public data</span></span>
+          <span class="maker m-claude">Made by Claude, checked by Junaid</span>
+          <span class="thumb"><img src="img/followup.webp" alt="Follow-up tracker page listing outreach records, matched posts and overdue follow-ups." width="1440" height="1800" loading="lazy"></span>
+          <h3>Follow-up tracker</h3>
+          <p>Outbound record, detected post, matched pair, scheduled snapshots and an overdue rule on one page. Posts and scores are public Hacker News data.</p>
+          <span class="num">40 synthetic records</span>
+        </a>
+
+        <a class="card" href="work/window-door-assistant/" data-maker="ai">
+          <span class="kind"><span>Self-built MVP</span><span>Sample data</span></span>
+          <span class="maker m-ai">Made with AI under Junaid's direction</span>
+          <span class="thumb"><img src="img/windowdoor.webp" alt="Window and door sales assistant: new enquiries, surveys today, quotes to chase and the day's tasks. Sample data." width="1440" height="1000" loading="lazy"></span>
+          <h3>Window and door sales assistant</h3>
+          <p>What a sales team sees each morning: enquiries sorted and answered, quick quotes from opening sizes, and follow-ups that do not slip.</p>
+          <span class="num">Sample data, prices illustrative</span>
+        </a>
+
+        <a class="card" href="work/topline-mvp/" data-maker="ai">
+          <span class="kind"><span>Self-built MVP</span><span>Not client work</span></span>
+          <span class="maker m-ai">Made with AI under Junaid's direction</span>
+          <span class="thumb"><img src="img/topline.webp" alt="Topline Academy home page: an online classroom for AI and tech students, with its MVP feature list." width="1440" height="1000" loading="lazy"></span>
+          <h3>Topline Academy</h3>
+          <p>An online classroom for AI and tech students in Pakistan: live and recorded classes, manual payment approval and dashboards per role.</p>
+          <span class="num">Self-built MVP</span>
+        </a>
+
+        <a class="card" href="work/seo-plan/" data-maker="claude">
+          <span class="kind"><span>Sample</span><span>Marketing and SEO</span></span>
+          <span class="maker m-claude">Made by Claude, checked by Junaid</span>
+          <span class="thumb text"><b>20 findings</b><span>Audit of our own 9 pages, keywords, a 30-day plan. No traffic data exists and none is claimed.</span></span>
+          <h3>An SEO plan that starts with our own pages</h3>
+          <p>An audit quoting the current value of each tag, keywords with their origin, and a 30-day plan.</p>
+          <span class="num">Sample</span>
+        </a>
+
+        <a class="card" href="work/brand-kit-cafe/" data-maker="claude">
+          <span class="kind"><span>Concept</span><span>Made-up business</span></span>
+          <span class="maker m-claude">Made by Claude, checked by Junaid</span>
+          <span class="thumb logo"><img src="work/brand-kit-cafe/logo.svg" alt="Kasni Coffee House logo: a lilac chicory flower in a plum circle with the word KASNI." width="1200" height="400" loading="lazy"></span>
+          <h3>Kasni Coffee House brand kit</h3>
+          <p>Logo, palette, type, three Instagram posts and two thumbnails for a cafe that does not exist.</p>
+          <span class="num">Concept</span>
+        </a>
+
+        <a class="card" href="video.html" data-maker="claude">
+          <span class="kind"><span>Video</span><span>No voice, own music</span></span>
+          <span class="maker m-claude">Made by Claude, checked by Junaid</span>
+          <span class="thumb"><img src="work/showreel/poster.jpg" alt="Poster frame of the Quillfield Studio showreel." width="1280" height="720" loading="lazy"></span>
+          <h3>Studio showreel</h3>
+          <p>Fifty-two seconds cut from five of my explainer Shorts, on the beat, with original music.</p>
+          <span class="num">52 seconds</span>
+        </a>
+
+        <a class="card" href="resume.html" data-maker="junaid">
+          <span class="kind"><span>Career</span><span>From my CV</span></span>
+          <span class="maker m-junaid">Made by Junaid</span>
+          <span class="thumb text"><b>Oracle R12</b><span>Six modules, 2021 to 2023, then B2B ERP platforms for enterprise accounts, 2023 to 2025.</span></span>
+          <h3>Enterprise ERP support and reporting</h3>
+          <p>Oracle E-Business Suite R12 support across six modules, then ERP-integrated platforms for enterprise accounts. Dates and duties are in the resume.</p>
+          <span class="num">Employment, as stated in my resume</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
+    <span>No cookies, no trackers, no web fonts.</span>
+  </div>
+</footer>
+
+<script src="assets/ledger.js" defer></script>
+</body>
+</html>

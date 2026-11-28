@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasni Coffee House brand kit (concept) | Quillfield Studio</title>
+<meta name="description" content="A brand kit sample for a made-up café in Lahore: logo, palette, type, three Instagram posts and two YouTube thumbnails. Concept, made-up business.">
+<style>
+  :root {
+    --plum: #3A2240; --lilac: #C3AEE6; --milk: #FBF6EE; --haldi: #F2C14E; --neem: #2F6A4F; --roast: #1F1422;
+    --plum-mid: #7A5A8A;
+    --head: "Young Serif", Georgia, serif;
+    --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--milk); color: var(--roast); font: 400 17px/1.55 var(--body); }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--plum); text-decoration-color: var(--haldi); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+  /* concept strip */
+  .concept { background: var(--haldi); color: var(--plum); font: 800 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: 11px 16px; }
+
+  /* hero */
+  .hero { background: var(--plum); color: var(--milk); position: relative; overflow: hidden;
+          background-image: radial-gradient(rgba(195,174,230,.22) 2px, transparent 2.4px); background-size: 22px 22px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; padding-top: clamp(48px, 8vw, 104px); padding-bottom: clamp(48px, 8vw, 104px); }
+  .crumb { font: 600 13px/1.7 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--lilac); margin: 0 0 24px; }
+  .crumb a { color: var(--lilac); }
+  .hero h1 { font: 400 clamp(2.4rem, 5.6vw, 4.6rem)/1.02 var(--head); margin: 0 0 22px; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--haldi); }
+  .hero p.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--lilac); max-width: 46ch; margin: 0 0 28px; }
+  .made { display: inline-block; border: 2px solid var(--lilac); border-radius: 999px; padding: 9px 18px; font: 600 14px/1.2 var(--body); color: var(--milk); }
+  .hero-logo { background: var(--milk); border-radius: 28px; padding: clamp(18px, 3vw, 34px); box-shadow: 14px 14px 0 var(--lilac); transform: rotate(-1.5deg); }
+
+  section { padding: clamp(64px, 9vw, 112px) 0 0; }
+  .label { display: flex; align-items: center; gap: 14px; font: 800 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--neem); margin: 0 0 18px; }
+  .label svg { width: 26px; height: 26px; flex: none; }
+  h2 { font: 400 clamp(1.9rem, 3.6vw, 2.9rem)/1.08 var(--head); color: var(--plum); margin: 0 0 18px; max-width: 22ch; }
+  .intro { max-width: 62ch; color: #4b3a50; margin: 0 0 36px; }
+
+  /* logo */
+  .logos { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  .tile { border-radius: 22px; padding: clamp(20px, 3vw, 36px); display: flex; align-items: center; justify-content: center; }
+  .tile.light { background: #fff; border: 2px solid var(--lilac); }
+  .tile.dark { background: var(--plum); }
+  .tile figcaption, .cap { font: 600 13px/1.4 var(--body); color: #5b4a60; margin-top: 10px; }
+  figure { margin: 0; min-width: 0; }
+  .tile img { width: 100%; min-width: 0; }
+  .hero .wrap > *, .logos > *, .type > *, .posts > *, .thumbs > *, .why > * { min-width: 0; }
+
+  /* palette */
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .sw { border-radius: 18px; min-height: 230px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; border: 2px solid rgba(58,34,64,.12); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .sw:hover { transform: translateY(-6px) rotate(-1deg); }
+  .sw b { font: 400 1.15rem/1.15 var(--head); display: block; margin-bottom: 4px; }
+  .sw code { font: 600 13px/1.3 ui-monospace, Consolas, monospace; }
+  .sw small { display: block; margin-top: 8px; opacity: .85; line-height: 1.35; }
+  .contrast { margin-top: 22px; width: 100%; border-collapse: collapse; font-size: 15px; }
+  .contrast th, .contrast td { text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(58,34,64,.15); }
+  .contrast th { font: 800 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--neem); }
+  .contrast td.r { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-block; padding: 3px 10px; border-radius: 6px; font-weight: 800; }
+
+  /* type */
+  .type { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .spec { background: #fff; border-radius: 22px; padding: 26px; border: 2px solid var(--lilac); }
+  .spec .big { font-size: 4.2rem; line-height: 1; color: var(--plum); margin: 6px 0 14px; }
+  .spec .ys { font-family: var(--head); }
+  .spec .ft { font-family: var(--body); font-weight: 800; }
+  .spec h3 { font: 800 13px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--neem); margin: 0; }
+  .spec p { margin: 0 0 8px; font-size: 15px; color: #4b3a50; }
+  .spec .lic { font-size: 13px; color: var(--neem); font-weight: 600; }
+
+  /* posts */
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .posts img, .thumbs img { border-radius: 14px; box-shadow: 0 1px 0 rgba(58,34,64,.08), 10px 10px 0 var(--lilac); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+  .posts figure:hover img, .thumbs figure:hover img { transform: translate(-3px, -3px); box-shadow: 0 1px 0 rgba(58,34,64,.08), 14px 14px 0 var(--haldi); }
+  .posts figure:nth-child(2) { margin-top: 48px; }
+  .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .posts .cap, .thumbs .cap { margin-top: 18px; }
+
+  /* reasoning */
+  .why { background: var(--plum); color: var(--milk); border-radius: 30px; padding: clamp(28px, 5vw, 60px); display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 4vw, 56px); }
+  .why h2 { color: var(--milk); }
+  .why .label { color: var(--haldi); }
+  .why ol { list-style: none; margin: 0; padding: 0; counter-reset: w; }
+  .why li { counter-increment: w; display: grid; grid-template-columns: 44px 1fr; padding: 13px 0; border-top: 1px solid rgba(195,174,230,.3); color: var(--lilac); }
+  .why li::before { content: counter(w); font: 400 1.3rem/1.2 var(--head); color: var(--haldi); }
+
+  .check { max-width: 70ch; }
+  .check li { margin-bottom: 8px; color: #4b3a50; }
+
+  footer { margin-top: clamp(72px, 10vw, 120px); background: var(--plum); color: var(--lilac); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; }
+  footer b { color: var(--milk); }
+  footer a { color: var(--milk); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { opacity: 0; transform: translateY(16px); animation: rise .8s cubic-bezier(.2,.8,.2,1) forwards; }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .22s; } .d3 { animation-delay: .36s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+  @media (max-width: 900px) {
+    .hero .wrap, .logos, .why { grid-template-columns: 1fr; }
+    .swatches { grid-template-columns: repeat(3, 1fr); }
+    .type { grid-template-columns: 1fr; }
+    .posts { grid-template-columns: 1fr 1fr; }
+    .posts figure:nth-child(2) { margin-top: 0; }
+  }
+  @media (max-width: 600px) {
+    .swatches { grid-template-columns: 1fr 1fr; }
+    .sw { min-height: 150px; }
+    .posts, .thumbs { grid-template-columns: 1fr; }
+    .contrast { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="concept">Concept, made-up business. Made by Claude, checked by Junaid.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="crumb rise"><a href="../../index.html">Quillfield Studio</a> / Work / Design and branding</p>
+      <h1 class="rise d1">A brand kit for <span>Kasni</span>, a made-up coffee house in Lahore.</h1>
+      <p class="lede rise d2">Logo, palette, type, three Instagram posts and two YouTube thumbnails, all drawn as SVG. The café does not exist. The kit shows how we would brand one.</p>
+      <span class="made rise d3">Concept, made-up business. Made by Claude, checked by Junaid.</span>
+    </div>
+    <div class="hero-logo rise d2">
+      <img src="logo.svg" width="1200" height="400" alt="Kasni Coffee House logo: a lilac chicory flower in a plum circle, next to the word KASNI in rounded plum capitals and the line Coffee House, Lahore in green.">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="logo" aria-labelledby="h-logo">
+    <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#3A2240"/><circle r="30" fill="#F2C14E"/></svg>01 Logo</p>
+    <h2 id="h-logo">A chicory flower, because kasni means chicory.</h2>
+    <p class="intro">Kasni is the Urdu word for chicory, the root that gets roasted and brewed like coffee, and for the lilac colour of its flower. The mark is that flower with notched petals, in a plum disc. The word is drawn as plain round capitals so it reads on a cup sleeve as well as a shop sign.</p>
+    <div class="logos">
+      <figure>
+        <div class="tile dark"><img src="src/logo-reversed.svg" width="1200" height="400" alt="Reversed logo on plum: lilac flower, KASNI in milk white, tagline in yellow."></div>
+        <figcaption>Lockup, reversed on Kasni Plum. Files: logo.svg (light), src/logo-reversed.svg (dark).</figcaption>
+      </figure>
+      <figure>
+        <div class="tile light"><img src="logo-mark.svg" width="512" height="512" alt="The logo mark alone: a lilac chicory flower with a yellow centre inside a plum circle." style="max-width:240px"></div>
+        <figcaption>Mark alone, for app icons, stamps and cup lids. File: logo-mark.svg.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="palette" aria-labelledby="h-palette">
+    <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#C3AEE6"/><circle r="30" fill="#3A2240"/></svg>02 Palette</p>
+    <h2 id="h-palette">Six colours, one accent.</h2>
+    <p class="intro">Plum and lilac come from the flower, Doodh is milk, Haldi is turmeric, Neem is leaf green. Every ratio below was computed with the WCAG 2 formula, not guessed. Full table in palette.md.</p>
+    <div class="swatches">
+      <div class="sw" style="background:#3A2240;color:#FBF6EE"><b>Kasni Plum</b><code>#3A2240</code><small>Main ground and text</small></div>
+      <div class="sw" style="background:#C3AEE6;color:#3A2240"><b>Kasni Lilac</b><code>#C3AEE6</code><small>The flower, second ground</small></div>
+      <div class="sw" style="background:#FBF6EE;color:#3A2240"><b>Doodh</b><code>#FBF6EE</code><small>Light ground</small></div>
+      <div class="sw" style="background:#F2C14E;color:#3A2240"><b>Haldi</b><code>#F2C14E</code><small>The one accent</small></div>
+      <div class="sw" style="background:#2F6A4F;color:#FBF6EE"><b>Neem</b><code>#2F6A4F</code><small>Leaves, small notes</small></div>
+      <div class="sw" style="background:#1F1422;color:#FBF6EE"><b>Roast</b><code>#1F1422</code><small>Long body text</small></div>
+    </div>
+    <table class="contrast">
+      <caption class="cap" style="text-align:left;caption-side:bottom">AA needs 4.5 for body text, 3.0 for large text. Pairs that fail are used for decoration only.</caption>
+      <thead><tr><th scope="col">Text on ground</th><th scope="col">Ratio</th><th scope="col">Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip" style="background:#FBF6EE;color:#1F1422;border:1px solid #ddd">Roast on Doodh</span></td><td class="r">16.52</td><td>AAA, body text</td></tr>
+        <tr><td><span class="chip" style="background:#3A2240;color:#FBF6EE">Doodh on Plum</span></td><td class="r">13.16</td><td>AAA</td></tr>
+        <tr><td><span class="chip" style="background:#3A2240;color:#F2C14E">Haldi on Plum</span></td><td class="r">8.44</td><td>AAA</td></tr>
+        <tr><td><span class="chip" style="background:#3A2240;color:#C3AEE6">Lilac on Plum</span></td><td class="r">7.09</td><td>AAA</td></tr>
+        <tr><td><span class="chip" style="background:#FBF6EE;color:#2F6A4F;border:1px solid #ddd">Neem on Doodh</span></td><td class="r">5.92</td><td>AA</td></tr>
+        <tr><td><span class="chip" style="background:#F2C14E;color:#2F6A4F">Neem on Haldi</span></td><td class="r">3.80</td><td>Large text only</td></tr>
+        <tr><td><span class="chip" style="background:#3A2240;color:#2F6A4F">Neem on Plum</span></td><td class="r">2.22</td><td>Fails, not used for text</td></tr>
+        <tr><td><span class="chip" style="background:#FBF6EE;color:#F2C14E;border:1px solid #ddd">Haldi on Doodh</span></td><td class="r">1.56</td><td>Fails, decoration only</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="type" aria-labelledby="h-type">
+    <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#F2C14E"/><circle r="30" fill="#3A2240"/></svg>03 Type</p>
+    <h2 id="h-type">Two free fonts and one set of drawn letters.</h2>
+    <p class="intro">Both fonts are on Google Fonts under the SIL Open Font License. The poster letters are drawn as SVG paths for this kit, so the images carry no font file at all. Usage rules in type.md.</p>
+    <div class="type">
+      <div class="spec">
+        <h3>Headings: Young Serif</h3>
+        <div class="big ys">Aa Kasni</div>
+        <p class="ys" style="font-size:1.35rem;color:#3A2240">Gur latte and a quiet table.</p>
+        <p>Menu titles and page headings. Sentence case, 24 px and up.</p>
+        <p class="lic">SIL OFL 1.1. Bastien Sozeau, NoirBlancRouge.</p>
+      </div>
+      <div class="spec">
+        <h3>Body: Figtree</h3>
+        <div class="big ft">Aa 123</div>
+        <p style="font-size:1.05rem;color:#3A2240">Chicory root, roasted dark and brewed strong, topped with hot milk.</p>
+        <p>Descriptions, captions, hours, the website body. 16 px minimum.</p>
+        <p class="lic">SIL OFL 1.1. Erik Kennedy.</p>
+      </div>
+      <div class="spec">
+        <h3>Posters: Kasni Line</h3>
+        <div style="margin:10px 0 14px"><img src="logo-mark.svg" width="512" height="512" alt="" style="width:64px;display:inline-block;vertical-align:middle"> <span style="font:800 13px/1.4 var(--body);color:#2F6A4F;vertical-align:middle">Drawn in the posts below</span></div>
+        <p style="font-size:1.05rem;color:#3A2240">Round monoline capitals with an offset shadow, like a two-colour print.</p>
+        <p>Logo, post headlines, thumbnails. Capitals only.</p>
+        <p class="lic">Drawn for this kit. No licence needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="posts" aria-labelledby="h-posts">
+    <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#2F6A4F"/><circle r="30" fill="#F2C14E"/></svg>04 Instagram posts, 1080 x 1350</p>
+    <h2 id="h-posts">Three posts: a drink, a menu, a feeling.</h2>
+    <div class="posts">
+      <figure><img src="posts/post-1-now-pouring.png" width="1080" height="1350" loading="lazy" alt="Post on plum with a dot texture: NOW POURING in big milk-white letters, CHICORY COFFEE in yellow, a short line about roasted root and hot milk, a yellow cup and a large lilac chicory flower."><figcaption class="cap">Now pouring. One drink, one flower, one cup.</figcaption></figure>
+      <figure><img src="posts/post-2-winter-cups.png" width="1080" height="1350" loading="lazy" alt="Menu post on milk white under a lilac band: THE WINTER CUPS, listing gur latte, chicory cortado, doodh patti, saunf cold brew and bun kabab, each with a short note. No prices."><figcaption class="cap">The winter cups. A menu card, no prices, no claims.</figcaption></figure>
+      <figure><img src="posts/post-3-sit-sip-stay.png" width="1080" height="1350" loading="lazy" alt="Yellow post: SIT. SIP. STAY. in large plum letters, over a plum band with line drawings of a table, a cup and an open book."><figcaption class="cap">Sit. Sip. Stay. The mood of the place in three words.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="thumbs" aria-labelledby="h-thumbs">
+    <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#3A2240"/><circle r="30" fill="#C3AEE6"/></svg>05 YouTube thumbnails, 1280 x 720</p>
+    <h2 id="h-thumbs">Two thumbnails that read at phone size.</h2>
+    <div class="thumbs">
+      <figure><img src="thumbnails/thumb-1-how-we-roast.png" width="1280" height="720" loading="lazy" alt="Thumbnail on plum: HOW WE ROAST CHICORY in lilac, white and yellow letters, beside a drawing of a yellow chicory root with green leaves on a lilac circle."><figcaption class="cap">How we roast chicory. Three words, one object.</figcaption></figure>
+      <figure><img src="thumbnails/thumb-2-one-cup-three-ways.png" width="1280" height="720" loading="lazy" alt="Thumbnail on milk white: ONE CUP THREE WAYS in plum letters, above three cups in yellow, lilac and green labelled HOT, ICED and STRONG."><figcaption class="cap">One cup, three ways. Colour does the sorting.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="h-why">
+    <div class="why">
+      <div>
+        <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#F2C14E"/><circle r="30" fill="#3A2240"/></svg>06 Reasoning</p>
+        <h2 id="h-why">Why it looks like this.</h2>
+      </div>
+      <ol>
+        <li>The name gives the idea: kasni is both the chicory root and the lilac of its flower.</li>
+        <li>Most café brands lean brown and cream, so plum and lilac stand apart on a busy feed.</li>
+        <li>One warm accent, Haldi, keeps every layout from turning into a rainbow.</li>
+        <li>Round capitals with an offset shadow feel like a hand-printed menu, and read at thumbnail size.</li>
+        <li>Drawn letters and SVG drawings mean no photo shoots, no stock, and no font licence in the images.</li>
+        <li>Copy stays plain: drink names and short notes, no prices, no claims about being the top café.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="name" aria-labelledby="h-name">
+    <p class="label"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="#C3AEE6"/><circle r="30" fill="#2F6A4F"/></svg>07 Name check</p>
+    <h2 id="h-name">Kasni Coffee House is made up.</h2>
+    <ul class="check">
+      <li>On 2026-11-28 we ran two web searches: "Kasni" cafe Lahore, and "Kasni Coffee" Pakistan.</li>
+      <li>Neither returned a café, coffee shop or brand by that name. The results were general pieces on Lahore cafés and the coffee market in Pakistan.</li>
+      <li>This was a quick search, not a trademark search. A real client would need a check with the IPO Pakistan trademark records and on Instagram and Google Maps before using any name.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Concept, made-up business.</b> Made by Claude, checked by Junaid.</span>
+    <span>Files: logo.svg, logo-mark.svg, palette.md, type.md, LICENSES.md, posts/, thumbnails/</span>
+    <span><a href="../../index.html">Quillfield Studio</a></span>
+  </div>
+</footer>
+</body>
+</html>

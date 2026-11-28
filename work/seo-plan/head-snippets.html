@@ -1,0 +1,248 @@
+<!--
+  Head snippets for the Quillfield Studio site.
+  Made by Claude, checked by Junaid. Date: 2026-11-28.
+
+  How to use: paste each block inside <head>, after <meta name="viewport">.
+  Assumed URLs (change if the file names change):
+    /  /services.html  /work.html  /resume.html  /video.html  /shop.html  /contact.html
+  Open Graph image: /assets/og-card.png does NOT exist yet. Make one 1200 x 630 PNG
+  (sand background, ink serif name, amber rule) before launch, or remove the og:image lines.
+  JSON-LD: no reviews, no ratings, no phone. Email only. The full Organization block sits on Home;
+  the other pages reference it by its @id so it is stated once.
+  Descriptions are 140 to 158 characters.
+-->
+
+<!-- ===================== HOME  ( / ) ===================== -->
+<title>Quillfield Studio: ERP, data and AI automation, remote from Pakistan</title>
+<meta name="description" content="Quillfield Studio builds ERP systems, Power BI and SQL reporting, AI automation, websites and video. Junaid Ahmed and AI agents, Islamabad, working remote.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Quillfield Studio: ERP, data and AI automation">
+<meta property="og:description" content="Systems, reports and automation where every figure names its source. Junaid Ahmed and AI agents, Islamabad, remote.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  "@id": "https://junaidbahadikhail.github.io/#studio",
+  "name": "Quillfield Studio",
+  "url": "https://junaidbahadikhail.github.io/",
+  "email": "mailto:junaidahmeddxb@outlook.com",
+  "description": "A small remote studio: ERP and business systems, data and reporting, AI automation and agents, websites and apps, video production, marketing and SEO, design and branding.",
+  "founder": {
+    "@type": "Person",
+    "name": "Junaid Ahmed",
+    "url": "https://junaidbahadikhail.github.io/resume.html",
+    "sameAs": ["https://github.com/junaidbahadikhail"]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Islamabad",
+    "addressCountry": "PK"
+  },
+  "areaServed": "Worldwide",
+  "knowsAbout": ["ERP systems", "Power BI", "SQL", "Excel", "AI automation", "Web development", "Video production", "SEO", "Brand design"],
+  "sameAs": ["https://github.com/junaidbahadikhail"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://junaidbahadikhail.github.io/#site",
+  "url": "https://junaidbahadikhail.github.io/",
+  "name": "Quillfield Studio",
+  "publisher": { "@id": "https://junaidbahadikhail.github.io/#studio" },
+  "inLanguage": "en"
+}
+</script>
+
+<!-- ===================== SERVICES  ( /services.html ) ===================== -->
+<title>Services: ERP, Power BI, AI automation, web, video, SEO · Quillfield Studio</title>
+<meta name="description" content="Seven services, each with a real or labelled sample project: ERP systems, Power BI and SQL reporting, AI automation, websites, video, SEO and design.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/services.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Services · Quillfield Studio">
+<meta property="og:description" content="ERP systems, Power BI and SQL reporting, AI automation, websites, video, SEO and design. Each with a project you can open.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/services.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/services.html",
+  "name": "Services",
+  "isPartOf": { "@id": "https://junaidbahadikhail.github.io/#site" },
+  "about": { "@id": "https://junaidbahadikhail.github.io/#studio" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@type": "Service", "name": "ERP and business systems", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } },
+      { "@type": "ListItem", "position": 2, "item": { "@type": "Service", "name": "Data and reporting (Power BI, SQL, Excel)", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } },
+      { "@type": "ListItem", "position": 3, "item": { "@type": "Service", "name": "AI automation and agents", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } },
+      { "@type": "ListItem", "position": 4, "item": { "@type": "Service", "name": "Websites and apps", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } },
+      { "@type": "ListItem", "position": 5, "item": { "@type": "Service", "name": "Video production", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } },
+      { "@type": "ListItem", "position": 6, "item": { "@type": "Service", "name": "Marketing and SEO", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } },
+      { "@type": "ListItem", "position": 7, "item": { "@type": "Service", "name": "Design and branding", "provider": { "@id": "https://junaidbahadikhail.github.io/#studio" } } }
+    ]
+  }
+}
+</script>
+
+<!-- ===================== WORK  ( /work.html ) ===================== -->
+<title>Work: case studies and labelled samples · Quillfield Studio</title>
+<meta name="description" content="Case studies and demos: an offline ERP in production, a stock to GL tie-out, a Power BI roll-forward, an AI approval gate. Each says who made it and how.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Work · Quillfield Studio">
+<meta property="og:description" content="Real projects and labelled samples, each marked with who made it: Junaid, AI under his direction, or Claude checked by Junaid.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://junaidbahadikhail.github.io/work.html",
+  "name": "Work",
+  "isPartOf": { "@id": "https://junaidbahadikhail.github.io/#site" },
+  "about": { "@id": "https://junaidbahadikhail.github.io/#studio" }
+}
+</script>
+
+<!-- ===================== RESUME  ( /resume.html ) ===================== -->
+<title>Junaid Ahmed: resume · Quillfield Studio</title>
+<meta name="description" content="Resume of Junaid Ahmed, founder of Quillfield Studio: ERP and data systems, Power BI, SQL and AI automation. Islamabad, Pakistan. Remote. PDF download.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/resume.html">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Junaid Ahmed: resume">
+<meta property="og:description" content="ERP and data systems, Power BI, SQL and AI automation. Islamabad, Pakistan. Remote.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/resume.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://junaidbahadikhail.github.io/resume.html",
+  "isPartOf": { "@id": "https://junaidbahadikhail.github.io/#site" },
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Junaid Ahmed",
+    "jobTitle": "Founder",
+    "worksFor": { "@id": "https://junaidbahadikhail.github.io/#studio" },
+    "email": "mailto:junaidahmeddxb@outlook.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
+    "sameAs": ["https://github.com/junaidbahadikhail"]
+  }
+}
+</script>
+
+<!-- ===================== VIDEO  ( /video.html ) ===================== -->
+<!-- Add a VideoObject block per video only after it is uploaded and has a real URL,
+     upload date and thumbnail. Do not add one for a video that is not public. -->
+<title>Video: studio showreel and Shorts · Quillfield Studio</title>
+<meta name="description" content="Video work from Quillfield Studio: the studio showreel and short explainers on maps, nature and AI tools. AI-made parts are labelled on each video.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/video.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Video · Quillfield Studio">
+<meta property="og:description" content="The studio showreel and short explainers. AI-made parts are labelled.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/video.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/video.html",
+  "name": "Video",
+  "isPartOf": { "@id": "https://junaidbahadikhail.github.io/#site" },
+  "about": { "@id": "https://junaidbahadikhail.github.io/#studio" }
+}
+</script>
+
+<!-- ===================== SHOP  ( /shop.html ) ===================== -->
+<!-- Coming soon only: no Product or Offer schema, no prices, until something is on sale. -->
+<title>Shop: templates coming soon · Quillfield Studio</title>
+<meta name="description" content="Templates from Quillfield Studio, coming soon: a Power BI stock template, an Excel stock register and a map Shorts template. No checkout yet.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Shop (coming soon) · Quillfield Studio">
+<meta property="og:description" content="Power BI and Excel stock templates and a map Shorts template, coming soon.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/shop.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/shop.html",
+  "name": "Shop (coming soon)",
+  "isPartOf": { "@id": "https://junaidbahadikhail.github.io/#site" }
+}
+</script>
+
+<!-- ===================== CONTACT  ( /contact.html ) ===================== -->
+<title>Contact Quillfield Studio: email, Islamabad, remote</title>
+<meta name="description" content="Email Quillfield Studio about a system, report, automation, site or video. Based in Islamabad, Pakistan, working remote on PKT (UTC+5). Email only.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Contact · Quillfield Studio">
+<meta property="og:description" content="Email the studio. Islamabad, Pakistan. Remote, PKT (UTC+5).">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/contact.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "url": "https://junaidbahadikhail.github.io/contact.html",
+  "name": "Contact",
+  "isPartOf": { "@id": "https://junaidbahadikhail.github.io/#site" },
+  "mainEntity": {
+    "@id": "https://junaidbahadikhail.github.io/#studio",
+    "@type": "ProfessionalService",
+    "name": "Quillfield Studio",
+    "email": "mailto:junaidahmeddxb@outlook.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "junaidahmeddxb@outlook.com",
+      "availableLanguage": ["English", "Urdu"]
+    }
+  }
+}
+</script>
+
+<!-- ===================== robots.txt (site root, plain text) =====================
+User-agent: *
+Allow: /
+Sitemap: https://junaidbahadikhail.github.io/sitemap.xml
+-->
+
+<!-- ===================== sitemap.xml (site root) =====================
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://junaidbahadikhail.github.io/</loc></url>
+  <url><loc>https://junaidbahadikhail.github.io/services.html</loc></url>
+  <url><loc>https://junaidbahadikhail.github.io/work.html</loc></url>
+  <url><loc>https://junaidbahadikhail.github.io/resume.html</loc></url>
+  <url><loc>https://junaidbahadikhail.github.io/video.html</loc></url>
+  <url><loc>https://junaidbahadikhail.github.io/shop.html</loc></url>
+  <url><loc>https://junaidbahadikhail.github.io/contact.html</loc></url>
+</urlset>
+Add each case-study URL once its final path in studio/ is fixed.
+-->

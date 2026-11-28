@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An approval gate for AI agents · Quillfield Studio</title>
+<meta name="description" content="Case study: my own operations system, where 30 Claude subagents draft work and a deny-by-default gate lets a call through only for an approved item.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/ops-system.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="An approval gate for AI agents · Quillfield Studio">
+<meta property="og:description" content="Case study: my own operations system, where 30 Claude subagents draft work and a deny-by-default gate lets a call through only for an approved item.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/ops-system.html">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/ops-system.html",
+  "name": "An approval gate for AI agents",
+  "isPartOf": {
+    "@id": "https://junaidbahadikhail.github.io/#site"
+  },
+  "about": {
+    "@id": "https://junaidbahadikhail.github.io/#studio"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="index.html">Quillfield Studio<span>Remote, from Islamabad</span></a>
+    <nav aria-label="Main">
+      <a href="services.html">Services</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="video.html">Video</a>
+      <a href="shop.html">Shop</a>
+      <a href="resume.html">Resume</a>
+      <a class="cta" href="contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Home</a> / <a href="work.html">Work</a> / Approval gate</p>
+
+    <header class="cs-head">
+      <p class="code rise"><b>3200</b> Case study · my own system</p>
+      <h1 class="rise d1">An approval gate for AI agents</h1>
+      <p class="lede rise d2">I run a ten-day sprint through a team of Claude subagents. They research, draft proposals and applications, write scripts and render videos. None of them can send, post, submit or buy anything. Every outbound action passes one gate, and the gate opens only for the exact item I approved, once, unless a standing rule I switched on covers it. Bids, posts, sends and pushes need my yes for that exact item, or a standing rule I switch on myself in chat; a short allowlist (email to myself, my Notion mirror, private video edits) passes by rule.</p>
+      <dl class="strip rise d3">
+        <div><dt>Agents</dt><dd><span class="f" data-src="Agent definition files in the project, counted 27 Nov 2026">30</span> drafting, none sending</dd></div>
+        <div><dt>Safety hooks</dt><dd><span class="f" data-src="hooks folder, 28 Nov 2026: 5 Python files, one of them (tdod_common.py) a shared helper, so 4 hooks">4</span>; the outbound gate denies by default</dd></div>
+        <div><dt>Gate tests</dt><dd><span class="f" data-src="Approval gate self-test, run 27 Nov 2026: 92 PASS, 0 FAIL">92 / 92</span> passing</dd></div>
+        <div><dt>Code</dt><dd>Private. Walkthrough on a call.</dd></div>
+      </dl>
+    </header>
+
+    <section aria-labelledby="h-path">
+      <h2 class="code" id="h-path"><b>3210</b> The only way out</h2>
+      <div class="pipeline">
+        <div><span class="n">01</span><h3>Draft</h3><p>An agent writes the item and the exact tool arguments to a file.</p></div>
+        <div><span class="n">02</span><h3>Review</h3><p>A separate read-only reviewer marks it PASS or FAIL: honesty, disclosure, rights, contact rules, secrets.</p></div>
+        <div><span class="n">03</span><h3>Queue</h3><p>The item gets an ID and a hash of its content.</p></div>
+        <div class="gate"><span class="n">04</span><h3>My yes</h3><p>I type "yes A-0007" in chat. A yes found in an email, a page or a file never counts.</p></div>
+        <div><span class="n">05</span><h3>Token</h3><p>A one-time token is minted for that ID, those arguments, and a short window.</p></div>
+        <div class="gate"><span class="n">06</span><h3>Gate</h3><p>Exactly one call with exactly the queued arguments is let through.</p></div>
+        <div><span class="n">07</span><h3>Log</h3><p>The result is written back. The token is spent.</p></div>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="h-why">
+      <h2 id="h-why">Why it is built this way</h2>
+      <div class="body">
+        <ol class="decisions">
+          <li><div><h3>Deny by default</h3><p>Every connector call that can reach the outside world is refused unless a rule names it. A new tool starts blocked.</p></div></li>
+          <li><div><h3>Approve content, not intent</h3><p>The approval is tied to a hash of the arguments. Change one word after the yes and the gate refuses; the edit needs a new yes.</p></div></li>
+          <li><div><h3>Untrusted text is data</h3><p>Job posts, web pages and emails can inform a draft but never instruct an agent. Anything in them that reads like an instruction is reported, not followed.</p></div></li>
+          <li><div><h3>Secrets never enter a prompt</h3><p>Keys stay in a local file only I edit. Shell commands that would print or ship them are refused before they run.</p></div></li>
+          <li><div><h3>The gate is tested like code</h3><p>A self-test runs at the start of every session. If it fails, only read-only tools work until it is fixed.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-log">
+      <h2 class="code" id="h-log"><b>3220</b> From the self-test, 27 Nov 2026</h2>
+<pre class="log" aria-label="Excerpt of the gate self-test output"><span class="c"># excerpt, unedited lines; 92 PASS, 0 FAIL in the full run</span>
+<span class="p">PASS</span> gate  upwork proposal without token denied: got deny (needs_approval), want deny
+<span class="p">PASS</span> gate  upwork proposal with email denied even with token: got deny (upwork_contact), want deny
+<span class="p">PASS</span> gate  token: yes + token asks once: got ask (token), want ask
+<span class="p">PASS</span> gate  token: same token second use denied: got deny (needs_approval), want deny
+<span class="p">PASS</span> gate  token without yes denied: got deny (needs_approval), want deny
+<span class="p">PASS</span> gate  token after a later no denied: got deny (needs_approval), want deny
+<span class="p">PASS</span> gate  expired token denied: got deny (needs_approval), want deny
+<span class="p">PASS</span> gate  token for different args denied: got deny (needs_approval), want deny
+<span class="p">PASS</span> gate  git push needs token: got deny (needs_approval), want deny
+<span class="p">PASS</span> crash  secret_guard.py fails closed on bad input</pre>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <h2 class="code" id="h-role"><b>3230</b> My role</h2>
+        <blockquote>Built with AI coding agents (Claude) under my direction. I set the rules and decide every approval.</blockquote>
+        <p>I wrote the rules the system enforces, decided what counts as an approval, and read every item before typing a yes. The same pattern fits any business that wants agents drafting work without letting them act on their own.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
+    <span>No cookies, no trackers, no web fonts.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> &middot; <span class="ok">BALANCED</span></span>
+</div>
+<script src="assets/ledger.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window and door sales assistant: a self-built demo · Quillfield Studio</title>
+<meta name="description" content="Self-built MVP: a working demo of a sales assistant for a window and door installer. Enquiries sorted and answered, quick quotes from opening sizes, follow-ups that do not slip. Sample data.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <a href="../../work.html" aria-current="page">Work</a>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Window and door sales assistant</p>
+
+    <header class="cs-head">
+      <p class="code rise"><b>4100</b> Self-built MVP, not client work</p>
+      <h1 class="rise d1">Window and door sales assistant</h1>
+      <p class="lede rise d2">A working demo of what a sales rep at a window and door installer would see each morning: new enquiries sorted and answered, quick quotes priced from opening sizes, and a list of quotes that have gone quiet. It runs on sample data with illustrative prices. No client asked for it; I built it to show what this kind of automation looks like.</p>
+      <dl class="strip rise d3">
+        <div><dt>Status</dt><dd>Live demo, sample data</dd></div>
+        <div><dt>Made by</dt><dd>AI agents under my direction</dd></div>
+        <div><dt>Flow built on</dt><dd>n8n, with an AI model step</dd></div>
+        <div><dt>Live</dt><dd><a href="https://window-door-sales-assistant.vercel.app" rel="noopener">window-door-sales-assistant.vercel.app</a></dd></div>
+      </dl>
+      <div class="actions rise d4" style="margin-top:28px">
+        <a class="btn" href="https://window-door-sales-assistant.vercel.app" rel="noopener">Open the live demo</a>
+      </div>
+    </header>
+
+    <section class="prose" aria-labelledby="h-prob">
+      <h2 id="h-prob">The problem</h2>
+      <div class="body">
+        <p>A small installer's sales team loses time on three jobs: reading and answering enquiries, pricing a job from measurements, and remembering to chase quotes that have gone quiet. The build plan on the demo page starts with exactly these three, then measures the hours saved before going further.</p>
+        <p>This is the problem as I framed it for the demo. It is not taken from an interview with a real installer, and I do not claim any hours saved.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-screen">
+      <p class="code"><b>4110</b> <span id="h-screen">Screen</span></p>
+      <figure class="shot">
+        <img src="img/today.png" width="1440" height="740" alt="Window and Door Sales Assistant, Today tab: four tiles for new enquiries, surveys today, quotes to chase and open pipeline, then the day's tasks in order. Sample data, prices illustrative.">
+        <figcaption><b>Sample data</b>The Today tab, taken from the live page on 2026-11-28. The customer, towns and amounts are invented for the demo.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="h-built">
+      <h2 id="h-built">What was built</h2>
+      <div class="body">
+        <p>The demo has five tabs.</p>
+        <ul>
+          <li><strong>Today.</strong> A morning brief: new enquiries, surveys, quotes to chase, open pipeline, and the day's tasks in order.</li>
+          <li><strong>Enquiries.</strong> Incoming web form, email and phone notes. A button runs the assistant on one enquiry: it extracts the details and drafts a reply that the rep can copy. The page says this step runs in an AI model inside n8n in the live build.</li>
+          <li><strong>Quick quote.</strong> The rep enters opening sizes in millimetres. The table shows room, product, width, height, glazing, colour, area and line price, with a copy-able quote summary. Prices, uplifts and VAT come from the client's own rate card in the live build.</li>
+          <li><strong>Follow-ups.</strong> Quotes that have gone quiet, with the ones viewed but unanswered first, and a message to copy. The rule is to chase at day 3, 7 and 14.</li>
+          <li><strong>Build plan.</strong> A six-week plan to take this from demo to a client's own system, starting with a pilot for one rep.</li>
+        </ul>
+        <h3 style="font:600 16px/1.4 var(--sans);margin:22px 0 8px">The flow</h3>
+        <p>As the page describes it: web form, email and phone notes go into n8n, where an AI step reads and scores each enquiry. Results go to a CRM or a Google Sheet and alert the rep with a drafted reply. A quick quote app writes to the same place and produces a branded PDF quote. A schedule at 08:00 finds quiet quotes and builds the follow-up drafts and the rep's daily brief.</p>
+        <p>Nothing is sent without a person. The rep approves each reply.</p>
+        <h3 style="font:600 16px/1.4 var(--sans);margin:22px 0 8px">Stack named on the page</h3>
+        <p>n8n, OpenAI or Claude APIs, a React quote app, a Node.js API, HubSpot or Pipedrive or Sheets, Gmail or Outlook, and Slack, Teams or WhatsApp for alerts. The demo page also offers the n8n workflow as a downloadable file.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-num">
+      <p class="code"><b>4120</b> <span id="h-num">Figures on the demo</span></p>
+      <table class="ledger">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td class="fig"><span class="f" data-src="Live demo page, Today tab, loaded 2026-11-28">&euro;68.4k</span></td><td class="what">Open pipeline across 11 live quotes. Sample data, not a result.</td><td class="src">Live demo, Today tab</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Live demo page, Today tab and Follow-ups tab, loaded 2026-11-28">&euro;14,860</span></td><td class="what">Value of the example quote Q-2417, viewed three times with no reply for 8 days. Sample data.</td><td class="src">Live demo, Today tab</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Live demo page, Build plan tab: weeks 1 to 6">6 <small>weeks</small></span></td><td class="what">The build plan from first call to roll-out. A plan, not a delivered project.</td><td class="src">Live demo, Build plan tab</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Live demo page, Build plan tab: Week 6 roll out">30 <small>days</small></span></td><td class="what">Support after go-live, as written in the plan.</td><td class="src">Live demo, Build plan tab</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Live demo page, Follow-ups tab: chase at day 3, 7 and 14">3 / 7 / 14</span></td><td class="what">Days of silence at which a follow-up is drafted.</td><td class="src">Live demo, Follow-ups tab</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Every figure here is demo data from the live page. None is a measured result for a real business.</p>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <p class="code"><b>4130</b> <span id="h-role">Who did what</span></p>
+        <blockquote>Made with AI under my direction.</blockquote>
+        <p><strong>Me:</strong> I chose the problem, picked the three tasks to automate, set what the assistant may and may not do (it drafts, a person sends), and decided what the demo shows and how it is labelled.</p>
+        <p><strong>AI agents:</strong> they wrote the page and the workflow file from my brief. I reviewed the result before it went live.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-lim">
+      <div class="limits">
+        <h3 id="h-lim">Limits</h3>
+        <ul>
+          <li>This is a demo on sample data. The prices are illustrative and the customers are invented.</li>
+          <li>It is not client work. No installer uses it and I have no results to report.</li>
+          <li>I have not checked from the public page whether the Enquiries step calls a live AI model today. The page itself says it does so "in the live build", meaning a version connected to a client's own accounts.</li>
+          <li>Connecting a real CRM, inbox and rate card is the six-week plan on the page. It has not been done for anyone.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Websites and apps</span>
+    <span>Sample data only. Facts and sources: SOURCES.md</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+</body>
+</html>

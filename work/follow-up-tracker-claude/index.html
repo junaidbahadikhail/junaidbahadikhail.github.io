@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up tracker: a self-built demo · Quillfield Studio</title>
+<meta name="description" content="A follow-up tracker built with Claude Code over a public feed: sends matched to posts, scheduled snapshots, an overdue list and a verifier that can fail.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/follow-up-tracker-claude/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Follow-up tracker: a self-built demo · Quillfield Studio">
+<meta property="og:description" content="A follow-up tracker built with Claude Code over a public feed: sends matched to posts, scheduled snapshots, an overdue list and a verifier that can fail.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/follow-up-tracker-claude/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/work/follow-up-tracker-claude/",
+  "name": "Follow-up tracker: a self-built demo",
+  "isPartOf": {
+    "@id": "https://junaidbahadikhail.github.io/#site"
+  },
+  "about": {
+    "@id": "https://junaidbahadikhail.github.io/#studio"
+  }
+}
+</script>
+<style>
+:root{
+  --paper:#FFFFFF; --sand:#F5F1E7; --ink:#211D1A; --amber:#DB8A34;
+  --amber-dark:#B36B22; --line:#E2DBCB; --muted:#6B635B;
+  --red:#C1666B; --green:#7A9E5C;
+  --mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --sans:'IBM Plex Sans',ui-sans-serif,'Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#17150F; --sand:#221E17; --ink:#F2EDE3; --line:#3A342B;
+         --muted:#A69C8E; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+     font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 72px}
+header{padding:48px 0 8px}
+.mark{font:700 20px/1 var(--mono);letter-spacing:-.01em}
+.mark span{color:var(--amber)}
+h1{font:700 clamp(28px,6vw,44px)/1.1 var(--mono);letter-spacing:-.025em;margin:22px 0 10px}
+h2{font:700 clamp(19px,3.6vw,24px)/1.25 var(--mono);letter-spacing:-.015em;
+   margin:52px 0 8px}
+h3{font:700 13px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.09em;
+   color:var(--muted);margin:26px 0 6px}
+p{margin:12px 0;max-width:68ch}
+.lede{font-size:18.5px;color:var(--muted);max-width:60ch}
+a{color:var(--amber-dark)}
+code,.mono{font-family:var(--mono);font-size:.92em}
+strong{font-weight:650}
+
+.prov{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.11em;
+  text-transform:uppercase;padding:6px 10px;border-radius:999px;margin:0 6px 6px 0}
+.prov.demo{background:var(--sand);color:var(--muted);border:1px solid var(--line)}
+.prov.data{background:var(--amber);color:#17150F}
+
+.callout{border:2px solid var(--amber);background:var(--sand);border-radius:12px;
+  padding:18px 20px;margin:20px 0 8px}
+.callout p{margin:0;max-width:none}
+.callout p + p{margin-top:10px}
+
+/* min() keeps the track from overflowing a narrow phone; a bare minmax(0,1fr)
+   would never wrap and would squeeze three cards onto a 360px screen. */
+.grid{display:grid;gap:14px;margin-top:16px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--sand)}
+.card .n{font:700 30px/1 var(--mono);letter-spacing:-.02em}
+.card .l{font:700 11.5px/1.3 var(--mono);text-transform:uppercase;
+  letter-spacing:.09em;color:var(--muted);margin-top:6px}
+.card .d{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+.scroll table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);
+  vertical-align:top}
+th{font:700 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td.k{font-family:var(--mono);font-size:13px;white-space:nowrap}
+
+.diagram{min-width:700px}
+.diagram .box{fill:var(--sand);stroke:var(--line)}
+.diagram .box-a{fill:var(--sand);stroke:var(--amber);stroke-width:2}
+.diagram .t{fill:var(--ink);font:600 12px var(--mono)}
+.diagram .s{fill:var(--muted);font:400 10.5px var(--sans)}
+.diagram .arrow{stroke:var(--muted);fill:none}
+.diagram .head{fill:var(--muted)}
+.diagram .warn{fill:var(--red)}
+.diagram .good{fill:var(--green)}
+
+.two{display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pick,.drop{border-radius:10px;padding:16px;border:1px solid var(--line)}
+.pick{border-left:4px solid var(--green);background:var(--sand)}
+.drop{border-left:4px solid var(--red)}
+.pick h3,.drop h3{margin-top:0}
+
+.rule{border-left:3px solid var(--amber);padding:4px 0 4px 16px;margin:18px 0;
+  color:var(--muted);font-size:15.5px;max-width:66ch}
+ul{max-width:68ch;padding-left:20px}
+li{margin:7px 0}
+
+.cta{display:inline-block;font:700 14px/1 var(--mono);text-decoration:none;
+  background:var(--amber);color:#17150F;padding:14px 20px;border-radius:8px;
+  margin-top:8px}
+.cta:hover{background:var(--amber-dark);color:#fff}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;
+  color:var(--muted);font-size:14px}
+@media (max-width:560px){
+  header{padding-top:34px}
+  .card .n{font-size:25px}
+}
+</style>
+</head><body><div class="wrap">
+
+<header>
+  <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a> &middot; Made by Claude, checked by Junaid</p>
+  <h1>Follow-up tracker</h1>
+  <p class="lede">Ship something, watch whether a post appears, watch how it does,
+  get told who to chase. It all sits on one page that keeps telling the truth on the
+  morning the feed does not answer.</p>
+  <div>
+    <span class="prov demo">Self-built demonstration</span>
+    <span class="prov demo">Synthetic outreach data</span>
+    <span class="prov data">Live public API</span>
+  </div>
+</header>
+
+<div class="callout">
+  <p><strong>Read this first.</strong> This is a self-built demonstration. It is
+  <strong>not client work</strong>, it was not paid for, and it is not influencer
+  marketing: I have delivered none of that and dressing up something adjacent
+  would waste your time.</p>
+  <p>The 40 outreach records are <strong>synthetic</strong>, generated by a script in the build files (private; walkthrough on a call). Nothing was ever sent to anyone. The posts, scores and comment
+  counts are real, public Hacker News data from the free keyless Firebase API. What
+  this piece demonstrates is the mechanism: outbound record, detected post,
+  matched pair, scheduled metric snapshots, an overdue rule, a shared page, which is the half of the job most demos hand-wave.</p>
+</div>
+
+<p><a class="cta" href="report.html">Open the live report &rarr;</a></p>
+
+<h2>What it actually does</h2>
+
+<p>Structurally this is the same machine as a social follow-up tracker with one part
+swapped: the social listening tool is replaced by the Hacker News API. Items there
+have an author, a timestamp, and a score and comment count that keep changing after
+publication, which is exactly the shape that makes a snapshot table earn its
+place instead of being asserted.</p>
+
+<div class="scroll"><svg class="diagram" viewBox="0 0 720 250" width="100%"
+  role="img" aria-label="Pipeline: sends and the feed are joined by a matching rule, producing linked posts, flagged out-of-order posts, and a chase list">
+  <rect class="box" x="6" y="18" width="150" height="52" rx="7"/>
+  <text class="t" x="20" y="41">Outreach ledger</text>
+  <text class="s" x="20" y="58">40 synthetic sends</text>
+
+  <rect class="box" x="6" y="112" width="150" height="66" rx="7"/>
+  <text class="t" x="20" y="135">Feed ingest</text>
+  <text class="s" x="20" y="152">raw payload stored</text>
+  <text class="s" x="20" y="166">before any parsing</text>
+
+  <path class="arrow" d="M160 44 H206 V92 H236"/>
+  <path class="arrow" d="M160 145 H206 V100 H236"/>
+  <polygon class="head" points="236,92 236,100 250,96"/>
+
+  <rect class="box-a" x="252" y="60" width="150" height="72" rx="7"/>
+  <text class="t" x="266" y="84">Matching rule</text>
+  <text class="s" x="266" y="101">handle + time window</text>
+  <text class="s" x="266" y="115">earliest qualifying</text>
+  <text class="s" x="266" y="128">post wins</text>
+
+  <path class="arrow" d="M404 78 H444"/>
+  <polygon class="head" points="444,74 444,82 458,78"/>
+  <path class="arrow" d="M404 96 H444"/>
+  <polygon class="head" points="444,92 444,100 458,96"/>
+  <path class="arrow" d="M404 114 H444"/>
+  <polygon class="head" points="444,110 444,118 458,114"/>
+
+  <rect class="box" x="460" y="56" width="250" height="42" rx="7"/>
+  <circle class="good" cx="478" cy="77" r="5"/>
+  <text class="t" x="492" y="74">30 linked</text>
+  <text class="s" x="492" y="90">first post after the ask; later ones kept as extra</text>
+
+  <rect class="box" x="460" y="104" width="250" height="42" rx="7"/>
+  <circle class="warn" cx="478" cy="125" r="5"/>
+  <text class="t" x="492" y="122">2 flagged pre-send</text>
+  <text class="s" x="492" y="138">posted before we asked. Never attached</text>
+
+  <rect class="box" x="460" y="152" width="250" height="42" rx="7"/>
+  <circle cx="478" cy="173" r="5" style="fill:var(--amber)"/>
+  <text class="t" x="492" y="170">8 owed a chase</text>
+  <text class="s" x="492" y="186">nothing appeared, 7 days on</text>
+
+  <rect class="box" x="252" y="152" width="150" height="60" rx="7"/>
+  <text class="t" x="266" y="175">Snapshots</text>
+  <text class="s" x="266" y="192">append-only score</text>
+  <text class="s" x="266" y="205">and comment history</text>
+  <path class="arrow" d="M160 160 H236 V182 H246"/>
+  <polygon class="head" points="246,178 246,186 252,182"/>
+  <path class="arrow" d="M404 182 H430 V173 H452"/>
+  <polygon class="head" points="452,169 452,177 460,173"/>
+</svg></div>
+
+<p>The dataset is deliberately awkward, because a clean one proves nothing. Of the
+40 seeded sends, <strong>8 never produce a post</strong>, <strong>3 senders produce
+two posts each</strong>, and <strong>2 posts appeared before the send went out</strong>.
+Those three cases are where naive trackers quietly go wrong: they attribute a post
+nobody caused, they double-count, or they drop the silent recipients off the list
+entirely.</p>
+
+<h2>The one decision, and what it rejected</h2>
+
+<p>Two qualifying posts, one send. Something has to break the tie, and the tie-break
+is the whole attribution model.</p>
+
+<div class="two">
+  <div class="pick">
+    <h3>Chosen: earliest wins</h3>
+    <p style="margin:0;font-size:15px">The first thing they published after we asked
+    is the response to the ask. Anything later is more output from the same person:
+    recorded as <code>extra</code>, visible on the page, not counted as the
+    response. Decided once, at detection, and it never moves.</p>
+  </div>
+  <div class="drop">
+    <h3>Rejected: best-performing wins</h3>
+    <p style="margin:0;font-size:15px">It reads better, and that is the problem:
+    every send gets credited with that sender's strongest post. It is also unstable, because the linked post can silently change weeks later when another post
+    overtakes it, so a number a client wrote down on Monday no longer reconciles on
+    Friday.</p>
+  </div>
+</div>
+
+<p>The cost of the choice, stated rather than hidden: if someone posts something
+small the day after the ask and something large a week later, this rule links the
+small one. That is why <code>extra</code> rows exist and are shown.</p>
+
+<h3>The rule, in full</h3>
+<p class="rule">A send is linked to a detected post when the post's author handle
+equals the recipient's tracked handle, and the post appeared at or after the send
+and no later than the attribution window. Where a tracked handle produces more than
+one qualifying post, the send links to the earliest qualifying post, and every later
+qualifying post is recorded as <code>extra</code>. A post that appeared before the
+send is never linked; it is stored and flagged <code>pre_send</code>, because a post
+that predates the ask is not evidence the ask worked. When no qualifying post
+exists, the send stays <code>awaiting</code>, which is the state the follow-up rules
+act on.</p>
+
+<h2>How it proves itself</h2>
+
+<p>Anyone can show a dashboard with plausible numbers on it. The part worth showing
+is whether the numbers can be checked. So the ledger <strong>plants ground truth
+before anything analyses it</strong>: it records what it intended in an answer
+key, and then <code>verify.py</code> asserts that the pipeline recovered it.</p>
+
+<div class="grid">
+  <div class="card"><div class="n">25</div><div class="l">Independent checks</div>
+    <div class="d">Every check compares sets and per-row values, never totals. Two
+    errors that cancel in a count still fail, because the row that is wrong gets
+    named.</div></div>
+  <div class="card"><div class="n">17</div><div class="l">Deliberate corruptions</div>
+    <div class="d">Each is applied to a throwaway copy and <em>must</em> flip a named
+    check to FAIL. A check that survives its own corruption is proving nothing.</div></div>
+  <div class="card"><div class="n">0</div><div class="l">Answer-key reads</div>
+    <div class="d">A check scans the source of every analysis module and fails the
+    whole run if any of them mentions the answer key.</div></div>
+</div>
+
+<p>Two of those checks exist purely to stop the exercise being circular, because a
+verifier that grades its own homework is worse than no verifier at all:</p>
+
+<ul>
+  <li><code>no-answer-key-leak</code>: scans the ingest, matching, follow-up
+  and rendering modules and fails if any of them can see the answer key.</li>
+  <li><code>no-planted-answer</code>: fails if a post id was written into any
+  text column of the ledger, where the matcher could read the answer back instead of
+  deriving it from the join.</li>
+</ul>
+
+<p>Two more insist on the right answer <em>for the right reason</em>. The two
+pre-send sends are correctly absent from the chase list, but the check also
+asserts they are younger than the chase threshold, so their absence is explained by
+the rule rather than by luck. The same applies to the empty stalled list.</p>
+
+<h3>A sample of the corruptions, and what catches them</h3>
+<div class="scroll"><table>
+<thead><tr><th>Corruption applied to a copy</th><th>Check that must fail</th></tr></thead>
+<tbody>
+<tr><td>Point a link at the wrong post</td><td class="k">linked-post-per-send</td></tr>
+<tr><td>Mark a silent send as answered</td><td class="k">no-post-stays-open, status-matches-plan</td></tr>
+<tr><td>Attach an out-of-order post instead of flagging it</td><td class="k">pre-send-flagged</td></tr>
+<tr><td>Delete one row from the chase list</td><td class="k">overdue-set-exact</td></tr>
+<tr><td>Write the expected post id into the ledger</td><td class="k">no-planted-answer</td></tr>
+<tr><td>Let the matcher read the answer key</td><td class="k">no-answer-key-leak</td></tr>
+<tr><td>Drop the append-only guards</td><td class="k">snapshots-append-only, raw-write-once</td></tr>
+<tr><td>Pretend the broken ingests succeeded</td><td class="k">chaos-wrote-nothing</td></tr>
+<tr><td>Fudge a number on the rendered page</td><td class="k">page-arithmetic</td></tr>
+<tr><td>Remove the word &ldquo;synthetic&rdquo; from this page</td><td class="k">public-labelled</td></tr>
+</tbody></table></div>
+
+<p>A corruption that makes <em>everything</em> fail is rejected too, as too blunt to
+be evidence. <code>verify.py</code> exits non-zero unless all 25 checks hold and all
+17 corruptions are caught.</p>
+
+<h2>The morning the feed does not answer</h2>
+
+<p>This is the part that decides whether a team still opens the page in month three.
+The ingest is broken on purpose, twice, in the same run that produced the report:
+once against a host that refuses the connection, and once against a feed that
+returns HTTP 200 with a payload that is not an item, arriving five items into a
+batch that had already staged good rows. That second one is the failure that
+actually corrupts trackers.</p>
+
+<div class="grid">
+  <div class="card"><div class="n">0</div><div class="l">Partial rows</div>
+    <div class="d">The run record is committed first, so the failure leaves a trace.
+    The data work then happens in one transaction that rolls back whole.</div></div>
+  <div class="card"><div class="n">2</div><div class="l">Failures kept</div>
+    <div class="d">Shown on the page with their reason, not swallowed. A run that
+    failed is information, not noise.</div></div>
+  <div class="card"><div class="n">–</div><div class="l">Last sync unmoved</div>
+    <div class="d">A failed run never advances &ldquo;last successfully synced&rdquo;,
+    and the page goes stale-banner rather than quietly showing old numbers as
+    current.</div></div>
+</div>
+
+<h2>Honest limits</h2>
+<ul>
+  <li><strong>SQLite, not Postgres.</strong> The plan called for Postgres, and
+  PostgreSQL 16 is installed on the build machine, but the only credential available
+  was a least-privilege role that cannot create a database and whose one reachable
+  database was off limits. Writing into someone else's schema was the wrong answer.
+  The schema, constraints, triggers and queries are ordinary SQL and would port;
+  pooling, concurrent writers and row-level access control would not come free.</li>
+  <li><strong>A script, not a service.</strong> No scheduler, no queue, no retry
+  with backoff, no dead-letter path. Those are the first things production needs and
+  none of them are here.</li>
+  <li><strong>Hacker News is not Instagram.</strong> Same event shape, deliberately
+  not the same data. Nothing here is influencer marketing and no claim is made that
+  it is.</li>
+  <li><strong>The observation window is minutes, not weeks.</strong> The
+  &ldquo;stopped moving&rdquo; follow-up rule is implemented and checked, but it has
+  not fired against real multi-day data, because the run behind the published report
+  is minutes long. The verifier asserts it is correctly <em>not</em> firing rather
+  than pretending it fired.</li>
+  <li><strong>Recipient identities are invented.</strong> Each synthetic recipient
+  is bound to a real public author handle purely as a join key, so the matching is a
+  real join against live data rather than fiction joined to itself. No handle is
+  shown on either public page.</li>
+  <li><strong>One run, one snapshot of a moving feed.</strong> Re-running produces
+  different posts and different numbers. The captured payloads are kept so a run can
+  be reproduced exactly offline.</li>
+</ul>
+
+<h2>How it was built</h2>
+<p>Claude Code, in one working session: schema and seeder, ingest against the live
+API, the matching rule written down in prose before it was written in code, the
+snapshot pass, the follow-up rules, the page, then the deliberate breakage, then the
+verifier. Python 3 standard library only: no pip installs, no API key, no paid
+service, and nothing on either of these pages is loaded from another host, so they
+open on a locked-down laptop that has never heard of this project.</p>
+
+<footer>
+  <p><strong>Provenance:</strong> self-built demonstration, published under a
+  <code>demo</code> label. Synthetic outreach data; public Hacker News content. Not
+  paid client work, and not a claim of experience in influencer marketing or social
+  listening.</p>
+  <p>Junaid Ahmed. <a href="report.html">Live report</a>. <a href="../../index.html">Back to Quillfield Studio</a>.</p>
+</footer>
+
+</div></body></html>

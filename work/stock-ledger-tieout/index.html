@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock ledger to GL tie-out: a worked demo · Quillfield Studio</title>
+<meta name="description" content="Eighteen months and three warehouses of NAV-shaped stock and GL tables, tied out to the cent: every dollar of variance traced to a named cause. Synthetic data.">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/stock-ledger-tieout/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Stock ledger to GL tie-out: a worked demo · Quillfield Studio">
+<meta property="og:description" content="Eighteen months and three warehouses of NAV-shaped stock and GL tables, tied out to the cent: every dollar of variance traced to a named cause. Synthetic data.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/stock-ledger-tieout/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://junaidbahadikhail.github.io/work/stock-ledger-tieout/",
+  "name": "Stock ledger to GL tie-out: a worked demo",
+  "isPartOf": {
+    "@id": "https://junaidbahadikhail.github.io/#site"
+  },
+  "about": {
+    "@id": "https://junaidbahadikhail.github.io/#studio"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg:#f5f1e7; --surface:#fff; --surface2:#faf8f3; --ink:#211d1a;
+    --muted:#6b625a; --subtle:#948b81; --line:#e4ddd0; --line2:#cfc5b4;
+    --stop:#a8392f; --go:#2f6d4f; --amber:#db8a34;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root { --bg:#16130f; --surface:#201c17; --surface2:#262119; --ink:#f2ece1;
+            --muted:#b3a998; --subtle:#8a8073; --line:#332c23; --line2:#453c30;
+            --stop:#e58575; --go:#6fbf92; color-scheme:dark; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+  header{padding:52px 0 30px;border-bottom:1px solid var(--line)}
+  h1{font:600 32px/1.2 var(--sans);margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:17px;margin:0}
+  .flag{display:inline-block;margin-top:18px;font:600 11px var(--mono);
+    text-transform:uppercase;letter-spacing:.08em;color:var(--amber);
+    border:1px solid var(--amber);border-radius:999px;padding:5px 13px}
+  h2{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;
+    color:var(--subtle);margin:44px 0 12px}
+  p{margin:0 0 16px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:8px 0 4px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+  .kpi .v{font:600 22px/1.15 var(--mono);letter-spacing:-.02em}
+  .kpi .l{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;
+    color:var(--subtle);margin-bottom:6px}
+  .kpi.go .v{color:var(--go)} .kpi.stop .v{color:var(--stop)}
+  .callout{background:var(--surface2);border-left:3px solid var(--amber);
+    padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;color:var(--muted);font-size:15px}
+  .cta{display:inline-block;margin:12px 0;background:var(--amber);color:#fff;
+    text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;font-size:15px}
+  .cta:hover{background:#b36b22}
+  ol{padding-left:22px} li{margin-bottom:10px}
+  code{font:400 13.5px var(--mono);background:var(--surface2);padding:2px 5px;
+    border-radius:4px;border:1px solid var(--line)}
+  .sx{overflow-x:auto;margin:16px 0}
+  table{width:100%;min-width:520px;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font:600 10.5px var(--mono);text-transform:uppercase;
+    letter-spacing:.06em;color:var(--subtle);padding:9px 10px;
+    border-bottom:1px solid var(--line2);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    font:400 12.5px var(--mono);color:var(--subtle)}
+  a{color:var(--amber)}
+</style></head><body><div class="wrap">
+
+<header>
+  <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a> &middot; Made by Claude, checked by Junaid</p>
+  <h1>Where eight months of drift came from</h1>
+  <p class="lede">A stock ledger tied out against a general ledger across eighteen
+  months and three warehouses, with every dollar of variance attributed to a named
+  cause, and one cause found that the reconciliation itself could never have seen.</p>
+  <span class="flag">Synthetic dataset · self-built demonstration · not client work</span>
+</header>
+
+<h2>The result</h2>
+<div class="kpis">
+  <div class="kpi stop"><div class="l">Total variance</div><div class="v">$282,089.99</div></div>
+  <div class="kpi go"><div class="l">Unexplained</div><div class="v">$0.00</div></div>
+  <div class="kpi"><div class="l">Causes</div><div class="v">4</div></div>
+  <div class="kpi stop"><div class="l">In the wrong account</div><div class="v">$6.87M</div></div>
+</div>
+
+<a class="cta" href="variance-report.html">Open the variance report &rarr;</a>
+
+<h2>Why this exists</h2>
+<p>Every distribution business that has run an ERP for a few years eventually asks
+the same question: <em>why does the stock valuation report disagree with the
+inventory account in the trial balance?</em> The usual answer is a number: "we're
+out by two hundred thousand", which nobody can act on, because the number is a
+subtraction, not a diagnosis.</p>
+<p>This piece exists to show the difference between the two.</p>
+
+<h2>The dataset, and why it is synthetic</h2>
+<p>Eighteen months of a three-warehouse food distributor: 900 SKUs, 33,000 item
+ledger entries, 50,000 value entries, shaped like the tables Dynamics NAV and
+Business Central actually use. Four faults were planted at recorded dollar figures
+before any analysis ran.</p>
+<div class="callout"><strong>The decision, and the alternative rejected.</strong>
+Real client data would have been more convincing and could not be published. A
+public dataset could be published and has no ground truth: you would be proving
+that a query returns a number, not that the number is right. Synthetic data with a
+sealed answer key is the only option where the analysis can be <em>checked</em>:
+the classification either recovers each planted figure to the cent, or the piece
+does not ship. It did not ship until it did.</div>
+
+<h2>What the tie-out found</h2>
+<div class="sx"><table>
+  <thead><tr><th>cause</th><th>mechanism</th><th class="n">amount</th></tr></thead>
+  <tbody>
+    <tr><td>Manual journals</td>
+        <td>Posted straight to an inventory control account, with no item behind them. Someone forced a balance; the stock never moved.</td>
+        <td class="n">+$494,380.00</td></tr>
+    <tr><td>Cost adjustments never posted</td>
+        <td>Adjust&nbsp;Cost:&nbsp;Item&nbsp;Entries stopped completing from month 11. The value entries exist and valuation includes them; the ledger never heard.</td>
+        <td class="n">−$392,328.91</td></tr>
+    <tr><td>Freight never applied</td>
+        <td>Item charges hit the accounts but were never applied to the receipts at one warehouse, so valuation cannot see the landed cost.</td>
+        <td class="n">+$180,038.90</td></tr>
+    <tr><td><strong>Unexplained</strong></td><td>–</td><td class="n"><strong>$0.00</strong></td></tr>
+  </tbody>
+</table></div>
+<p>The shape matters as much as the total. Drift arrives in discrete events: five
+journals, then a step change at month 11, not a slow leak. A gradual divergence
+would point at rounding or timing. This does not.</p>
+
+<h2>The cause the tie-out cannot see</h2>
+<p>One item category had been pointed at the wrong inventory posting group from
+month six. That sends the value entry <em>and</em> the general ledger posting to the
+same wrong control account. Both sides move together, so the variance is zero and
+the reconciliation signs the account off as correct.</p>
+<p>Meanwhile the beverage control account stops receiving anything at all, and
+ambient absorbs it: <strong>$6,865,374.65 across 8,137 entries</strong>, sitting in
+the wrong place on the balance sheet, with a perfectly clean tie-out over the top
+of it.</p>
+<div class="callout">A reconciliation that only subtracts finds nothing here. It
+takes a second check: comparing what each item's posting group <em>is</em> against
+what the item category setup says it <em>should be</em>, and that check is four
+lines of SQL that most tie-outs never include.</div>
+
+<h2>How it was built</h2>
+<ol>
+  <li>Generate the three tables clean, with the ledger tying to the GL at exactly
+      $0.00 for every month. A dataset that does not start clean cannot prove
+      anything later.</li>
+  <li>Plant four faults at recorded figures, held in a separate answer key.</li>
+  <li>Write the tie-out at month × posting-group grain. Not location: the general
+      ledger here carries no location dimension, which is itself half of why these
+      reconciliations are painful. The piece says so rather than inventing a join.</li>
+  <li>Write the classification. Every rule is derived from a structural fact in the
+      data: a GL posting with no value entry behind it, a value entry the GL never
+      received, an item charge that hit the accounts but never the item. None of them
+      reads the answer key.</li>
+  <li>Verify. Nine assertions, including that each cause is recovered
+      <em>independently</em>: an aggregate match can hide two errors that cancel.</li>
+</ol>
+
+<h2>Honest limits</h2>
+<p>The dataset is synthetic and the faults were planted, so this demonstrates method,
+not a client outcome. The visual report is HTML rather than Power BI: the analysis,
+grain and measures are the same, but a Power BI deliverable is built in a desktop
+application and this one was not. Where a client runs Power BI, the model is the
+deliverable and this is the proof it rests on.</p>
+
+<footer>
+  Synthetic data. Reproducible from a fixed seed. No client information of any kind
+  appears in this piece, because none was used to build it.
+</footer>
+</div></body></html>
