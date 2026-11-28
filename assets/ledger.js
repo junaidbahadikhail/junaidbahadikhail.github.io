@@ -284,3 +284,18 @@
     b.addEventListener('pointerleave', function () { b.style.transform = ''; });
   });
 })();
+
+/* v15 plans: billing period switch. Without JavaScript all three prices show on each card. */
+(function () {
+  var box = document.querySelector(".plans");
+  if (!box) return;
+  var group = box.querySelector(".period");
+  box.classList.add("js");
+  group.hidden = false;
+  group.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-set]");
+    if (!b) return;
+    box.setAttribute("data-period", b.getAttribute("data-set"));
+    group.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+  });
+})();
