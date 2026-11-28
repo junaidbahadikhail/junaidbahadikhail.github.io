@@ -159,6 +159,8 @@
       panels[j].hidden = !on;
     });
     if (focus) tabs[i].focus();
+    var strip = tabs[i].parentNode;
+    if (strip.scrollWidth > strip.clientWidth) strip.scrollLeft = tabs[i].offsetLeft - tabs[0].offsetLeft - 12;
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { box.classList.add("touched"); show(i, false); });

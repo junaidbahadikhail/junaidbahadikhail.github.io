@@ -781,3 +781,62 @@ pre.log { background: #0A0908; color: #E9E3D6; }
 .svc-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 .finder .panel[hidden] { display: none; }
 .panel-pic { max-height: 320px; }
+
+/* ================= v7: phone, tablet and desktop pass (2026-11-28) ================= */
+.mailbox .btn { font-size: clamp(0.86rem, 4.1vw, 1.05rem); max-width: 100%; box-sizing: border-box; }
+.panel-text, .panel-pic, .brief-form, .brief-form fieldset { min-width: 0; }
+.hover-only { display: inline; }
+@media (hover: none) { .hover-only { display: none; } }
+
+/* tablet and narrow laptop: facts in two columns so long values do not break */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .strip div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+}
+
+/* touch screens: bigger targets */
+@media (pointer: coarse) {
+  .mast nav a:not(.cta) { padding: 11px 0; }
+  .chip, .btn { min-height: 44px; }
+}
+
+@media (max-width: 900px) {
+  .svc .side { display: none; }
+  .svc { gap: 8px; }
+}
+
+@media (max-width: 600px) {
+  /* header: name and button on one row, links in one row under them */
+  .mast .wrap { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 6px; align-items: center; padding-top: 14px; padding-bottom: 8px; }
+  .mast .mark { grid-column: 1; grid-row: 1; }
+  .mast .mark span { display: none; }
+  .mast nav { display: contents; }
+  .mast nav a.cta { grid-column: 2; grid-row: 1; justify-self: end; }
+  .mast .links { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: space-between; gap: 8px; }
+
+  .hero3-side .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero3-side .tally li { border-right: 1px solid var(--rule); border-bottom: 0; padding: 10px 8px; }
+  .hero3-side .tally li:last-child { border-right: 0; }
+  .hero3-side .tally .f { font-size: 19px; min-width: 0; }
+
+  .hero3 .actions .btn, .hero3-side .btn, .panel-cta .btn { flex: 1 1 100%; text-align: center; justify-content: center; box-sizing: border-box; }
+  .pick { flex: 0 0 76%; max-width: none; }
+  .ticks { display: grid; grid-template-columns: 1fr 1fr; }
+  .tick span { display: flex; align-items: center; height: 100%; box-sizing: border-box; padding: 10px 12px; font-size: .95rem; }
+}
+@media (max-width: 340px) { .ticks { grid-template-columns: 1fr; } }
+@media (min-width: 601px) { .mast .links { display: contents; } }
+/* bottom bar on the light theme: light text on the dark strip */
+.bar { background: var(--ink); color: #C9CBCD; }
+.bar b { color: #fff; }
+.bar .ok { color: #7FD3C8; }
+.bar .ok.off { color: #FF9A92; }
+.bar .track { background: rgba(255,255,255,.2); }
+.bar .track::after { background: #7FD3C8; }
+@media (max-width: 360px) {
+  .mast .mark { font-size: 1.15rem; white-space: nowrap; }
+  .mast nav a.cta { padding: 7px 8px; font-size: 12px; }
+  .mailbox { padding: 18px 12px; }
+  .mailbox .btn { font-size: .8rem; padding-left: 8px; padding-right: 8px; letter-spacing: -0.01em; }
+}
