@@ -840,3 +840,88 @@ pre.log { background: #0A0908; color: #E9E3D6; }
   .mailbox { padding: 18px 12px; }
   .mailbox .btn { font-size: .8rem; padding-left: 8px; padding-right: 8px; letter-spacing: -0.01em; }
 }
+
+/* ================= v8: bento (2026-11-29). References: bento agency layouts on Dribbble ================= */
+:root { --sand: #ECEAE4; --paper: #FFFFFF; --r: 26px; --lime: #D9F26B; }
+body { background: var(--sand); }
+.mast { border-bottom: 0; }
+.mast .wrap { background: var(--paper); border-radius: 999px; margin-top: 14px; padding: 10px 12px 10px 26px; align-items: center; box-shadow: 0 10px 30px -22px rgba(22,24,26,.45); }
+.mast nav a.cta { border-radius: 999px; padding: 12px 20px; }
+.mast nav a:not(.cta):hover, .mast nav a:not(.cta)[aria-current="page"] { border-bottom-color: var(--amber); }
+.btn, .chip, .tick span { border-radius: 999px; }
+.btn { padding-left: 24px; padding-right: 24px; }
+.finder-grid, .mailbox, .brief-out, .ledger.big, .sample, .player, .shot, .stage-tilt, .panel-pic, .tile .pic, .work-grid .card .thumb { border-radius: var(--r); overflow: hidden; }
+.finder-grid, .mailbox { border: 0; box-shadow: 0 24px 50px -38px rgba(22,24,26,.5); }
+.panel-pic { border-radius: 18px; }
+.field textarea, .field input { border-radius: 16px; }
+.shot, .gallery .shot { box-shadow: 0 24px 40px -28px rgba(22,24,26,.5); }
+
+/* hero grid */
+.hero3.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; padding-top: 22px; }
+.bento .cell { background: var(--paper); border-radius: var(--r); padding: clamp(22px, 2.6vw, 34px); min-width: 0; box-sizing: border-box; text-decoration: none; color: var(--ink); }
+.cell-head { grid-column: 1 / span 7; display: flex; flex-direction: column; justify-content: center; }
+.cell-pic { grid-column: 8 / -1; padding: 0 !important; overflow: hidden; display: flex; flex-direction: column; background: #EFE9E1 !important; }
+.cell-pic .stage { flex: 1; display: flex; flex-direction: column; }
+.cell-pic .stage-tilt { flex: 1; aspect-ratio: auto; min-height: 340px; border: 0; border-radius: 0; box-shadow: none; }
+.cell-pic figcaption { margin: 0; padding: 12px 20px 16px; background: var(--paper); }
+.cell-nums { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+.cell-dark { grid-column: 5 / span 4; background: var(--ink) !important; color: #fff !important; }
+.cell-teal { grid-column: 9 / -1; background: var(--lime) !important; }
+.cell-dark, .cell-teal { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; transition: transform .25s ease, box-shadow .25s ease; }
+.cell-dark:hover, .cell-teal:hover { transform: translateY(-6px); box-shadow: 0 26px 40px -26px rgba(22,24,26,.6); }
+.cell-label { margin: 0; font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
+.cell-big { margin: 0; font: 700 clamp(1.8rem, 2.8vw, 2.6rem)/1.02 var(--display); text-transform: uppercase; }
+.go { font-weight: 600; }
+.pill { display: inline-flex; gap: 10px; align-items: center; align-self: flex-start; margin: 0 0 22px; padding: 8px 16px; border-radius: 999px; background: var(--sand); font: 600 12px/1 var(--mono); letter-spacing: .04em; }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+.hero3.bento h1 { font-size: clamp(2.8rem, 5.6vw, 5.4rem); margin: 0 0 22px; }
+.hero3.bento .lede { margin: 0 0 24px; font-size: 1.06rem; color: var(--ink-2); max-width: 54ch; }
+.hero3.bento .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.cell-nums .tally { margin: 0 !important; border: 0 !important; display: grid !important; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.cell-nums .tally li { border: 0 !important; background: var(--sand); border-radius: 16px; padding: 14px 10px !important; display: flex; flex-direction: column; gap: 6px; }
+.cell-nums .tally .f { font-size: clamp(20px, 2vw, 28px); min-width: 0; }
+.cell-nums .btn { text-align: center; }
+
+/* work: mixed sizes */
+.work2 { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; gap: 16px !important; }
+.work2 .tile { grid-column: span 5; background: var(--paper); border-radius: var(--r); padding: 14px 14px 22px; box-sizing: border-box; }
+.work2 .tile:nth-child(1), .work2 .tile:nth-child(4) { grid-column: span 7; }
+.work2 .tile .pic { border: 0; border-radius: 18px; height: 330px; aspect-ratio: auto; }
+.work2 .tile .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.work2 .tile > *:not(.pic) { margin-left: 10px; margin-right: 10px; }
+.work2 .tile:hover { transform: translateY(-6px); box-shadow: 0 30px 44px -30px rgba(22,24,26,.55); }
+
+.band { margin-left: max(12px, 2vw); margin-right: max(12px, 2vw); border-radius: calc(var(--r) + 8px); overflow: hidden; }
+.steps.dark { border-top: 0; gap: 12px; }
+.steps.dark li { border: 0 !important; background: rgba(255,255,255,.12); border-radius: 20px; padding: 22px; }
+.ledger.big { border: 0; }
+#contact .contact { background: var(--ink); color: #fff; border-radius: calc(var(--r) + 8px); padding: clamp(26px, 4vw, 52px); }
+#contact .contact h2, #contact .contact dd, #contact .contact a { color: #fff; }
+#contact .contact dt { color: rgba(255,255,255,.62); }
+#contact .contact dl > div { border-color: rgba(255,255,255,.2); }
+
+@media (max-width: 900px) {
+  .cell-head, .cell-pic { grid-column: 1 / -1; }
+  .cell-nums { grid-column: 1 / -1; }
+  .cell-dark, .cell-teal { grid-column: span 6; }
+  .work2 .tile, .work2 .tile:nth-child(n) { grid-column: span 6; }
+  .work2 .tile .pic { height: 220px; }
+}
+@media (max-width: 600px) {
+  .mast .wrap { border-radius: 24px; padding: 12px 16px 8px; margin-left: 10px; margin-right: 10px; }
+  .hero3.bento { gap: 12px; padding-top: 12px; }
+  .cell-dark, .cell-teal { grid-column: 1 / -1; }
+  .cell-pic .stage-tilt { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
+  .work2 .tile, .work2 .tile:nth-child(n) { grid-column: 1 / -1; }
+  .band { margin-left: 8px; margin-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .cell-dark, .cell-teal, .work2 .tile { transition: none; } }
+/* bento fit: keep both objects of the picture in view; give the figures room */
+@media (min-width: 901px) {
+  .cell-head { grid-column: 1 / span 6; }
+  .cell-pic { grid-column: 7 / -1; }
+  .hero3.bento h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); }
+}
+.cell-pic .stage-img { object-position: 50% 55%; }
+.cell-nums .tally li { padding: 14px 8px !important; }
+.cell-nums .tally .f { font-size: clamp(19px, 1.65vw, 24px); letter-spacing: -0.04em; }
