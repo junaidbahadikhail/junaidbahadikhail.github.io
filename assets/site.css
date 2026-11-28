@@ -1069,3 +1069,81 @@ body { background: var(--sand); }
   .hp-panel .ai-tag { left: 12px; top: 12px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .js-motion .hp-panel img { animation: none; } }
+
+/* ================= v14: monochrome theme (2026-11-29). Black, white and greys only, big grotesk type. Refs: Alexfolio, Alex Mercer, Dymas Alfin, David Kovalev ================= */
+:root {
+  --sand: #EDEDED; --paper: #FFFFFF; --sand-deep: #E0E0E0;
+  --ink: #0E0E0E; --ink-2: #4A4A4A; --ink-3: #767676;
+  --rule: rgba(14,14,14,.12); --rule-strong: rgba(14,14,14,.42);
+  --amber: #0E0E0E; --amber-dark: #000000; --amber-wash: rgba(14,14,14,.06);
+  --display: "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+  --serif: var(--display);
+}
+body { background: var(--sand); color: var(--ink); }
+h1, h2, h3, .tile h3, .card h3, .svc2 h3 { font-family: var(--display); letter-spacing: -0.03em; }
+h1 { font-weight: 700; }
+::selection { background: var(--ink); color: #fff; }
+a { text-decoration-color: rgba(14,14,14,.35); }
+a:hover { text-decoration-color: var(--ink); }
+
+/* buttons: solid black, invert on hover */
+.btn { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); }
+.btn:hover { background: #fff; color: var(--ink); border-color: var(--ink); box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.mast nav a.cta { background: var(--ink); color: #fff; border-color: var(--ink); }
+.mast nav a.cta:hover { background: #fff; color: var(--ink); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover, .mast nav a.cta:hover { box-shadow: none; }
+  .tile:hover .pic, .work-grid .card:hover .thumb { border-color: var(--ink); box-shadow: 0 24px 48px -28px rgba(0,0,0,.55); }
+}
+
+/* labels in small caps sans */
+.code, .code b, .pill, .cell-label, .pkg-tier, .sx-n, .hn-kicker, .kind, .num, .chip { font-family: var(--sans); }
+.code { letter-spacing: .12em; text-transform: uppercase; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.code b { color: var(--ink); }
+.pill { background: #fff; color: var(--ink); border: 1px solid var(--rule); }
+.pill .dot { background: var(--ink); box-shadow: 0 0 0 4px rgba(14,14,14,.12); }
+
+/* the band: black panel, white type */
+.band { background: var(--ink); color: #fff; }
+.band .code, .band .code b { color: rgba(255,255,255,.7); }
+.band .code::after { background: rgba(255,255,255,.25); }
+.band-quote { font: 600 clamp(2.4rem, 5.2vw, 4.6rem)/1.02 var(--display); letter-spacing: -0.035em; color: #fff; max-width: 18ch; }
+.band-fig { border-top: 1px solid rgba(255,255,255,.4); }
+.band-fig .big { font: 700 clamp(3rem, 6vw, 4.8rem)/1 var(--display); letter-spacing: -0.04em; color: #fff; }
+.band-fig .cap, .steps.dark p { color: rgba(255,255,255,.78); }
+.band-fig a, .steps.dark .n, .steps.dark h3 { color: #fff; text-decoration-color: rgba(255,255,255,.6); }
+
+/* chips, cards, rows */
+.chip { background: transparent; color: var(--ink); border: 1px solid var(--rule-strong); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tile .pic.play::after { background-color: var(--ink); border-color: #fff; }
+.sx-row:hover .sx-arrow, .sx-row:focus-visible .sx-arrow { color: var(--ink); }
+.sx-name { font-family: var(--display); font-weight: 700; letter-spacing: -0.035em; text-transform: none; }
+.hn-roles { font-family: var(--display); letter-spacing: -0.02em; text-transform: none; font-weight: 600; }
+.hn-kicker { letter-spacing: .14em; }
+.f { text-decoration-color: rgba(14,14,14,.4); }
+.pkg, .good-for { border-color: var(--rule); }
+.pkg-tier { letter-spacing: .12em; text-transform: uppercase; }
+.ws-item span { background: #fff; color: var(--ink); font-family: var(--sans); font-weight: 600; }
+.site-foot, footer { color: var(--ink-2); }
+.bar .ok { color: #fff; font-weight: 700; }
+.bar .ok.off { color: #FF9A92; }
+/* hero name sized to the photo panel, so it never runs off the edge */
+.hp-panel { container-type: inline-size; }
+.hero-photo .hn-name { font-size: 11.6cqi; letter-spacing: -0.04em; right: auto; }
+@media (max-width: 760px) { .hero-photo .hn-name { font-size: 21cqi; } }
+.thumb.flow s { background: #fff; color: var(--ink); border-color: var(--ink); }
+.thumb.flow s.stop { background: var(--ink); color: #fff; }
+/* page titles: sentence case, tight, like the references */
+h1, h2:not(.code), .cs-head h1 { text-transform: none; font-stretch: normal; letter-spacing: -0.04em; line-height: .98; }
+.hn-name { text-transform: uppercase; }
+h1, .cs-head h1 { line-height: 1.03; }
+@media (max-width: 359px) {
+  .mast .wrap { padding-left: 12px; padding-right: 10px; }
+  .mast .mark { font-size: 1rem; }
+  .mast nav a.cta { padding: 8px 10px; font-size: 12px; }
+  .mast .links a { font-size: 13px; }
+  .pill { font-size: 11px; }
+}

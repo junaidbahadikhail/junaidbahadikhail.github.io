@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An approval gate for AI agents · Quillfield Studio</title>
-<meta name="description" content="Case study: my own operations system, where 30 Claude subagents draft work and a deny-by-default gate lets a call through only for an approved item.">
+<meta name="description" content="Case study: my own operations system, where AI assistants draft work and a deny-by-default gate lets a call through only for an approved item.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://junaidbahadikhail.github.io/ops-system.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quillfield Studio">
 <meta property="og:title" content="An approval gate for AI agents · Quillfield Studio">
-<meta property="og:description" content="Case study: my own operations system, where 30 Claude subagents draft work and a deny-by-default gate lets a call through only for an approved item.">
+<meta property="og:description" content="Case study: my own operations system, where AI assistants draft work and a deny-by-default gate lets a call through only for an approved item.">
 <meta property="og:url" content="https://junaidbahadikhail.github.io/ops-system.html">
 <meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
@@ -60,7 +60,7 @@
     <header class="cs-head">
       <p class="code rise"><b>3200</b> Case study · my own system</p>
       <h1 class="rise d1">An approval gate for AI agents</h1>
-      <p class="lede rise d2">I run a ten-day sprint through a team of Claude subagents. They research, draft proposals and applications, write scripts and render videos. None of them can send, post, submit or buy anything. Every outbound action passes one gate, and the gate opens only for the exact item I approved, once, unless a standing rule I switched on covers it. Bids, posts, sends and pushes need my yes for that exact item, or a standing rule I switch on myself in chat; a short allowlist (email to myself, my Notion mirror, private video edits) passes by rule.</p>
+      <p class="lede rise d2">A system I run for my own work. AI assistants research, draft proposals and applications, write scripts and render videos. None of them can send, post, submit or buy anything. Every outbound action passes one gate, and the gate opens only for the exact item I approved, once, unless a standing rule I switched on covers it. A short allowlist (email to myself, my Notion mirror, private video edits) passes by rule.</p>
       <dl class="strip rise d3">
         <div><dt>Agents</dt><dd><span class="f" data-src="Agent definition files in the project, counted 27 Nov 2026">30</span> drafting, none sending</dd></div>
         <div><dt>Safety hooks</dt><dd><span class="f" data-src="hooks folder, 28 Nov 2026: 5 Python files, one of them (tdod_common.py) a shared helper, so 4 hooks">4</span>; the outbound gate denies by default</dd></div>
@@ -113,7 +113,7 @@
     <section aria-labelledby="h-role">
       <div class="role">
         <h2 class="code" id="h-role"><b>3230</b> My role</h2>
-        <blockquote>Built with AI coding agents (Claude) under my direction. I set the rules and decide every approval.</blockquote>
+        <blockquote>My own system. I set the rules and decide every approval.</blockquote>
         <p>I wrote the rules the system enforces, decided what counts as an approval, and read every item before typing a yes. The same pattern fits any business that wants agents drafting work without letting them act on their own.</p>
       </div>
     </section>
@@ -121,12 +121,12 @@
   </div>
 </main>
 
-<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#16181A;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
-  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Bahnschrift Condensed','Bahnschrift','Arial Narrow',sans-serif;text-transform:uppercase;color:#16181A">Need something like this?</p>
-  <p style="margin:0 0 18px;max-width:60ch;color:#44484C;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#0E0E0E;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
+  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Segoe UI Variable Display','Segoe UI','Helvetica Neue',sans-serif;text-transform:uppercase;color:#0E0E0E">Need something like this?</p>
+  <p style="margin:0 0 18px;max-width:60ch;color:#4A4A4A;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
   <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
-    <a href="contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0F7B6F;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
-    <a href="work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#16181A;text-decoration:none;font-weight:600">See all work</a>
+    <a href="contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
+    <a href="work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">See all work</a>
   </p>
 </aside>
 <footer class="foot">

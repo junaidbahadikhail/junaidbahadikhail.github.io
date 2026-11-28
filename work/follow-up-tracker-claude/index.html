@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Follow-up tracker: a self-built demo · Quillfield Studio</title>
-<meta name="description" content="A follow-up tracker built with Claude Code over a public feed: sends matched to posts, scheduled snapshots, an overdue list and a verifier that can fail.">
+<meta name="description" content="A follow-up tracker built over a public feed: sends matched to posts, scheduled snapshots, an overdue list and a verifier that can fail.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://junaidbahadikhail.github.io/work/follow-up-tracker-claude/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quillfield Studio">
 <meta property="og:title" content="Follow-up tracker: a self-built demo · Quillfield Studio">
-<meta property="og:description" content="A follow-up tracker built with Claude Code over a public feed: sends matched to posts, scheduled snapshots, an overdue list and a verifier that can fail.">
+<meta property="og:description" content="A follow-up tracker built over a public feed: sends matched to posts, scheduled snapshots, an overdue list and a verifier that can fail.">
 <meta property="og:url" content="https://junaidbahadikhail.github.io/work/follow-up-tracker-claude/">
 <meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Quillfield Studio wordmark on sand with an amber rule.">
+<meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -34,8 +34,8 @@
 </script>
 <style>
 :root{
-  --paper:#FFFFFF; --sand:#F5F1E7; --ink:#211D1A; --amber:#0F7B6F;
-  --amber-dark:#0A6158; --line:#E2DBCB; --muted:#6B635B;
+  --paper:#FFFFFF; --sand:#F5F1E7; --ink:#211D1A; --amber:#0E0E0E;
+  --amber-dark:#000000; --line:#E2DBCB; --muted:#6B635B;
   --red:#C1666B; --green:#7A9E5C;
   --mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
   --sans:'IBM Plex Sans',ui-sans-serif,'Segoe UI',system-ui,sans-serif;
@@ -126,20 +126,20 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;
 }
 </style>
 <style id="studio-skin">
-:root{color-scheme:light;--bg:#F4F2ED;--sand:#F4F2ED;--surface:#FFFFFF;--paper:#FFFFFF;--surface2:#FAF9F6;--ink:#16181A;
---muted:#51565A;--subtle:#686D71;--line:#E1DED6;--line2:#C9C5BB;--amber:#0F7B6F;--amber-dark:#0A6158;--stop:#A8392F;--go:#2F6D4F}
-body{background:#F4F2ED;color:#16181A}
-h1{font-family:"Bahnschrift Condensed","Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1}
-a:not(.cta){color:#0F7B6F}
+:root{color-scheme:light;--bg:#EDEDED;--sand:#EDEDED;--surface:#FFFFFF;--paper:#FFFFFF;--surface2:#FAF9F6;--ink:#0E0E0E;
+--muted:#51565A;--subtle:#686D71;--line:#E1DED6;--line2:#C9C5BB;--amber:#0E0E0E;--amber-dark:#000000;--stop:#A8392F;--go:#2F6D4F}
+body{background:#EDEDED;color:#0E0E0E}
+h1{font-family:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1}
+a:not(.cta){color:#0E0E0E}
 .prov.demo{background:var(--amber);color:#fff;border-color:var(--amber)}
 .prov.data{color:#fff}
-.cta{background:#16181A;color:#fff}
-.cta:hover{background:#0F7B6F;color:#fff}
+.cta{background:#0E0E0E;color:#fff}
+.cta:hover{background:#0E0E0E;color:#fff}
 </style>
 </head><body><div class="wrap">
 
 <header>
-  <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a> &middot; Made by Claude, checked by Junaid</p>
+  <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a></p>
   <h1>Follow-up tracker</h1>
   <p class="lede">Ship something, watch whether a post appears, watch how it does,
   get told who to chase. It all sits on one page that keeps telling the truth on the
@@ -350,9 +350,7 @@ actually corrupts trackers.</p>
 <h2>Honest limits</h2>
 <ul>
   <li><strong>SQLite, not Postgres.</strong> The plan called for Postgres, and
-  PostgreSQL 16 is installed on the build machine, but the only credential available
-  was a least-privilege role that cannot create a database and whose one reachable
-  database was off limits. Writing into someone else's schema was the wrong answer.
+  No database could be created on the build machine, so SQLite kept the demo self-contained.
   The schema, constraints, triggers and queries are ordinary SQL and would port;
   pooling, concurrent writers and row-level access control would not come free.</li>
   <li><strong>A script, not a service.</strong> No scheduler, no queue, no retry
@@ -376,19 +374,19 @@ actually corrupts trackers.</p>
 </ul>
 
 <h2>How it was built</h2>
-<p>Claude Code, in one working session: schema and seeder, ingest against the live
+<p>One working session: schema and seeder, ingest against the live
 API, the matching rule written down in prose before it was written in code, the
 snapshot pass, the follow-up rules, the page, then the deliberate breakage, then the
 verifier. Python 3 standard library only: no pip installs, no API key, no paid
 service, and nothing on either of these pages is loaded from another host, so they
 open on a locked-down laptop that has never heard of this project.</p>
 
-<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#16181A;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
-  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Bahnschrift Condensed','Bahnschrift','Arial Narrow',sans-serif;text-transform:uppercase;color:#16181A">Need something like this?</p>
-  <p style="margin:0 0 18px;max-width:60ch;color:#44484C;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#0E0E0E;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
+  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Segoe UI Variable Display','Segoe UI','Helvetica Neue',sans-serif;text-transform:uppercase;color:#0E0E0E">Need something like this?</p>
+  <p style="margin:0 0 18px;max-width:60ch;color:#4A4A4A;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
   <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
-    <a href="../../contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0F7B6F;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
-    <a href="../../work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#16181A;text-decoration:none;font-weight:600">See all work</a>
+    <a href="../../contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
+    <a href="../../work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">See all work</a>
   </p>
 </aside>
 <footer>
