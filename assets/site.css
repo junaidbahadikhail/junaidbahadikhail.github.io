@@ -1199,3 +1199,29 @@ h1, .cs-head h1 { line-height: 1.03; }
 .sx-name { min-width: 0; }
 .sx-name .soon { white-space: nowrap; }
 @media (max-width: 760px) { .sx-price { white-space: normal; } .sx-name .soon { margin-left: 0; margin-top: 6px; } }
+
+/* v16 region prices: Pakistan in rupees (default, and without JavaScript), outside Pakistan in US dollars */
+.rg-int { display: none; }
+html[data-region="intl"] .rg-int { display: inline; }
+html[data-region="intl"] .rg-pk { display: none; }
+.region { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 6px; }
+.region[hidden] { display: none; }
+.region > span { font: 500 13px/1.3 var(--mono); color: var(--ink-2); }
+.region .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--rule); }
+.region button { font: 600 14px/1 var(--sans); padding: 11px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; min-height: 44px; }
+.region button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 380px) { .region button { padding: 10px 11px; font-size: 13px; } }
+
+/* v17 card hover: mouse and trackpad only (touch screens keep the cards still); no movement with reduced motion */
+@media (hover: hover) and (pointer: fine) {
+  .pkg, .plan { transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+  .pkg:hover, .plan:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 22px 40px -30px rgba(22,24,26,.55); }
+  .plan-mid:hover { border-color: #000; }
+  .sx-row:hover .sx-arrow { transform: translate(10px, -6px); }
+  .pkgs-soon .pkg:hover { transform: none; border-color: var(--rule); box-shadow: none; }   /* coming soon: not orderable, stays still */
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .pkg, .plan { transition: border-color .15s ease; }
+  .pkg:hover, .plan:hover { transform: none; box-shadow: none; }
+  .sx-row:hover .sx-arrow { transform: none; }
+}

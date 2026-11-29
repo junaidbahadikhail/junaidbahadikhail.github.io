@@ -299,3 +299,29 @@
     group.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
   });
 })();
+
+/* v16 region prices. Order: ?region=pk|intl link, then the visitor's last choice, then the time zone
+   (Asia/Karachi shows rupees, anywhere else US dollars). Without JavaScript the rupee prices show. */
+(function () {
+  var root = document.documentElement, KEY = "qs-region";
+  var q = (location.search.match(/[?&]region=(pk|intl)\b/) || [])[1];
+  var saved = null, tz = "";
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var region = q || saved || (tz && tz !== "Asia/Karachi" ? "intl" : "pk");
+  function set(r, remember) {
+    root.setAttribute("data-region", r);
+    document.querySelectorAll(".region button[data-region-set]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-region-set") === r ? "true" : "false");
+    });
+    if (remember) { try { localStorage.setItem(KEY, r); } catch (e) {} }
+  }
+  set(region, !!q);
+  document.querySelectorAll(".region").forEach(function (g) {
+    g.hidden = false;
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-region-set]");
+      if (b) set(b.getAttribute("data-region-set"), true);
+    });
+  });
+})();
