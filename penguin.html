@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penguin: an offline ERP for a wholesale floor · Quillfield Studio</title>
-<meta name="description" content="Case study: Penguin, my own offline double-entry ERP at pilot stage. Billing, credit, recovery, day close and the ledger on one Windows PC. Test data only.">
+<meta name="description" content="Case study: Penguin, my offline ERP for battery and electronics distributors in Pakistan. Billing, credit, recovery, day close and the ledger on one PC. Test data only.">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://junaidbahadikhail.github.io/penguin.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quillfield Studio">
 <meta property="og:title" content="Penguin: an offline ERP · Quillfield Studio">
-<meta property="og:description" content="Case study: Penguin, my own offline double-entry ERP at pilot stage. Billing, credit, recovery, day close and the ledger on one Windows PC. Test data only.">
+<meta property="og:description" content="Case study: Penguin, my offline ERP for battery and electronics distributors in Pakistan. Billing, credit, recovery, day close and the ledger on one PC. Test data only.">
 <meta property="og:url" content="https://junaidbahadikhail.github.io/penguin.html">
 <meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -19,6 +19,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* Urdu on this page only. The font file is downloaded only when Urdu text is on the page (unicode-range). */
+@font-face { font-family: "Noto Nastaliq Urdu"; src: url("assets/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+[lang="ur"] { font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", serif; }
+.ur-sum { margin: 36px 0 0; padding: 18px 22px 20px; border: 1px solid var(--rule); border-right: 3px solid var(--ink); background: var(--paper);
+  direction: rtl; text-align: right; }
+.ur-sum h2 { margin: 0 0 6px; font: 400 1.25rem/2 "Noto Nastaliq Urdu", "Urdu Typesetting", serif; }
+.ur-sum p { margin: 0; max-width: 62ch; font-size: 1.05rem; line-height: 2.3; }
+.ur-sum p + p { margin-top: 8px; }
+.ur-sum a { font-weight: 400; }
+.ur-sum .num { font-family: var(--sans); direction: ltr; unicode-bidi: isolate; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,6 +82,12 @@
       </dl>
     </header>
 
+    <section class="ur-sum" lang="ur" dir="rtl" aria-labelledby="h-ur">
+      <h2 id="h-ur">اردو میں</h2>
+      <p>پینگوئن ہول سیل کاروبار کے حساب کتاب کا سافٹ ویئر ہے، بیٹری اور الیکٹرانکس کے ڈسٹری بیوٹرز کے لیے۔ کاؤنٹر پر بل، دکانوں کو ادھار، ریکوری والوں سے وصولی، گودام اور دکان کا اسٹاک، اور شام کو دن کا حساب: سب ایک ہی کمپیوٹر پر، انٹرنیٹ کے بغیر۔ مفت ٹرائل کے بعد ہر سیل بل یا POS رسید کے <span class="num">50</span> پیسے، کم از کم <span class="num">1,000</span> روپے مہینہ؛ انسٹالیشن کی کوئی فیس نہیں۔ اردو اسکرینیں بن چکی ہیں اور ابھی جانچ میں ہیں۔</p>
+      <p><a href="https://wa.me/923428362223?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AC%D9%86%DB%8C%D8%AF%D8%8C%20%D9%85%D8%AC%DA%BE%DB%92%20%D8%A7%D9%BE%D9%86%DB%8C%20%D8%AF%DA%A9%D8%A7%D9%86%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D9%BE%DB%8C%D9%86%DA%AF%D9%88%D8%A6%D9%86%20%DA%A9%D8%A7%20%DA%88%DB%8C%D9%85%D9%88%20%DA%86%D8%A7%DB%81%DB%8C%DB%92%DB%94" rel="noopener">اپنی دکان پر ڈیمو کے لیے واٹس ایپ کریں</a></p>
+    </section>
+
     <section class="prose" aria-labelledby="h-does">
       <h2 id="h-does">What it does</h2>
       <div class="body">
@@ -82,6 +101,13 @@
           <li><strong>Users</strong> with a role and a list of the screens each login may open.</li>
           <li><strong>Silent thermal receipts</strong> through a small printing helper on the same PC.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="h-price">
+      <h2 id="h-price">Price</h2>
+      <div class="body">
+        <p>A free trial, then a bill after each month: Rs 0.50 for every sale invoice or POS receipt, with a Rs 1,000 minimum. No installation fee. Sold to shops in Pakistan for now. <a href="services.html#s1000">See it next to the other ERP packages</a>.</p>
       </div>
     </section>
 
@@ -153,7 +179,25 @@
           <li><time>9 Nov 2026</time><span>0.4.5 approved to production, bringing sorting on every list and Day Book filters.</span></li>
           <li><time>13 Nov 2026</time><span>0.5.3 intent, spec and build plan signed off.</span></li>
           <li class="on"><time>14 Nov 2026</time><span>28 of 28 release gates on the final commit. Production release signed off the same day.</span></li>
+          <li><time>29 Nov 2026</time><span>Urdu screens built and in testing. Not released yet.</span></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="h-urdu">
+      <h2 id="h-urdu">In Urdu, in testing</h2>
+      <div class="body">
+        <p>On 29 Nov 2026 I built Penguin's Urdu screens: <span class="f" data-src="Penguin packages/i18n/src/ur.json: 1,180 keys, 29 Nov 2026">1,180</span> texts, covering the counter's day and all <span class="f" data-src="Penguin packages/i18n/src/en.json: 248 keys in the errors section, all translated in ur.json">248</span> error messages. The script is Nastaliq, bundled with the app so it works offline, and the layout mirrors right to left. Amounts, invoice numbers and dates stay in 0&ndash;9 and read left to right, so a figure looks the same in both languages.</p>
+        <p>An automated check fails if an Urdu text goes missing, a placeholder such as a customer's name is dropped, or a word I rejected comes back: <span lang="ur">انوائس</span> where the counter says <span lang="ur">بل</span> for a bill. Reports and settings stay in English for now. The Urdu screens ship after my own word check and a full counter day in Urdu.</p>
+      </div>
+    </section>
+
+    <section aria-label="Penguin in Urdu">
+      <div class="gallery">
+        <figure class="shot wide">
+          <img src="img/penguin-13-urdu-dashboard.webp" width="1440" height="380" loading="lazy" alt="Penguin dashboard in Urdu, laid out right to left: the menu on the right, the title Karobar ka jaiza, quick actions, and four cards for today's sales, cash in hand, cash with the collector and receivables, with amounts such as Rs 641,465.00 kept in Western digits. Test data.">
+          <figcaption><b>Test data</b>The owner's day in Urdu, from a preview of the current source. The menu moves to the right; the rupee amounts stay as they are.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -171,6 +215,7 @@
         <ul>
           <li>The latest update (049) was rehearsed on a synthetic book, not on a copy of the UAT book.</li>
           <li>The installer is not code-signed yet, so Windows shows a warning on first run. Each installer ships with its SHA-256 so the file can be checked.</li>
+          <li>Penguin does not send invoices to FBR yet. I have mapped the route through PRAL's Digital Invoicing API (version 1.12); building it waits on a tax adviser's answers.</li>
         </ul>
       </div>
     </section>
@@ -190,7 +235,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
-    <span>Screenshots from a 0.4.1 test build, made-up data.</span>
+    <span>Screenshots from a 0.4.1 test build; the Urdu one from a preview of the current source. Made-up data.</span>
   </div>
 </footer>
 
