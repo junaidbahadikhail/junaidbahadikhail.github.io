@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Neem Leaf Dental live demo (sample project)</title>
+</head>
+<body>
+<p>Sample project, fictional business.</p>
+<p>The demo is a real WordPress copy that runs in your browser. It takes up to a minute to start and resets when you close it.</p>
+<p><a id="go" href="https://playground.wordpress.net/">Open the live demo</a></p>
+<script>
+// ?go opens the demo at once.
+fetch("blueprint.json").then(function (r) { return r.json(); }).then(function (b) {
+  var url = "https://playground.wordpress.net/#" + encodeURIComponent(JSON.stringify(b));
+  document.getElementById("go").href = url;
+  if (location.search === "?go") { location.href = url; }
+});
+</script>
+</body>
+</html>

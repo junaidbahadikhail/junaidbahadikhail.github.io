@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic website with online booking (WordPress sample) · Quillfield Studio</title>
+<meta name="description" content="Sample project for a fictional Lahore dental clinic: a five-page WordPress site with online booking that refuses double bookings, a message form and local business schema. Runs live in your browser.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/neem-leaf-dental/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Clinic website with online booking (WordPress sample) · Quillfield Studio">
+<meta property="og:description" content="Sample project for a fictional Lahore dental clinic: a five-page WordPress site with online booking that refuses double bookings. Runs live in your browser.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/neem-leaf-dental/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <span class="links">
+      <a href="../../work.html" aria-current="page">Work</a>
+      </span>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Clinic website</p>
+
+    <header class="cs-head">
+      <p class="what-it-is rise">Sample project, fictional business</p>
+      <h1 class="rise d1" style="text-wrap:balance">Clinic website with online booking</h1>
+      <p class="lede rise d2">A WordPress site for Neem Leaf Dental, a made-up clinic in Lahore. Patients pick a service, a day and a free time, and the clinic sees each booking in its WordPress dashboard. A time that is already taken cannot be booked twice. No client asked for this; I built it to show what a small clinic, salon or tutor gets.</p>
+      <dl class="strip rise d3">
+        <div><dt>Status</dt><dd>Live demo, fictional business</dd></div>
+        <div><dt>Built on</dt><dd>WordPress, theme Twenty Twenty-Five, one small custom plugin</dd></div>
+        <div><dt>Runs in</dt><dd>Your browser, through WordPress Playground</dd></div>
+      </dl>
+      <div class="actions rise d4" style="margin-top:28px">
+        <a class="btn" href="demo.html?go" rel="noopener">Open the live demo</a>
+      </div>
+      <p class="note" style="margin-top:12px">The demo starts a fresh copy of the site in your browser and takes up to a minute. It opens on WordPress's own site, playground.wordpress.net. What you type stays in your browser, and the copy disappears when you close the tab.</p>
+    </header>
+
+    <section class="prose" aria-labelledby="h-prob">
+      <h2 id="h-prob">The problem</h2>
+      <div class="body">
+        <p>Many small clinics take bookings by phone and message. Times clash, a message gets missed, and the front desk spends the day answering the same questions about prices and opening hours.</p>
+        <p>This is the problem as I framed it for the sample. It is not taken from a real clinic, and I claim no results.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-screen">
+      <h2 id="h-screen">Screens</h2>
+      <figure class="shot">
+        <img src="img/home.webp" width="1280" height="800" alt="Neem Leaf Dental home page: Book your dental visit online, opening days and hours, and a Book an appointment button beside a drawing of a neem branch." loading="lazy" decoding="async">
+        <figcaption><b>Sample project</b>Home page of the live demo, taken on 2026-12-25.</figcaption>
+      </figure>
+      <figure class="shot" style="margin-top:22px">
+        <img src="img/booking.webp" width="1280" height="800" alt="Booking page after a test booking: Booked, Check-up, 30 minutes, 2026-12-26 at 10:00. This is a demo, so no clinic will call." loading="lazy" decoding="async">
+        <figcaption><b>Sample project</b>The booking page after a test booking. Times run every 30 minutes from 10:00 to 18:30.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="h-built">
+      <h2 id="h-built">What was built</h2>
+      <div class="body">
+        <ul>
+          <li><strong>Five pages.</strong> Home, Services and prices, Book an appointment, About and Contact. The clinic edits them in the normal WordPress editor.</li>
+          <li><strong>Booking.</strong> Three services, Monday to Saturday. The form refuses a past date, a Sunday, a time outside opening hours, a missing name or phone, and a time someone has already booked. Each booking is saved privately and listed in the dashboard.</li>
+          <li><strong>Message form.</strong> Messages are saved in the dashboard too, so nothing depends on an email arriving.</li>
+          <li><strong>WhatsApp link.</strong> A click-to-chat link on the Contact page. The demo has no number in it.</li>
+          <li><strong>Search basics.</strong> A description for each page, one main heading per page, and structured data that tells search engines this is a dentist.</li>
+          <li><strong>Easy to tap.</strong> The booking and message form buttons and fields are at least 44 pixels tall.</li>
+        </ul>
+        <p>The booking and message features are one small custom plugin (GPL licence), instead of third-party plugins. That keeps the site light and means there is nothing to renew or pay for.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-test">
+      <h2 id="h-test">Checks</h2>
+      <figure class="shot">
+        <img src="img/selftest.webp" width="1280" height="693" alt="A test page inside a copy of the demo: 13 of 13 passed, with a line marked PASS for each check, from free slot accepted to bad nonce ignored." loading="lazy" decoding="async">
+        <figcaption><b>Test copy</b>A separate test copy of the site runs these checks against the booking code. The public demo does not include the test page.</figcaption>
+      </figure>
+      <table class="ledger">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td class="fig"><span class="f" data-src="Self-test page in a test copy of the demo, run 2026-12-25">13 of 13</span></td><td class="what">Checks shown above, all passing.</td><td class="src">Test copy, 2026-12-25</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Demo site menu: Home, Services and prices, Book an appointment, About, Contact">5 <small>pages</small></span></td><td class="what">Pages in the site.</td><td class="src">Live demo</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Booking form: time list from 10:00 to 18:30">30 <small>min</small></span></td><td class="what">Length of each booking slot.</td><td class="src">Live demo, booking form</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The prices on the demo's Services page are sample prices, not a real price list.</p>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <h2 id="h-role">My role</h2>
+        <blockquote>A sample I built, not client work.</blockquote>
+        <p>I chose the problem and set the scope: three services, no double booking, no payments. I decided what the demo shows and how it is labelled, so anyone can open it without an account and see that it is a sample.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-lim">
+      <div class="limits">
+        <h3 id="h-lim">Limits</h3>
+        <ul>
+          <li>Neem Leaf Dental is fictional. No clinic uses this site.</li>
+          <li>The demo has no hosting, domain, email or text reminders. A real build adds those, with the clinic's own photos, prices and number.</li>
+          <li>Bookings made in the demo stay in your browser and are lost when you close it.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
+</aside>
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Websites and apps</span>
+    <span>Sample project, fictional business.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+</body>
+</html>

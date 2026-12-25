@@ -1,0 +1,158 @@
+/* The demo case studies (follow-up tracker, stock tie-out, roll-forward), their reports and the brand kit.
+   Loads after site.css and pages.css; body class "inner rep". Same floor, type and cartons as every other page. */
+.rep .prose .body > h3 { margin: 30px 0 6px; }
+.rep .prose .body > p { margin: 0 0 16px; max-width: 68ch; }
+.rep .prose .body > :first-child { margin-top: 0; }
+.rep .prose .body > :last-child { margin-bottom: 0; }
+.rep .prose .body .actions { margin: 26px 0 20px; }
+.rep .prose .body .actions .btn { max-width: 100%; }
+.rep code { font: 500 .92em/1.4 var(--mono); overflow-wrap: anywhere; }
+.rep .intro { margin: -8px 0 24px; max-width: 72ch; line-height: 1.6; color: var(--ink-2); }
+.rep .cs-head .strip { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.rep .marks { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; font-size: 15px; }
+.rep .marks li { margin: 0; display: flex; align-items: center; gap: 9px; }
+.rep .marks li::before { content: ""; width: 9px; height: 9px; background: var(--kraft); }
+
+/* a box for the one thing to read */
+.rep .callout, .rep .rnote { margin: 26px 0; padding: 18px 22px; border-left: 4px solid var(--ink); background: #fff; color: var(--ink-2); line-height: 1.6; max-width: 86ch; }
+.rep .callout p { margin: 0; max-width: none; }
+.rep .callout p + p { margin-top: 12px; }
+.rep .callout strong { color: var(--ink); }
+
+/* figures: a rule, the amount, what it is */
+.rep .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 28px 26px; margin: 8px 0 26px; }
+.rep .kpi { min-width: 0; padding-top: 14px; border-top: 3px solid var(--ink); }
+.rep .kpi .v { font: 700 clamp(1.7rem, 2.1vw, 2.05rem)/1 var(--display); font-stretch: 108%; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rep .kpi .l { margin-top: 9px; font-weight: 600; line-height: 1.3; }
+.rep .kpi .m { margin-top: 5px; font-size: 15px; line-height: 1.45; color: var(--ink-3); }
+.rep .nb { white-space: nowrap; }
+.rep .kpi.zero .v { display: inline-block; padding-bottom: 5px; border-bottom: 4px double var(--ink); }
+
+/* two choices, side by side */
+.rep .two { display: grid; gap: 28px; margin: 26px 0; }
+.rep .two > div { padding-top: 14px; border-top: 3px solid var(--ink); }
+.rep .two .other { border-top: 3px solid #B9BABA; }
+.rep .two h3 { margin: 0 0 8px; }
+.rep .two p { margin: 0; line-height: 1.55; }
+@media (min-width: 700px) { .rep .two { grid-template-columns: 1fr 1fr; } }
+
+/* numbered list and code */
+.rep .prose .body > ol { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: n; }
+.rep .prose .body > ol > li { counter-increment: n; position: relative; margin: 0; padding: 13px 0 13px 42px; max-width: none; border-top: 1px solid var(--rule); }
+.rep .prose .body > ol > li::before { content: counter(n); position: absolute; left: 0; top: 13px; font: 700 1.08rem/1.5 var(--display); color: var(--ink); }
+.rep pre { margin: 20px 0; padding: 20px 22px; overflow-x: auto; background: var(--ink); color: #F0F0F0; font: 400 14px/1.6 var(--mono); }
+.rep pre code { font: inherit; overflow-wrap: normal; }
+
+/* tables: white sheet, scrolls sideways on a phone */
+.rep .sheet-x { margin: 18px 0; overflow-x: auto; background: #fff; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.rep .sheet-x:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.rep .sheet-x table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.rep .sheet-x th, .rep .sheet-x td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.rep .sheet-x th { font: 500 14px/1.25 var(--sans); color: var(--ink-3); vertical-align: bottom; }
+.rep .sheet-x th::first-letter { text-transform: uppercase; }
+.rep .sheet-x tr:last-child td { border-bottom: 0; }
+.rep .sheet-x .n, .rep .sheet-x .num { text-align: right; white-space: nowrap; }
+.rep .sheet-x td.big { font-weight: 700; }
+.rep .sheet-x td.ref, .rep .sheet-x td.k { white-space: nowrap; font-weight: 600; }
+.rep .sheet-x .title { min-width: 250px; max-width: 46ch; overflow-wrap: anywhere; }
+.rep .sheet-x .tiny { font-size: 14px; font-weight: 400; color: var(--ink-3); }
+.rep .state { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 600; }
+.rep .state::before { content: ""; width: 10px; height: 10px; background: var(--kraft); }
+.rep .state.due::before { background: var(--flag); }
+.rep .state.odd::before { background: var(--ink); }
+
+/* one bar, split by stage */
+.rep .split { display: flex; height: 44px; margin: 26px 0 0; }
+.rep .split span { display: flex; align-items: center; justify-content: center; min-width: 4px; font-weight: 700; color: var(--ink); }
+
+/* open and close */
+.rep .fold { border-top: 1px solid var(--rule); }
+.rep .fold summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; list-style: none; font-weight: 600; line-height: 1.3; }
+.rep .fold summary::-webkit-details-marker { display: none; }
+.rep .fold summary::after { content: ""; flex: none; width: 15px; height: 15px; background: linear-gradient(var(--ink), var(--ink)) 50% / 15px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) 50% / 2px 15px no-repeat; }
+.rep .fold[open] summary::after { background: linear-gradient(var(--ink), var(--ink)) 50% / 15px 2px no-repeat; }
+.rep .fold .end { margin-left: auto; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rep .fold.wide { max-width: 1000px; }
+.rep .fold.wide summary { min-height: 64px; font: 650 1.12rem/1.25 var(--display); font-stretch: 108%; letter-spacing: -.015em; }
+.rep .fold.wide .end { font: 500 15px/1.3 var(--sans); letter-spacing: 0; }
+.rep .fold.wide:last-of-type { border-bottom: 1px solid var(--rule); }
+
+/* the two pages of the roll-forward report */
+.rep .tabs { display: flex; gap: 0 28px; margin-top: 12px; border-bottom: 1px solid var(--rule-strong); overflow-x: auto; }
+.rep .tab { flex: none; min-height: 52px; padding: 0 2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--ink-3); font: 600 1rem/1.2 var(--sans); cursor: pointer; }
+.rep .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.rep .tab:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+
+/* a warehouse, or a cause, on a carton */
+.rep .boxes { display: grid; gap: 48px 26px; margin-top: 44px; }
+.rep .intro + .boxes { margin-top: 48px; }
+@media (min-width: 720px) { .rep .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .rep .boxes.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rep .boxes .carton { margin: 0; padding: 20px 20px 14px; min-width: 0; }
+.rep .boxes .carton:nth-child(even) { --kraft: #BD8C56; --kraft-top: #D3AB7B; }
+.rep .boxes .carton:nth-child(3n) { --kraft: #D3AA78; --kraft-top: #E5C8A0; }
+.rep .wh-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font: 700 1.5rem/1.05 var(--display); font-stretch: 108%; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.rep .wh-sub { margin: 4px 0 14px; text-align: right; font-size: 14.5px; color: var(--ink-3); }
+.rep .wh-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin: 16px 0 14px; }
+.rep .wh-kpis > div { padding: 9px 0; border-top: 1px solid var(--rule); }
+.rep .wh-kpis .l { display: block; font-size: 14.5px; color: var(--ink-3); }
+.rep .wh-kpis .l::first-letter { text-transform: uppercase; }
+.rep .wh-kpis .v { display: block; margin-top: 2px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rep .amt { font: 700 1.6rem/1.05 var(--display); font-stretch: 108%; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rep .nm { margin: 10px 0 8px; font-weight: 700; line-height: 1.3; }
+.rep .boxes .carton > p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.rep .tie { margin: 4px 0 0; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* pictures drawn in the page */
+.rep .plot { margin: 8px 0 24px; overflow-x: auto; }
+.rep .plot svg { display: block; min-width: 640px; }
+.rep .plot text { font-family: var(--sans); font-size: 13px; fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rep .key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 14px; font-size: 15px; }
+.rep .key span { display: flex; align-items: center; gap: 9px; }
+.rep .key i { width: 12px; height: 12px; background: var(--flag); }
+.rep .key .low { background: var(--ink); }
+.rep .diagram { display: block; min-width: 760px; }
+.rep .diagram .box { fill: var(--label); stroke: var(--kraft); stroke-width: 2; }
+.rep .diagram .box-a { fill: var(--ink); }
+.rep .diagram .box-a ~ .on { fill: #fff; }
+.rep .diagram text { font-family: var(--sans); }
+.rep .diagram .t { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.rep .diagram .s { font-size: 12px; fill: var(--ink-3); }
+.rep .diagram .on.s { fill: #DADADA; }
+.rep .diagram .arrow { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.rep .diagram .ah { fill: var(--ink); }
+.rep .diagram .good { fill: var(--kraft); }
+.rep .diagram .warn { fill: var(--ink); }
+.rep .diagram .wait { fill: var(--flag); }
+
+/* the brand kit: our page, the café's own colours on the things we drew for it */
+.kit .tile { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 0; border-radius: 0; min-height: 0; padding: clamp(20px, 3vw, 40px); background: #FBF6EE; }
+.kit .tile.dark { background: #3A2240; }
+.kit .tile img { width: 100%; height: auto; display: block; }
+.kit .tile .half { width: min(62%, 240px); }
+.kit .logos { display: grid; gap: 44px 34px; }
+@media (min-width: 800px) { .kit .logos { grid-template-columns: 2fr 1fr; align-items: start; } }
+.kit .shot { margin-top: 24px; }
+.kit .swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+.kit .sw { min-height: 250px; box-sizing: border-box; padding: 16px 14px; display: flex; flex-direction: column; justify-content: flex-end; }
+.kit .sw b { font: 700 1.1rem/1.15 var(--display); font-stretch: 106%; letter-spacing: -.02em; }
+.kit .sw code { margin-top: 5px; font-size: 14px; }
+.kit .sw small { margin-top: 7px; font-size: 14px; line-height: 1.35; }
+@media (max-width: 900px) { .kit .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kit .sw { min-height: 170px; } }
+@media (max-width: 480px) { .kit .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kit .chip { display: inline-block; padding: 4px 11px; font-weight: 700; }
+.kit .spec { padding: 22px 22px 14px; }
+.kit .spec p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.kit .spec .big { margin: 14px 0 16px; font-size: 4.1rem; line-height: 1; color: #3A2240; }
+.kit .ys { font-family: "Young Serif", Georgia, serif; }
+.kit .ft { font-family: "Figtree", "Segoe UI", sans-serif; font-weight: 800; }
+.kit .spec .lic { font-size: 14.5px; color: var(--ink-3); }
+.kit .spec img { width: 64px; height: 64px; vertical-align: middle; }
+.kit .gallery.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+.kit .role ol { margin: 0; padding: 0; list-style: none; }
+.kit .role li { padding: 13px 0; border-top: 1px solid rgba(255,255,255,.24); line-height: 1.5; color: rgba(255,255,255,.88); }
+.kit .role h2 { margin: 0 0 24px; font: 700 clamp(1.7rem, 2.7vw, 2.6rem)/1.05 var(--display); font-stretch: 112%; letter-spacing: -.035em; color: #fff; }
+
+@media (hover: hover) and (pointer: fine) { .rep .tab:hover { color: var(--ink); } .rep .fold summary:hover { text-decoration: underline; text-underline-offset: 4px; } .rep .sheet-x tbody tr:hover td { background: #F6F6F6; } }
+@media (max-width: 600px) { .rep .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; } .rep .plot svg { min-width: 860px; } .rep .tabs { gap: 0 18px; overflow: visible; } .rep .tab { flex: 1 1 0; text-align: left; line-height: 1.25; padding: 8px 0; } .rep .callout, .rep .rnote { padding: 16px 16px; } .rep .fold.wide .end { font-size: 14px; } }
+@media print { .rep .sheet-x, .rep .plot { overflow: visible; } }

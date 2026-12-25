@@ -18,7 +18,9 @@
 <meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
 <style>
 /* Urdu on this page only. The font file is downloaded only when Urdu text is on the page (unicode-range). */
 @font-face { font-family: "Noto Nastaliq Urdu"; src: url("assets/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2") format("woff2");
@@ -47,7 +49,7 @@
 }
 </script>
 </head>
-<body>
+<body class="inner">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
@@ -70,21 +72,27 @@
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / <a href="work.html">Work</a> / Penguin</p>
 
-    <header class="cs-head">
-      <p class="code rise"><b>3100</b> Case study &middot; my own product</p>
-      <h1 class="rise d1">Penguin: an offline ERP for a wholesale floor</h1>
-      <p class="lede rise d2">Penguin is my own product, at pilot stage. It is built for the way a battery and electronics distributor in Pakistan works: billing at a counter, selling on credit to shops, sending collectors out to recover cash, and keeping stock in a warehouse and on a shop floor. It runs all of that on one Windows PC against a local PostgreSQL database, with no internet, no server and no network.</p>
-      <dl class="strip rise d3">
+    <header class="opening">
+      <div>
+        <p class="what-it-is rise">Case study &middot; my own product</p>
+        <h1 class="rise d1">Penguin: an offline ERP for a wholesale floor</h1>
+        <p class="lede rise d2">Penguin is my own product, at pilot stage. It is built for the way a battery and electronics distributor in Pakistan works: billing at a counter, selling on credit to shops, sending collectors out to recover cash, and keeping stock in a warehouse and on a shop floor. It runs all of that on one Windows PC against a local PostgreSQL database, with no internet, no server and no network.</p>
+      </div>
+      <figure class="shot rise d2">
+          <img src="img/penguin-00-dashboard.webp" fetchpriority="high" width="1440" height="900" alt="Penguin dashboard: sales today, cash in hand, cash with the collector, receivables, a seven-day period panel and charts of sales and credit. Test data.">
+          <figcaption><b>Test data</b>The owner's day: sales, cash in hand, cash still with the collector, and what shops owe. The bar along the bottom compares total debits with total credits on every screen.</figcaption>
+        </figure>
+    </header>
+    <dl class="strip rise d3">
         <div><dt>Latest release</dt><dd>0.5.3, production release signed off 14 Nov 2026</dd></div>
         <div><dt>Built</dt><dd>25 Aug to 14 Nov 2026</dd></div>
         <div><dt>Stack</dt><dd>Electron, React, TypeScript, PostgreSQL 16</dd></div>
         <div><dt>Code</dt><dd>Private. Walkthrough on a call.</dd></div>
       </dl>
-    </header>
 
     <section class="ur-sum" lang="ur" dir="rtl" aria-labelledby="h-ur">
       <h2 id="h-ur">اردو میں</h2>
-      <p>پینگوئن ہول سیل کاروبار کے حساب کتاب کا سافٹ ویئر ہے، بیٹری اور الیکٹرانکس کے ڈسٹری بیوٹرز کے لیے۔ کاؤنٹر پر بل، دکانوں کو ادھار، ریکوری والوں سے وصولی، گودام اور دکان کا اسٹاک، اور شام کو دن کا حساب: سب ایک ہی کمپیوٹر پر، انٹرنیٹ کے بغیر۔ مفت ٹرائل کے بعد ہر سیل بل یا POS رسید کے <span class="num">50</span> پیسے، کم از کم <span class="num">1,000</span> روپے مہینہ؛ انسٹالیشن کی کوئی فیس نہیں۔ اردو اسکرینیں بن چکی ہیں اور ابھی جانچ میں ہیں۔</p>
+      <p>پینگوئن ہول سیل کاروبار کے حساب کتاب کا سافٹ ویئر ہے، بیٹری اور الیکٹرانکس کے ڈسٹری بیوٹرز کے لیے۔ کاؤنٹر پر بل، دکانوں کو ادھار، ریکوری والوں سے وصولی، گودام اور دکان کا اسٹاک، اور شام کو دن کا حساب: سب ایک ہی کمپیوٹر پر، انٹرنیٹ کے بغیر۔ مفت ٹرائل کے بعد ہر مہینے کا بل آپ کی سیل کے حساب سے؛ انسٹالیشن کی کوئی فیس نہیں۔ قیمت واٹس ایپ پر پوچھ لیں۔ اردو اسکرینیں بن چکی ہیں اور ابھی جانچ میں ہیں۔</p>
       <p><a href="https://wa.me/923428362223?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AC%D9%86%DB%8C%D8%AF%D8%8C%20%D9%85%D8%AC%DA%BE%DB%92%20%D8%A7%D9%BE%D9%86%DB%8C%20%D8%AF%DA%A9%D8%A7%D9%86%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D9%BE%DB%8C%D9%86%DA%AF%D9%88%D8%A6%D9%86%20%DA%A9%D8%A7%20%DA%88%DB%8C%D9%85%D9%88%20%DA%86%D8%A7%DB%81%DB%8C%DB%92%DB%94" rel="noopener">اپنی دکان پر ڈیمو کے لیے واٹس ایپ کریں</a></p>
     </section>
 
@@ -107,17 +115,48 @@
     <section class="prose" aria-labelledby="h-price">
       <h2 id="h-price">Price</h2>
       <div class="body">
-        <p>A free trial, then a bill after each month: Rs 0.50 for every sale invoice or POS receipt, with a Rs 1,000 minimum. No installation fee. Sold to shops in Pakistan for now. <a href="services.html#s1000">See it next to the other ERP packages</a>.</p>
+        <p>A free trial, then a bill after each month that depends on how many sales you record. No installation fee. Ask me for the current price on WhatsApp or by email. Sold to shops in Pakistan for now. <a href="services.html#s1000">See it next to the other ERP packages</a>.</p>
       </div>
     </section>
 
+    <section class="shelf" id="videos" aria-labelledby="h-vid">
+      <div class="shelf-head">
+        <h2 id="h-vid">Penguin in short videos</h2>
+        <p>One ad in Urdu, and four clips that show one screen each. The clips play without sound.</p>
+        <p class="note">The penguin pictures and the Urdu voice are AI-made. The screens show test data. <a href="video.html">All my videos</a>.</p>
+      </div>
+      <ul class="reels five-up">
+        <li>
+          <a class="reel" href="work/shorts/penguin-ad.mp4" data-note="The voice and the penguin pictures are AI-made. Own music. Test data on the screens." aria-label="Play: The battery shop ad, 59 seconds"><img src="img/video/penguin-ad.webp" width="432" height="768" alt="" loading="lazy" decoding="async"><span class="go">0:59</span></a>
+          <h3>The battery shop ad</h3>
+          <p>In Urdu, with captions. A shopkeeper’s daily problems, and what the software does about each one.</p>
+        </li>
+        <li>
+          <a class="reel" href="work/shorts/penguin-stock.mp4" data-note="No sound. English captions. Test data. Product names are covered." aria-label="Play: Where is your stock?, 15 seconds"><img src="img/video/penguin-stock.webp" width="432" height="768" alt="" loading="lazy" decoding="async"><span class="go">0:15</span></a>
+          <h3>Where is your stock?</h3>
+          <p>How much is in the warehouse, how much in the shop, and a shelf count that corrects both.</p>
+        </li>
+        <li>
+          <a class="reel" href="work/shorts/penguin-credit.mp4" data-note="No sound. English captions. Test data." aria-label="Play: Who owes you, right now?, 15 seconds"><img src="img/video/penguin-credit.webp" width="432" height="768" alt="" loading="lazy" decoding="async"><span class="go">0:15</span></a>
+          <h3>Who owes you, right now?</h3>
+          <p>A sale over the credit limit is stopped before it posts.</p>
+        </li>
+        <li>
+          <a class="reel" href="work/shorts/penguin-recovery.mp4" data-note="No sound. English captions. Test data." aria-label="Play: Did the cash come back?, 15 seconds"><img src="img/video/penguin-recovery.webp" width="432" height="768" alt="" loading="lazy" decoding="async"><span class="go">0:15</span></a>
+          <h3>Did the cash come back?</h3>
+          <p>What the collector still holds, and a hand-over that is 500 short.</p>
+        </li>
+        <li>
+          <a class="reel" href="work/shorts/penguin-expenses.mp4" data-note="No sound. English captions. Test data." aria-label="Play: Where did today’s money go?, 15 seconds"><img src="img/video/penguin-expenses.webp" width="432" height="768" alt="" loading="lazy" decoding="async"><span class="go">0:15</span></a>
+          <h3>Where did today’s money go?</h3>
+          <p>Expenses with a reason, salaries due, and the day closed.</p>
+        </li>
+      </ul>
+    </section>
+
     <section aria-labelledby="h-screens">
-      <h2 class="code" id="h-screens"><b>3110</b> Screens</h2>
+      <h2 id="h-screens">Screens</h2>
       <div class="gallery">
-        <figure class="shot wide">
-          <img src="img/penguin-00-dashboard.webp" width="1440" height="900" alt="Penguin dashboard: sales today, cash in hand, cash with the collector, receivables, a seven-day period panel and charts of sales and credit. Test data.">
-          <figcaption><b>Test data</b>The owner's day: sales, cash in hand, cash still with the collector, and what shops owe. The bar along the bottom compares total debits with total credits on every screen.</figcaption>
-        </figure>
         <figure class="shot">
           <img src="img/penguin-02-billing-over-limit.webp" width="1440" height="900" loading="lazy" alt="Billing screen with a charger on the bill and a red notice that the sale would put the shop past its credit limit. Post invoice is disabled. Test data.">
           <figcaption><b>Test data</b>A credit sale over the shop's limit. The invoice cannot be posted until more cash is taken or the limit is raised.</figcaption>
@@ -134,7 +173,7 @@
           <img src="img/penguin-11-users-edit.webp" width="916" height="465" loading="lazy" alt="Edit login form for a recovery collector: role presets, name, role, and the screens this login may open. Test data.">
           <figcaption><b>Test data</b>A login for a recovery collector, limited to the screens the job needs. A screen the role denies can never be granted.</figcaption>
         </figure>
-        <figure class="shot wide">
+        <figure class="shot wide" style="max-width:796px">
           <img src="img/penguin-12-versions.webp" width="776" height="141" loading="lazy" alt="Correction history for one invoice: versions 1 and 2 marked reversed with their reasons and reversal journal numbers, version 3 posted. Test data.">
           <figcaption><b>Test data</b>A corrected bill keeps every earlier version. Each one is reversed by its own journal entry, with who changed it, when, and why.</figcaption>
         </figure>
@@ -156,7 +195,7 @@
     </section>
 
     <section aria-labelledby="h-num">
-      <h2 class="code" id="h-num"><b>3120</b> The numbers</h2>
+      <h2 id="h-num">The numbers</h2>
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
@@ -203,7 +242,7 @@
 
     <section aria-labelledby="h-role">
       <div class="role">
-        <h2 class="code" id="h-role"><b>3130</b> My role</h2>
+        <h2 id="h-role">My role</h2>
         <blockquote>My own product. I make the product decisions and every release decision.</blockquote>
         <p>I set the accounting rules, decided what each screen must refuse and what the release checks had to prove, read the results, and signed off each release in the gate ledger. The code is private; I can walk through it on a call.</p>
       </div>
@@ -223,14 +262,16 @@
   </div>
 </main>
 
-<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#0E0E0E;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
-  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Segoe UI Variable Display','Segoe UI','Helvetica Neue',sans-serif;text-transform:uppercase;color:#0E0E0E">Need something like this?</p>
-  <p style="margin:0 0 18px;max-width:60ch;color:#4A4A4A;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send. Or message me on WhatsApp for a demo at your shop.</p>
-  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
-    <a href="contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
-    <a href="https://wa.me/923428362223?text=Hi%20Junaid%2C%20I%20would%20like%20a%20Penguin%20demo%20for%20my%20shop." rel="noopener" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">WhatsApp for a demo</a>
-    <a href="work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">See all work</a>
-  </p>
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send. Or message me on WhatsApp for a demo at your shop.</p>
+    <div class="actions">
+      <a class="btn" href="contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="https://wa.me/923428362223?text=Hi%20Junaid%2C%20I%20would%20like%20a%20Penguin%20demo%20for%20my%20shop." rel="noopener">WhatsApp for a demo</a>
+      <a class="btn ghost" href="work.html">See all work</a>
+    </div>
+  </div>
 </aside>
 <footer class="foot">
   <div class="wrap">
@@ -245,5 +286,6 @@
   <span>Unexplained <b class="open">0</b> &middot; <span class="ok">BALANCED</span></span>
 </div>
 <script src="assets/ledger.js" defer></script>
+<script src="assets/video.js" defer></script>
 </body>
 </html>

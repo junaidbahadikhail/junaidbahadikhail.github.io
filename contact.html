@@ -18,7 +18,9 @@
 <meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +50,7 @@
 }
 </script>
 </head>
-<body class="nobar">
+<body class="inner nobar">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
@@ -69,31 +71,29 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="cs-head">
-      <p class="code rise"><b>6000</b> Contact</p>
-      <h1 class="rise d1">Tell me which report nobody trusts any more</h1>
-      <p class="lede rise d2">Email or WhatsApp. I read both myself.</p>
+    <header class="opening">
+      <div>
+        <h1 class="rise">Tell me which report nobody trusts any more</h1>
+        <p class="lede rise d1">Email or WhatsApp. I read both myself.</p>
+        <div class="actions rise d2">
+          <a class="btn" href="mailto:junaidahmeddxb@outlook.com?subject=Project%20enquiry">junaidahmeddxb@outlook.com</a>
+          <a class="btn ghost" href="https://wa.me/923428362223?text=Hi%20Junaid%2C%20I%20saw%20your%20site%20and%20would%20like%20to%20talk%20about%20a%20project." rel="noopener">WhatsApp +92 342 8362223</a>
+        </div>
+      </div>
+      <dl class="facts rise d2">
+        <div><dt>Based</dt><dd>Islamabad, Pakistan. Remote.</dd></div>
+        <div><dt>Time zone</dt><dd>PKT, UTC+5</dd></div>
+        <div><dt>Languages</dt><dd>English, Urdu</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/junaidbahadikhail" rel="noopener">junaidbahadikhail</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/junaid-ahmed-khail/" rel="noopener">junaid-ahmed-khail</a></dd></div>
+      </dl>
     </header>
 
-    <section aria-labelledby="h-mail">
-      <h2 class="code" id="h-mail"><b>6100</b> Email and WhatsApp</h2>
-      <div class="mailbox">
-        <p><a class="btn" href="mailto:junaidahmeddxb@outlook.com?subject=Project%20enquiry">junaidahmeddxb@outlook.com</a> <a class="btn ghost" href="https://wa.me/923428362223?text=Hi%20Junaid%2C%20I%20saw%20your%20site%20and%20would%20like%20to%20talk%20about%20a%20project." rel="noopener">WhatsApp +92 342 8362223</a></p>
-        <dl class="strip" style="margin-top:24px">
-          <div><dt>Based</dt><dd>Islamabad, Pakistan. Remote.</dd></div>
-          <div><dt>Time zone</dt><dd>PKT, UTC+5</dd></div>
-          <div><dt>Languages</dt><dd>English, Urdu</dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/junaidbahadikhail" rel="noopener">junaidbahadikhail</a></dd></div>
-          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/junaid-ahmed-khail/" rel="noopener">junaid-ahmed-khail</a></dd></div>
-        </dl>
-        <p class="privacy">This site sends nothing itself and has no cookies or trackers: the brief below only opens your own email app, and the WhatsApp button only opens a chat in WhatsApp, where WhatsApp's own privacy policy applies. If you email or message me, I use your address or number and your message only to reply to you, and I do not pass them on.</p>
-      </div>
-    </section>
-
-    <section id="brief" class="brief" aria-labelledby="h-brief" data-brief>
-      <h2 class="code" id="h-brief"><b>6150</b> Build your brief</h2>
-      <p class="finder-lede">Tick what you need and answer three short questions. The button opens your own email app with the brief written out, so you can read it before you send. Nothing is sent from this site.</p>
-      <form class="brief-form" action="mailto:junaidahmeddxb@outlook.com" method="get" enctype="text/plain">
+    <section id="brief" aria-labelledby="h-brief" data-brief>
+      <h2 id="h-brief">Build your brief</h2>
+      <p class="lede">Tick what you need and answer three short questions. The button opens your own email app with the brief written out, so you can read it before you send. Nothing is sent from this site.</p>
+      <form class="brief-form" style="margin-top:34px" action="mailto:junaidahmeddxb@outlook.com" method="get" enctype="text/plain">
+        <div class="brief-fields">
         <fieldset>
           <legend>1. What do you need?</legend>
           <div class="ticks">
@@ -101,7 +101,7 @@
             <label class="tick"><input type="checkbox" name="svc" value="Data and reporting"><span>Data and reporting</span></label>
             <label class="tick"><input type="checkbox" name="svc" value="Business automation"><span>Business automation</span></label>
             <label class="tick"><input type="checkbox" name="svc" value="Websites and apps"><span>Websites and apps</span></label>
-            <label class="tick"><input type="checkbox" name="svc" value="Marketing videos (tell me when it opens)"><span>Marketing videos (coming soon)</span></label>
+            <label class="tick"><input type="checkbox" name="svc" value="Marketing videos"><span>Marketing videos</span></label>
             <label class="tick"><input type="checkbox" name="svc" value="Not sure yet"><span>Not sure yet</span></label>
           </div>
         </fieldset>
@@ -111,29 +111,32 @@
           <input name="tools" type="text" placeholder="For example: Excel, Tally, Business Central, a WordPress site"></label>
         <label class="field"><span>4. When do you need it?</span>
           <input name="when" type="text" placeholder="For example: a first version this month"></label>
-        <div class="brief-out" aria-live="polite">
-          <p class="panel-kicker">Your brief</p>
-          <pre class="brief-text" data-brief-text>Tick a service to start.</pre>
         </div>
-        <div class="panel-cta">
-          <button class="btn" type="submit" data-brief-send>Open my email with this brief</button>
-          <button class="btn ghost" type="button" data-brief-copy>Copy the brief</button>
+        <div class="brief-carton">
+          <div class="carton">
+            <h3>Your brief</h3>
+            <div class="brief-out" aria-live="polite">
+              <pre class="brief-text" data-brief-text>Tick a service to start.</pre>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit" data-brief-send>Open my email with this brief</button>
+            <button class="btn ghost" type="button" data-brief-copy>Copy the brief</button>
+          </div>
         </div>
       </form>
     </section>
 
-    <section aria-labelledby="h-inc">
-      <h2 class="code" id="h-inc"><b>6200</b> What helps in a first email</h2>
-      <div class="prose">
-        <h2 style="font-size:1.3rem">Three lines</h2>
-        <div class="body">
+    <section class="prose" aria-labelledby="h-inc">
+      <h2 id="h-inc">What helps in a first email</h2>
+      <div class="body">
           <ul>
             <li>What the business does, and which system or report is the problem.</li>
             <li>What you have today: the software, the exports, who uses it.</li>
             <li>What a good result looks like, and by when.</li>
           </ul>
           <p>Please do not send real customer or supplier data in a first email. A description is enough.</p>
-        </div>
+        <p class="privacy">This site sends nothing itself and has no cookies or trackers: the brief only opens your own email app, and the WhatsApp button only opens a chat in WhatsApp, where WhatsApp's own privacy policy applies. If you email or message me, I use your address or number and your message only to reply to you, and I do not pass them on.</p>
       </div>
     </section>
   </div>
@@ -142,7 +145,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
-    <span>No cookies, no trackers, no web fonts.</span>
+    <span>No cookies, no trackers, no third-party fonts.</span>
   </div>
 </footer>
 

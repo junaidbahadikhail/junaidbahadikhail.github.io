@@ -18,7 +18,9 @@
 <meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +36,7 @@
 }
 </script>
 </head>
-<body class="nobar">
+<body class="inner nobar">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
@@ -55,67 +57,69 @@
 
 <main id="main">
   <div class="wrap">
-    <header class="cs-head">
-      <p class="code rise"><b>9000</b> Shop</p>
-      <h1 class="rise d1">Templates you can use today</h1>
-      <p class="lede rise d2">One free download, and three templates made to order for your business. There is no checkout: you order by email, and the price and payment details come with a short quote.</p>
+    <header class="opening">
+      <div>
+        <h1 class="rise">Templates you can use today</h1>
+        <p class="lede rise d1">One free download, and three templates made to order for your business. There is no checkout: you order by email, and the price and payment details come with a short quote.</p>
+        <div class="actions rise d2">
+          <a class="btn" href="shop/stock-register.xlsx" download>Download the stock register (.xlsx, 4 KB)</a>
+          <a class="btn ghost" href="#h-order">Made to order</a>
+        </div>
+      </div>
+      <div class="carton register rise d2">
+        <table class="ledger mini" aria-label="What the register looks like">
+        <thead><tr><th scope="col">Item</th><th scope="col">Closing</th><th scope="col">Reorder at</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Battery 100Ah</td><td>34</td><td>12</td><td>OK</td></tr>
+          <tr><td>Charger 12V</td><td>46</td><td>15</td><td>OK</td></tr>
+          <tr><td>Terminal set</td><td>35</td><td>40</td><td><span class="low">Reorder</span></td></tr>
+        </tbody>
+      </table>
+        <p>Three of the six sample rows. Terminal set is below its reorder level, so the register flags it.</p>
+      </div>
     </header>
 
-    <section aria-labelledby="h-free">
-      <h2 class="code" id="h-free"><b>9100</b> Free download</h2>
-      <div class="shop-feature">
-        <div>
-          <p class="pkg-tier">Free</p>
-          <h3>Excel stock register</h3>
-          <p>Opening stock, receipts and issues in, closing stock out. It flags anything at or below its reorder level and totals the stock value, so you know what to buy before the shelf is empty.</p>
-          <ul>
-            <li>Formulas already in place; you only type quantities</li>
-            <li>Reorder flag and total stock value</li>
-            <li>Six sample rows you can delete</li>
-            <li>Opens in Excel, Google Sheets and LibreOffice</li>
-          </ul>
-          <p><a class="btn" href="shop/stock-register.xlsx" download>Download the stock register (.xlsx, 4 KB)</a></p>
-          <p class="note">Free to use in your own business.</p>
-        </div>
-        <table class="ledger mini" aria-label="What the register looks like">
-          <thead><tr><th scope="col">Item</th><th scope="col">Closing</th><th scope="col">Reorder at</th><th scope="col">Status</th></tr></thead>
-          <tbody>
-            <tr><td>Battery 100Ah</td><td>34</td><td>12</td><td>OK</td></tr>
-            <tr><td>Charger 12V</td><td>46</td><td>15</td><td>OK</td></tr>
-            <tr><td>Terminal set</td><td>35</td><td>40</td><td><b>Reorder</b></td></tr>
-          </tbody>
-        </table>
+    <section class="prose" aria-labelledby="h-free">
+      <h2 id="h-free">The free Excel stock register</h2>
+      <div class="body">
+        <p>Opening stock, receipts and issues in, closing stock out. It flags anything at or below its reorder level and totals the stock value, so you know what to buy before the shelf is empty.</p>
+        <ul>
+          <li>Formulas already in place; you only type quantities</li>
+          <li>Reorder flag and total stock value</li>
+          <li>Six sample rows you can delete</li>
+          <li>Opens in Excel, Google Sheets and LibreOffice</li>
+        </ul>
+        <p class="note">Free to use in your own business.</p>
       </div>
     </section>
 
     <section aria-labelledby="h-order">
-      <h2 class="code" id="h-order"><b>9200</b> Made to order</h2>
-      <div class="region" role="group" aria-label="Show prices for" hidden><span>Prices for</span><span class="seg"><button type="button" data-region-set="pk" aria-pressed="true">Pakistan (Rs)</button><button type="button" data-region-set="intl" aria-pressed="false">Outside Pakistan (US$)</button></span></div>
+      <h2 id="h-order">Made to order</h2>
       <div class="pkgs">
         <div class="pkg">
           <p class="pkg-tier">Excel</p>
           <p class="pkg-title">Quotation and invoice workbook</p>
-          <p class="pkg-price"><span class="rg-pk">Rs 2,000<small>about US$7</small></span><span class="rg-int">US$15<small>fixed price</small></span></p>
+          <p class="pkg-price">US$15<small>fixed price</small></p>
           <ul><li>Your logo, items and tax rates</li><li>Quote turns into an invoice in one step</li><li>Monthly sales summary sheet</li></ul>
           <p class="pkg-time">3 working days</p>
         </div>
         <div class="pkg pkg-mid">
           <p class="pkg-tier">Power BI</p>
           <p class="pkg-title">Stock roll-forward dashboard</p>
-          <p class="pkg-price"><span class="rg-pk">Rs 8,000<small>about US$29</small></span><span class="rg-int">US$49<small>fixed price</small></span></p>
+          <p class="pkg-price">US$49<small>fixed price</small></p>
           <ul><li>Opening, receipts, issues and closing by warehouse</li><li>Built on your own export</li><li>Based on the <a href="work/power-bi-stock-movement/index.html">roll-forward demo</a></li></ul>
           <p class="pkg-time">1 week</p>
         </div>
         <div class="pkg">
           <p class="pkg-tier">Video</p>
           <p class="pkg-title">Map Shorts template</p>
-          <p class="pkg-price"><span class="rg-pk">Rs 3,500<small>about US$13</small></span><span class="rg-int">US$25<small>fixed price</small></span></p>
+          <p class="pkg-price">US$25<small>fixed price</small></p>
           <ul><li>Animated map with labels and captions</li><li>Your colours and font</li><li>Re-use it for every new country or city</li></ul>
           <p class="pkg-time">4 working days</p>
         </div>
       </div>
-      <p><a class="btn" href="contact.html#brief">Order by email</a></p>
-      <p class="note"><span class="rg-pk">Prices are in Pakistani rupees, with US dollars at about Rs 280.</span><span class="rg-int">Prices are in US dollars for buyers outside Pakistan; buyers in Pakistan see rupees.</span> Made-to-order templates are built after your order and include one round of changes.</p>
+      <div class="actions"><a class="btn" href="contact.html#brief">Order by email</a></div>
+      <p class="note">Prices are in US dollars. Made-to-order templates are built after your order and include one round of changes.</p>
     </section>
   </div>
 </main>
@@ -123,7 +127,7 @@
 <footer class="foot">
   <div class="wrap">
     <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
-    <span>No cookies, no trackers, no web fonts.</span>
+    <span>No cookies, no trackers, no third-party fonts.</span>
   </div>
 </footer>
 

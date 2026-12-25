@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash on delivery order check: a working tool · Quillfield Studio</title>
+<meta name="description" content="A working sample tool for online shops: scores each cash on delivery order for risk, gives its reasons, drafts the WhatsApp message and waits for a person before the courier sheet.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/cod-order-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="Cash on delivery order check: a working tool · Quillfield Studio">
+<meta property="og:description" content="A working sample tool for online shops: scores each cash on delivery order for risk, gives its reasons, drafts the WhatsApp message and waits for a person before the courier sheet.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/cod-order-check/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <span class="links">
+      <a href="../../work.html" aria-current="page">Work</a>
+      </span>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Order check</p>
+
+    <header class="cs-head">
+      <p class="what-it-is rise">My own tool, sample orders</p>
+      <h1 class="rise d1" style="text-wrap:balance">Cash on delivery order check</h1>
+      <p class="lede rise d2">A cash on delivery parcel that nobody accepts still has to be shipped both ways. This tool scores each new order, says why, drafts the message that asks the customer to confirm, and waits for a person's yes. Only approved orders reach the courier sheet.</p>
+      <dl class="strip rise d3">
+        <div><dt>Status</dt><dd>Working tool, sample orders</dd></div>
+        <div><dt>Takes in</dt><dd>Orders in the shape Shopify sends them</dd></div>
+        <div><dt>Gives back</dt><dd>A courier sheet and a drafted message</dd></div>
+      </dl>
+      <div class="actions rise d4" style="margin-top:28px">
+        <a class="btn" href="demo/index.html">Open the tool</a>
+      </div>
+      <p class="note" style="margin-top:12px">Try to fool it: the first form takes any order you type. Nothing is sent, and nothing you type leaves the page.</p>
+    </header>
+
+    <section class="prose" aria-labelledby="h-prob">
+      <h2 id="h-prob">The problem</h2>
+      <div class="body">
+        <p>With cash on delivery, a wrong number or a made-up address costs the shop money before anyone notices. Checking each order by hand works until the orders come faster than one person can read them.</p>
+        <p>This is the problem as I framed it for the sample. It is not taken from a real shop, and I claim no results.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-screen">
+      <h2 id="h-screen">Screens</h2>
+      <figure class="shot">
+        <img src="img/board.webp" width="1280" height="1132" alt="Order check board: five sample orders with risk scores from 0 to 100, the reasons under each score, and Approve and Reject buttons." loading="lazy" decoding="async">
+        <figcaption><b>Sample orders</b>Five made-up orders. One is approved, one is rejected and three wait for a yes. Taken from the tool on this page on 2026-12-25.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="h-built">
+      <h2 id="h-built">What was built</h2>
+      <div class="body">
+        <ul>
+          <li><strong>A score with reasons.</strong> Every point on the score has a line that says where it came from. The rules are listed below.</li>
+          <li><strong>A next step.</strong> Low risk: send the confirmation. Medium: call first. High: ask for part of the money in advance, or cancel.</li>
+          <li><strong>The message.</strong> A confirmation in English and in Urdu, ready to send on WhatsApp. High-risk orders ask for an advance.</li>
+          <li><strong>The gate.</strong> Every order starts as waiting. Asking for the courier sheet leaves waiting orders out and writes that in the log.</li>
+          <li><strong>The courier sheet.</strong> A file with the name, phone, address, city and the cash to collect. Paid orders say collect nothing.</li>
+        </ul>
+        <p>It is the same idea as my <a href="../../ops-system.html">approval gate for AI agents</a>: software prepares, a person decides, and the log keeps both.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-test">
+      <h2 id="h-test">Checks and figures</h2>
+      <table class="ledger">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td class="fig"><span class="f" data-src="Automated tests of the tool, run 2026-12-25">9 of 9</span></td><td class="what">Automated tests passing: scores, messages, the gate and the courier sheet.</td><td class="src">Test run, 2026-12-25</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order check rules: phone number">+40</span></td><td class="what">The phone is not a valid Pakistani mobile number.</td><td class="src">The tool's rules</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order check rules: repeat order">+25</span></td><td class="what">The same phone placed another order within 24 hours.</td><td class="src">The tool's rules</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order check rules: high value">+20</span></td><td class="what">Cash on delivery over Rs 100,000.</td><td class="src">The tool's rules</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order check rules: address, city and name">+15</span></td><td class="what">For each of these: a short address or one with no number, a city that differs from the cart, a missing or odd name.</td><td class="src">The tool's rules</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order check rules: first order">+10</span></td><td class="what">First order from this customer.</td><td class="src">The tool's rules</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order check rules: bands">25 / 50</span></td><td class="what">Medium risk starts at 25 points, high risk at 50. The score stops at 100.</td><td class="src">The tool's rules</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The points are a starting guess, not measured from real returns. A shop should tune them on its own refused parcels.</p>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <h2 id="h-role">My role</h2>
+        <blockquote>My own tool, not client work.</blockquote>
+        <p>I chose the problem and decided that nothing reaches a courier without a yes. I also decided what the sample shows and how it is labelled.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-lim">
+      <div class="limits">
+        <h3 id="h-lim">Limits</h3>
+        <ul>
+          <li>It is not connected to a shop, WhatsApp or a courier. The page runs the same rules on sample orders.</li>
+          <li>It lowers risk; it cannot prove that an order is real.</li>
+          <li>No shop uses it yet, so I have no drop in returns to report.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
+</aside>
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Websites and apps</span>
+    <span>Sample orders only, not client work.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+</body>
+</html>

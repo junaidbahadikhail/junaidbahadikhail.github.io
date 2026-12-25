@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Cash on delivery order check: sample by Quillfield Studio</title>
+<style>
+:root { --bg:#F6F3EC; --card:#fff; --text:#1B1F24; --muted:#5B6470; --line:#E3DDD0; --brand:#0F2A3D; }
+* { box-sizing: border-box; } body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,"Segoe UI",sans-serif; }
+.top { background:var(--brand); color:#fff; padding:18px 16px; } .top h1 { margin:0; font-size:1.2rem; } .top p { margin:4px 0 0; color:#C9D6E2; font-size:.88rem; }
+.wrap { max-width:1180px; margin:0 auto; padding:16px; }
+.tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+.tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .tile b { display:block; font-size:1.6rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:grid; gap:8px; align-content:start; }
+.card header { display:flex; justify-content:space-between; gap:8px; align-items:start; } .meta { margin:0; color:var(--muted); font-size:.88rem; }
+.status { font-size:.75rem; font-weight:800; padding:3px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; }
+.status--waiting { background:#FFE7A3; color:#5C4300; } .status--approved { background:#D9F0E2; color:#1F5F3D; } .status--rejected { background:#FDE0DC; color:#8A1C12; }
+.risk { display:flex; gap:12px; align-items:center; padding:10px; border-radius:10px; } .risk span { font-size:.88rem; }
+.score { font-size:1.5rem; font-weight:800; min-width:52px; height:52px; border-radius:12px; display:grid; place-items:center; color:#fff; }
+.risk--low { background:#E8F5EC; color:#173B26; } .risk--low .score { background:#1F7A4D; }
+.risk--medium { background:#FFF4D6; color:#4D3A00; } .risk--medium .score { background:#B4532A; }
+.risk--high { background:#FDE8E6; color:#5C130C; } .risk--high .score { background:#B42318; }
+.reasons { margin:0; padding-left:18px; font-size:.88rem; } .reasons.ok { padding:0; color:#1F7A4D; }
+details summary { cursor:pointer; font-weight:650; font-size:.9rem; } pre { white-space:pre-wrap; font:.85rem/1.6 system-ui,sans-serif; background:#E8F5EC; color:#173B26; padding:10px; border-radius:8px; margin:6px 0 0; }
+pre[lang=ur] { font-family:"Noto Nastaliq Urdu",system-ui,sans-serif; line-height:2; }
+.note { margin:0; font-size:.88rem; color:var(--muted); }
+h2 { font-size:1.05rem; margin:24px 0 8px; } .log-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.88rem; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); } th { color:var(--muted); font-weight:650; }
+.ran { color:#1F7A4D; font-weight:700; } .refused { color:#B42318; font-weight:700; }
+@media (max-width:700px) { .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid { grid-template-columns:minmax(0,1fr); } }
+.qs-bar { margin: 0; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 18px; background: #0E0E0E; color: #fff; font: 500 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+.qs-bar span { padding: 10px 0; } .qs-bar a { color: #fff; padding: 12px 0; min-height: 20px; }
+.lead { margin:0 0 16px; max-width:70ch; }
+.btn { min-height:44px; padding:10px 18px; border:1px solid var(--brand); border-radius:999px; background:#fff; color:var(--brand); font:600 15px/1.2 inherit; font-family:inherit; cursor:pointer; }
+.btn--go { background:var(--brand); color:#fff; } .btn:active { opacity:.72; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #C22C06; outline-offset:2px; }
+.do, .row { display:flex; flex-wrap:wrap; gap:8px; } .row { margin:16px 0 0; }
+details summary { padding:10px 0; } .card details { margin:-6px 0; }
+.try { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 16px; }
+.try h2 { margin:0 0 12px; } .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.fields label { display:grid; gap:4px; font-size:.88rem; font-weight:600; } .fields input:not([type=checkbox]) { min-height:44px; padding:8px 12px; border:1px solid #8a9199; border-radius:8px; font:inherit; font-weight:400; width:100%; background:#fff; color:inherit; }
+.fields .check { display:flex; align-items:center; gap:10px; min-height:44px; align-self:end; } .check input { width:20px; height:20px; }
+.say { min-height:1.5em; margin:12px 0 0; font-weight:600; } .new { outline:3px solid var(--brand); outline-offset:2px; }
+</style>
+</head>
+<body>
+<p class="qs-bar"><span>Sample tool. The orders and customers are made up.</span> <a href="../index.html">About this project</a></p>
+<header class="top"><h1>Cash on delivery order check</h1><p>Each new order gets a risk score with reasons. Nothing goes to the courier until a person says yes.</p></header>
+<main class="wrap">
+  <p class="lead">Approve or reject the orders below, then download the courier sheet. Only approved orders go in it. Nothing is sent, and nothing you type leaves this page.</p>
+  <noscript><p class="lead"><b>This demo needs JavaScript.</b> The project page has pictures of it.</p></noscript>
+  <form class="try" id="try" aria-labelledby="h-try">
+    <h2 id="h-try">Try your own order</h2>
+    <div class="fields">
+      <label>Name<input name="name" value="Bilal" autocomplete="off"></label>
+      <label>Phone<input name="phone" value="0300-00" inputmode="tel" autocomplete="off"></label>
+      <label>Address<input name="address" value="near the market" autocomplete="off"></label>
+      <label>City in the address<input name="city" value="Multan" autocomplete="off"></label>
+      <label>City chosen in the cart<input name="cart" value="Lahore" autocomplete="off"></label>
+      <label>Amount in rupees<input name="total" value="120000" inputmode="numeric" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="first" checked>First order from this customer</label>
+    </div>
+    <div class="row"><button class="btn btn--go" type="submit">Check this order</button></div>
+  </form>
+  <section class="tiles" id="tiles" aria-label="Totals"></section>
+  <section class="grid" id="orders" aria-label="Orders"></section>
+  <div class="row"><button class="btn btn--go" type="button" id="sheet">Download the courier sheet</button><button class="btn" type="button" id="again">Start again</button></div>
+  <p class="say" id="say" role="status"></p>
+  <h2>What ran and what was refused</h2>
+  <div class="log-wrap" tabindex="0" role="group" aria-label="Log"><table><thead><tr><th scope="col">Time</th><th scope="col">Step</th><th scope="col">Outcome</th><th scope="col">Order</th><th scope="col">Detail</th></tr></thead><tbody id="log"></tbody></table></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

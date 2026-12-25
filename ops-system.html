@@ -18,7 +18,9 @@
 <meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +36,7 @@
 }
 </script>
 </head>
-<body>
+<body class="inner">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
@@ -57,20 +59,23 @@
   <div class="wrap">
     <p class="crumb"><a href="index.html">Home</a> / <a href="work.html">Work</a> / Approval gate</p>
 
-    <header class="cs-head">
-      <p class="code rise"><b>3200</b> Case study · my own system</p>
-      <h1 class="rise d1">An approval gate for AI agents</h1>
-      <p class="lede rise d2">A system I run for my own work. AI assistants research, draft proposals and applications, write scripts and render videos. None of them can send, post, submit or buy anything. Every outbound action passes one gate, and the gate opens only for the exact item I approved, once, unless a standing rule I switched on covers it. A short allowlist (email to myself, my Notion mirror, private video edits) passes by rule.</p>
-      <dl class="strip rise d3">
+    <header class="opening">
+      <div>
+        <p class="what-it-is rise">Case study · my own system</p>
+        <h1 class="rise d1">An approval gate for AI agents</h1>
+        <p class="lede rise d2">A system I run for my own work. AI assistants research, draft proposals and applications, write scripts and render videos. None of them can send, post, submit or buy anything. Every outbound action passes one gate, and the gate opens only for the exact item I approved, once, unless a standing rule I switched on covers it. A short allowlist (email to myself, my Notion mirror, private video edits) passes by rule.</p>
+      </div>
+      <img class="rise d2" src="img/shapes/gate.webp" alt="A line of cartons passing under a black gate. Orange cartons wait before it; none are orange after it." width="820" height="500" style="width:100%;height:auto">
+    </header>
+    <dl class="strip rise d3">
         <div><dt>Agents</dt><dd><span class="f" data-src="Agent definition files in the project, counted 27 Nov 2026">30</span> drafting, none sending</dd></div>
         <div><dt>Safety hooks</dt><dd><span class="f" data-src="hooks folder, 28 Nov 2026: 5 Python files, one of them (tdod_common.py) a shared helper, so 4 hooks">4</span>; the outbound gate denies by default</dd></div>
         <div><dt>Gate tests</dt><dd><span class="f" data-src="Approval gate self-test, run 27 Nov 2026: 92 PASS, 0 FAIL">92 / 92</span> passing</dd></div>
         <div><dt>Code</dt><dd>Private. Walkthrough on a call.</dd></div>
       </dl>
-    </header>
 
     <section aria-labelledby="h-path">
-      <h2 class="code" id="h-path"><b>3210</b> The only way out</h2>
+      <h2 id="h-path">The only way out</h2>
       <div class="pipeline">
         <div><span class="n">01</span><h3>Draft</h3><p>An agent writes the item and the exact tool arguments to a file.</p></div>
         <div><span class="n">02</span><h3>Review</h3><p>A separate read-only reviewer marks it PASS or FAIL: honesty, disclosure, rights, contact rules, secrets.</p></div>
@@ -96,7 +101,7 @@
     </section>
 
     <section aria-labelledby="h-log">
-      <h2 class="code" id="h-log"><b>3220</b> From the self-test, 27 Nov 2026</h2>
+      <h2 id="h-log">From the self&#8209;test, 27 Nov 2026</h2>
 <pre class="log" aria-label="Excerpt of the gate self-test output"><span class="c"># excerpt, unedited lines; 92 PASS, 0 FAIL in the full run</span>
 <span class="p">PASS</span> gate  upwork proposal without token denied: got deny (needs_approval), want deny
 <span class="p">PASS</span> gate  upwork proposal with email denied even with token: got deny (upwork_contact), want deny
@@ -112,7 +117,7 @@
 
     <section aria-labelledby="h-role">
       <div class="role">
-        <h2 class="code" id="h-role"><b>3230</b> My role</h2>
+        <h2 id="h-role">My role</h2>
         <blockquote>My own system. I set the rules and decide every approval.</blockquote>
         <p>I wrote the rules the system enforces, decided what counts as an approval, and read every item before typing a yes. The same pattern fits any business that wants agents drafting work without letting them act on their own.</p>
       </div>
@@ -121,18 +126,20 @@
   </div>
 </main>
 
-<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#0E0E0E;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
-  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Segoe UI Variable Display','Segoe UI','Helvetica Neue',sans-serif;text-transform:uppercase;color:#0E0E0E">Need something like this?</p>
-  <p style="margin:0 0 18px;max-width:60ch;color:#4A4A4A;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
-  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
-    <a href="contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
-    <a href="work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">See all work</a>
-  </p>
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="work.html">See all work</a>
+    </div>
+  </div>
 </aside>
 <footer class="foot">
   <div class="wrap">
     <span>Quillfield Studio &middot; Junaid Ahmed, founder &middot; Islamabad, Pakistan. Remote.</span>
-    <span>No cookies, no trackers, no web fonts.</span>
+    <span>No cookies, no trackers, no third-party fonts.</span>
   </div>
 </footer>
 

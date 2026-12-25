@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Order Helper: sample app by Quillfield Studio</title>
+  <meta name="description" content="Paste a WhatsApp order, get a draft bill and a stock check. Works offline; demo data.">
+  <meta name="theme-color" content="#0F2A3D">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <p class="qs-bar"><span>Sample app. The shop, products and prices are made up.</span> <a href="../index.html">About this project</a></p>
+  <header class="top">
+    <div class="wrap top__inner">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <h1>Order Helper</h1>
+        <p>WhatsApp order to draft bill and stock check</p>
+      </div>
+      <span class="demo-tag">Demo data</span>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="h-paste">
+      <h2 id="h-paste"><span class="step">1</span> Paste the WhatsApp message</h2>
+      <label class="visually-hidden" for="msg">WhatsApp message</label>
+      <textarea id="msg" rows="7" dir="auto" placeholder="Example: AoA, 2 tubular battery 200ah aur 1 inverter 3.2kw chahiye. Gulberg Lahore. Naam: Ali, 0300-0000001, COD"></textarea>
+      <div class="row">
+        <button class="btn btn--primary" id="read" type="button">Read order</button>
+        <span class="muted small">Try:</span>
+        <button class="chip" type="button" data-sample="0">Roman Urdu</button>
+        <button class="chip" type="button" data-sample="1">English list</button>
+        <button class="chip" type="button" data-sample="2">اردو</button>
+      </div>
+      <p class="muted small">Nothing leaves this phone. The app reads the text here and never sends a message.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-check" id="check" hidden>
+      <h2 id="h-check"><span class="step">2</span> Check what it read</h2>
+      <div class="fields">
+        <label>Name<input id="f-name" dir="auto" autocomplete="off"></label>
+        <label>Phone<input id="f-phone" inputmode="tel" autocomplete="off"></label>
+        <label>City<select id="f-city"></select></label>
+        <label>Payment
+          <select id="f-pay">
+            <option>Cash on delivery</option>
+            <option>Paid in advance</option>
+          </select>
+        </label>
+        <label class="span2">Address<input id="f-address" dir="auto" autocomplete="off"></label>
+      </div>
+      <div id="flags" class="flags" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table class="items">
+          <caption class="visually-hidden">Items in the order</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Off per unit</th><th scope="col">Stock</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead>
+          <tbody id="lines"></tbody>
+        </table>
+      </div>
+      <button class="btn btn--ghost" id="add" type="button">+ Add item</button>
+    </section>
+
+    <section class="card bill-card" aria-labelledby="h-bill" id="billbox" hidden>
+      <h2 id="h-bill"><span class="step">3</span> Draft bill</h2>
+      <div class="bill" id="bill"></div>
+      <div class="row actions">
+        <button class="btn btn--wa" type="button" data-copy="en">Copy reply</button>
+        <button class="btn btn--wa" type="button" data-copy="ur">اردو جواب</button>
+        <button class="btn btn--ghost" type="button" id="json">Penguin draft (JSON)</button>
+        <button class="btn btn--ghost" type="button" id="print">Print</button>
+        <button class="btn btn--ghost" type="button" id="save">Save draft</button>
+      </div>
+      <p class="muted small" id="status" role="status"></p>
+      <details class="reply-preview">
+        <summary>See the reply text</summary>
+        <pre id="reply"></pre>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="h-drafts" id="draftsbox" hidden>
+      <h2 id="h-drafts">Saved drafts</h2>
+      <ul id="drafts" class="drafts"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Sample app by Quillfield Studio. Products, prices and stock are made up. Works offline once opened.</p>
+  </footer>
+</body>
+</html>

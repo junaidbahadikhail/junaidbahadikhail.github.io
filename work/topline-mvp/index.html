@@ -18,9 +18,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
 </head>
-<body>
+<body class="inner">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
@@ -40,7 +42,7 @@
     <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Topline Academy</p>
 
     <header class="cs-head">
-      <p class="code rise"><b>4200</b> Self-built MVP, not client work</p>
+      <p class="what-it-is rise">Self-built MVP, not client work</p>
       <h1 class="rise d1">Topline Academy, an online classroom MVP</h1>
       <p class="lede rise d2">A web app for running online classes for AI and tech students in Pakistan: schedule live and recorded classes, approve payments by hand, and give students, instructors and admins their own dashboards. It is a first version. I built it as my own product, not for a client.</p>
       <dl class="strip rise d3">
@@ -62,7 +64,7 @@
     </section>
 
     <section aria-labelledby="h-screen">
-      <p class="code"><b>4210</b> <span id="h-screen">Screen</span></p>
+      <h2 id="h-screen">Screen</h2>
       <figure class="shot">
         <img src="img/home.png" width="1440" height="680" alt="Topline Academy home page: the heading Pakistan's branded online classroom for AI and tech students, two buttons, Browse Classes and Register Now, and a card listing four MVP features.">
         <figcaption><b>Live page</b>The home page, taken from the live site on 2026-11-28. It has no student data on it.</figcaption>
@@ -84,7 +86,7 @@
     </section>
 
     <section aria-labelledby="h-num">
-      <p class="code"><b>4220</b> <span id="h-num">The numbers</span></p>
+      <h2 id="h-num">The numbers</h2>
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
@@ -98,7 +100,7 @@
 
     <section aria-labelledby="h-role">
       <div class="role">
-        <p class="code"><b>4230</b> <span id="h-role">My role</span></p>
+        <h2 id="h-role">My role</h2>
         <blockquote>My own build, not client work.</blockquote>
         <p>I decided what the product is for, which features go in the first version, and that payments are approved by a person.</p>
       </div>
@@ -119,13 +121,15 @@
   </div>
 </main>
 
-<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#0E0E0E;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
-  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Segoe UI Variable Display','Segoe UI','Helvetica Neue',sans-serif;text-transform:uppercase;color:#0E0E0E">Need something like this?</p>
-  <p style="margin:0 0 18px;max-width:60ch;color:#4A4A4A;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
-  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
-    <a href="../../contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
-    <a href="../../work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">See all work</a>
-  </p>
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
 </aside>
 <footer class="foot">
   <div class="wrap">

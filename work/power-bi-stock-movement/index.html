@@ -32,97 +32,56 @@
   }
 }
 </script>
-<style>
-  :root {
-    --bg:#f5f1e7; --surface:#fff; --surface2:#faf8f3; --ink:#211d1a;
-    --muted:#6b625a; --subtle:#948b81; --line:#e4ddd0; --line2:#cfc5b4;
-    --stop:#a8392f; --go:#2f6d4f; --amber:#0E0E0E;
-    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-    --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
-    color-scheme:light;
-  }
-  @media (prefers-color-scheme:dark) {
-    :root { --bg:#16130f; --surface:#201c17; --surface2:#262119; --ink:#f2ece1;
-            --muted:#b3a998; --subtle:#8a8073; --line:#332c23; --line2:#453c30;
-            --stop:#e58575; --go:#6fbf92; color-scheme:dark; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
-  header{padding:52px 0 30px;border-bottom:1px solid var(--line)}
-  h1{font:600 32px/1.2 var(--sans);margin:0 0 12px;letter-spacing:-.02em}
-  .lede{color:var(--muted);font-size:17px;margin:0}
-  .flag{display:inline-block;margin-top:18px;font:600 11px var(--mono);
-    text-transform:uppercase;letter-spacing:.08em;color:var(--amber);
-    border:1px solid var(--amber);border-radius:999px;padding:5px 13px}
-  h2{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;
-    color:var(--subtle);margin:44px 0 12px}
-  p{margin:0 0 16px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px;margin:8px 0 4px}
-  @media(min-width:520px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
-  .kpi .v{font:600 22px/1.15 var(--mono);letter-spacing:-.02em}
-  .kpi .l{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;
-    color:var(--subtle);margin-bottom:6px}
-  .kpi.go .v{color:var(--go)}
-  .callout{background:var(--surface2);border-left:3px solid var(--amber);
-    padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0;color:var(--muted);font-size:15px}
-  .cta{display:inline-block;margin:12px 8px 12px 0;background:var(--amber);color:#fff;
-    text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;font-size:15px}
-  .cta:hover{background:#000000}
-  .cta.secondary{background:transparent;color:var(--ink);border:1px solid var(--line2)}
-  .cta.secondary:hover{background:var(--surface2)}
-  ol,ul{padding-left:22px} li{margin-bottom:10px}
-  code{font:400 13.5px var(--mono);background:var(--surface2);padding:2px 5px;
-    border-radius:4px;border:1px solid var(--line)}
-  pre{background:var(--surface2);border:1px solid var(--line);border-radius:8px;
-    padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6}
-  pre code{background:none;border:none;padding:0}
-  .sx{overflow-x:auto;margin:16px 0}
-  table{width:100%;min-width:480px;border-collapse:collapse;font-size:14px}
-  th{text-align:left;font:600 10.5px var(--mono);text-transform:uppercase;
-    letter-spacing:.06em;color:var(--subtle);padding:9px 10px;
-    border-bottom:1px solid var(--line2);white-space:nowrap}
-  td{padding:9px 10px;border-bottom:1px solid var(--line)}
-  td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
-    font:400 12.5px var(--mono);color:var(--subtle)}
-  a{color:var(--amber)}
-@media(max-width:519px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:19px;overflow-wrap:anywhere}}
-</style><style id="studio-skin">
-:root{color-scheme:light;--bg:#EDEDED;--sand:#EDEDED;--surface:#FFFFFF;--paper:#FFFFFF;--surface2:#FAF9F6;--ink:#0E0E0E;
---muted:#51565A;--subtle:#686D71;--line:#E1DED6;--line2:#C9C5BB;--amber:#0E0E0E;--amber-dark:#000000;--stop:#A8392F;--go:#2F6D4F}
-body{background:#EDEDED;color:#0E0E0E}
-h1{font-family:"Segoe UI Variable Display","Segoe UI","Helvetica Neue",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.005em;line-height:1}
-a:not(.cta){color:#0E0E0E}
-.cta{background:#0E0E0E;color:#fff}
-.cta:hover{background:#0E0E0E;color:#fff}
-</style>
-</head><body><div class="wrap">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+<link rel="stylesheet" href="../../assets/report.css">
+</head>
+<body class="inner rep">
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <p style="margin:0 0 18px;font:500 13px/1.4 ui-monospace,Consolas,monospace"><a href="../../index.html">Quillfield Studio</a> &middot; <a href="../../services.html">Services</a> &middot; <a href="../../work.html">Work</a> &middot; <a href="../../contact.html">Contact</a></p>
-  <h1>A stock movement roll-forward, in Power BI's own shape</h1>
-  <p class="lede">Opening, receipts, issues and adjustments rolling into a closing
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <span class="links">
+      <a href="../../work.html" aria-current="page">Work</a>
+      </span>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Stock roll-forward</p>
+
+    <header class="cs-head">
+      <p class="what-it-is rise">Synthetic dataset · four warehouses · self-built demonstration · not client work</p>
+      <h1 class="rise d1">A stock movement roll-forward, in Power BI's own shape</h1>
+      <p class="lede rise d2">Opening, receipts, issues and adjustments rolling into a closing
   quantity that a stock team and a finance team would both land on: modelled as a
   Power BI star schema, verified in a second, independent implementation, and
   rendered here as a report anyone can open without installing anything.</p>
-  <span class="flag">Synthetic dataset · four warehouses · self-built demonstration ·
-  not client work</span>
-</header>
+    </header>
 
-<h2>The result</h2>
+    <section class="prose" aria-labelledby="h-the-result">
+      <h2 id="h-the-result">The result</h2>
+      <div class="body">
 <div class="kpis">
-  <div class="kpi"><div class="l">Warehouses</div><div class="v">4</div></div>
-  <div class="kpi"><div class="l">Months</div><div class="v">18</div></div>
-  <div class="kpi go"><div class="l">Checks passed</div><div class="v">34 / 34</div></div>
-  <div class="kpi"><div class="l">Bidirectional relationships</div><div class="v">0</div></div>
+  <div class="kpi"><div class="v"><span class="f" data-src="Roll-forward demo: model and verify.py run">4</span></div><div class="l">Warehouses</div></div>
+  <div class="kpi"><div class="v"><span class="f" data-src="Roll-forward demo: model and verify.py run">18</span></div><div class="l">Months</div></div>
+  <div class="kpi"><div class="v"><span class="f" data-src="Roll-forward demo: model and verify.py run">34 / 34</span></div><div class="l">Checks passed</div></div>
+  <div class="kpi"><div class="v"><span class="f" data-src="Roll-forward demo: model and verify.py run">0</span></div><div class="l">Bidirectional relationships</div></div>
 </div>
 
-<a class="cta" href="rollforward-report.html">Open the two-page report &rarr;</a>
-<a class="cta secondary" href="../stock-ledger-tieout/index.html">See the companion tie-out piece &rarr;</a>
+<div class="actions"><a class="btn" href="rollforward-report.html">Open the two-page report</a><a class="btn ghost" href="../stock-ledger-tieout/index.html">See the companion tie-out piece</a></div>
+      </div>
+    </section>
 
-<h2>Why this exists</h2>
+    <section class="prose" aria-labelledby="h-why-this-exists">
+      <h2 id="h-why-this-exists">Why this exists</h2>
+      <div class="body">
 <p><a href="../stock-ledger-tieout/index.html">A companion piece</a> already proved
 the method on the same kind of NAV/Business Central-shaped tables: plant faults at
 known figures, recover them by logic that never reads the answer, verify to the
@@ -131,8 +90,12 @@ which is the exact deliverable most buyers running this kind of stock question a
 actually asking for. This piece exists to close that specific gap: the same
 verification discipline, applied to a Power BI-shaped model instead of a database
 query.</p>
+      </div>
+    </section>
 
-<h2>The dataset</h2>
+    <section class="prose" aria-labelledby="h-the-dataset">
+      <h2 id="h-the-dataset">The dataset</h2>
+      <div class="body">
 <p>Eighteen months across four warehouses, 900 SKUs, ~45,000 item ledger entries. It uses the same generation method and the same random seed as the companion piece,
 extended by one warehouse and by the one movement type that dataset never had,
 stock adjustments. Every entry carries a signed quantity. It is positive for a receipt
@@ -149,8 +112,12 @@ second time in plain Python and check the two against each other and against the
 SQL roll-forward, for every warehouse and every month. That is slower to build and less
 impressive to glance at, but it is a version that can be checked line by line. Every
 number in the report linked above passed that check before this page existed.</div>
+      </div>
+    </section>
 
-<h2>The model</h2>
+    <section class="prose" aria-labelledby="h-the-model">
+      <h2 id="h-the-model">The model</h2>
+      <div class="body">
 <p>One fact table at item-ledger-entry grain, four dimensions: Date, Item,
 Warehouse and Movement Type, each related to the fact in one direction only, dimension
 to fact. There are no bidirectional relationships anywhere in the model. There are five measures, and these three show the
@@ -167,15 +134,23 @@ Opening Stock Qty =
 [Closing Stock Qty] - [Receipts Stock Qty] - [Issues Stock Qty] - [Adjustments Stock Qty]</code></pre>
 <p>The full five measures and the table-by-table model design are in the build files (private; walkthrough on a call). This is what would be pasted into Power BI Desktop; it has
 not been pasted into Power BI Desktop, for the reason above.</p>
+      </div>
+    </section>
 
-<h2>What the report shows</h2>
+    <section class="prose" aria-labelledby="h-what-the-report-shows">
+      <h2 id="h-what-the-report-shows">What the report shows</h2>
+      <div class="body">
 <p>Two pages, matching the two things a stock-vs-finance argument actually needs.
 Page one puts all four warehouses side by side, one roll-forward per month, so
 "whose number is right" has a single visible answer. Page two drills from a
 closing-stock figure down to the individual item ledger entries that sum to it. It shows one worked warehouse-and-category example per warehouse, at item level, with the
 sum shown ticking against the figure above it.</p>
+      </div>
+    </section>
 
-<h2>How it was verified</h2>
+    <section class="prose" aria-labelledby="h-how-it-was-verified">
+      <h2 id="h-how-it-was-verified">How it was verified</h2>
+      <div class="body">
 <p>The generator plants ground truth as it writes each entry: a running balance,
 kept the way a ledger keeper would keep one, never touched by the SQL or the DAX
 logic that gets checked against it. Two independent recoveries then have to agree
@@ -189,8 +164,12 @@ and all five measures agreeing with the SQL for every one of the 72
 warehouse-months. <code>verify.py</code> was run against a deliberately broken
 version of the roll-forward during this build and it failed, as it should: a
 script that cannot fail proves nothing.</p>
+      </div>
+    </section>
 
-<h2>Honest limits</h2>
+    <section class="prose" aria-labelledby="h-honest-limits">
+      <h2 id="h-honest-limits">Honest limits</h2>
+      <div class="body">
 <p>The dataset is synthetic and the adjustments were generated, not recovered from
 a real stock count: this demonstrates a method and a model design, not a client
 outcome. No <code>.pbix</code> file exists; see the decision above. The drill-through
@@ -200,17 +179,34 @@ underlying view answers any of them. The reconciliation engine is SQLite, not
 Postgres like the companion piece, specifically so <code>verify.py</code> runs on any machine
 without a database server or a superuser password. The verifier and the build files are private, with a walkthrough on a call. The SQL
 itself would port to Postgres largely unchanged.</p>
+      </div>
+    </section>
 
-<aside class="next-step" aria-label="Next step" style="box-sizing:border-box;max-width:1080px;margin:56px auto;padding:28px 24px;border:1px solid rgba(22,24,26,.28);background:#fff;color:#0E0E0E;font-family:'Segoe UI',system-ui,sans-serif;width:calc(100% - 40px)">
-  <p style="margin:0 0 8px;font:700 clamp(1.5rem,5vw,2.1rem)/1.1 'Segoe UI Variable Display','Segoe UI','Helvetica Neue',sans-serif;text-transform:uppercase;color:#0E0E0E">Need something like this?</p>
-  <p style="margin:0 0 18px;max-width:60ch;color:#4A4A4A;font-size:1rem;line-height:1.55">Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
-  <p style="margin:0;display:flex;flex-wrap:wrap;gap:12px">
-    <a href="../../contact.html#brief" style="display:inline-block;padding:13px 20px;background:#0E0E0E;color:#fff;text-decoration:none;font-weight:600">Write a short brief</a>
-    <a href="../../work.html" style="display:inline-block;padding:13px 20px;border:1px solid rgba(22,24,26,.45);color:#0E0E0E;text-decoration:none;font-weight:600">See all work</a>
-  </p>
+  </div>
+</main>
+
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
 </aside>
-<footer>
-  Synthetic data. Reproducible from a fixed seed. No client information of any kind
-  appears in this piece, because none was used to build it.
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Junaid Ahmed</span>
+    <span>Synthetic data. Reproducible from a fixed seed. No client information of any kind appears in this piece, because none was used to build it.</span>
+  </div>
 </footer>
-</div></body></html>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+</body>
+</html>

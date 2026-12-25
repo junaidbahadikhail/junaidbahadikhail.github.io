@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse rack builder in 3D | Quillfield Studio</title>
+<meta name="description" content="An interactive 3D sample by Junaid Ahmed: build a warehouse rack, turn it, take it apart, and get the parts list and a quote request. Made-up product.">
+<meta property="og:title" content="Warehouse rack builder in 3D">
+<meta property="og:description" content="An interactive 3D sample by Junaid Ahmed: build a warehouse rack, turn it, take it apart, and get the parts list and a quote request. Made-up product.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/rack-builder/index.html">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+<link rel="stylesheet" href="../../assets/rack.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <span class="links">
+      <a href="../../work.html" aria-current="page">Work</a>
+      </span>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="rb">
+    <div class="rb-words">
+      <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Rack builder</p>
+      <header class="cs-head">
+        <p class="what-it-is rise">Interactive sample. Made-up product.</p>
+        <h1 class="rise d1">Build a warehouse rack</h1>
+        <p class="lede rise d2">Choose the size, turn it round, take it apart. The parts list and the quote request follow every change.</p>
+      </header>
+    </div>
+
+    <div class="rb-stage" role="group" aria-label="3D picture of the rack">
+      <img class="poster" src="../../img/rack-still.webp" width="1240" height="775" alt="A black pallet rack with four bays and three beam levels, loaded with cartons.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="rb-tag" data-tag="w" data-out="w" aria-hidden="true">8.1 m</p>
+      <p class="rb-tag" data-tag="h" data-out="h" aria-hidden="true">4.65 m</p>
+      <p class="rb-tag" data-tag="d" data-out="d" aria-hidden="true">1.0 m</p>
+      <p class="rb-tag roof" data-tag="c" data-out="c" aria-hidden="true">Ceiling 6.0 m</p>
+      <p class="rb-off">3D is off in this browser. The picture shows the starting rack. The list still follows your choices.</p>
+      <div class="rb-views">
+        <button class="rb-btn" type="button" data-view="0">Front</button>
+        <button class="rb-btn" type="button" data-view="0.62">Corner</button>
+        <button class="rb-btn" type="button" data-view="1.5708">Side</button>
+        <button class="rb-btn rb-apart" type="button" aria-pressed="false">Take it apart</button>
+      </div>
+    </div>
+
+    <div class="rb-form-col">
+      <noscript><p class="rb-form">The builder needs JavaScript. The picture shows the starting rack: 4 bays, 3 beam levels, 32 pallet places.</p></noscript>
+      <form class="rb-form" id="rack" hidden>
+        <fieldset><legend>Bays <small>side by side</small></legend><div class="rb-pick"><label><input type="radio" name="bays" value="1"><span>1</span></label><label><input type="radio" name="bays" value="2"><span>2</span></label><label><input type="radio" name="bays" value="3"><span>3</span></label><label><input type="radio" name="bays" value="4" checked><span>4</span></label><label><input type="radio" name="bays" value="5"><span>5</span></label><label><input type="radio" name="bays" value="6"><span>6</span></label></div></fieldset>
+        <fieldset><legend>Beam levels <small>above the floor</small></legend><div class="rb-pick"><label><input type="radio" name="levels" value="1"><span>1</span></label><label><input type="radio" name="levels" value="2"><span>2</span></label><label><input type="radio" name="levels" value="3" checked><span>3</span></label><label><input type="radio" name="levels" value="4"><span>4</span></label><label><input type="radio" name="levels" value="5"><span>5</span></label></div></fieldset>
+        <fieldset><legend>Pallets in each bay</legend><div class="rb-pick"><label><input type="radio" name="per" value="2" checked><span>2 across</span></label><label><input type="radio" name="per" value="3"><span>3 across</span></label></div></fieldset>
+        <fieldset><legend>Rows</legend><div class="rb-pick"><label><input type="radio" name="rows" value="1" checked><span>One row</span></label><label><input type="radio" name="rows" value="2"><span>Back to back</span></label></div></fieldset>
+        <fieldset><legend>Height between levels</legend><div class="rb-pick"><label><input type="radio" name="lh" value="1.2"><span>1.2 m</span></label><label><input type="radio" name="lh" value="1.5" checked><span>1.5 m</span></label><label><input type="radio" name="lh" value="1.8"><span>1.8 m</span></label></div></fieldset>
+        <fieldset><legend>Colour</legend><div class="rb-pick"><label><input type="radio" name="finish" value="black" checked><span>Black</span></label><label><input type="radio" name="finish" value="grey"><span>Grey</span></label><label><input type="radio" name="finish" value="white"><span>White</span></label></div></fieldset>
+        <fieldset><legend>Load <small>or click a pallet in the picture</small></legend><div class="rb-pick"><label><input type="radio" name="fill" value="none"><span>Empty</span></label><label><input type="radio" name="fill" value="half"><span>Half</span></label><label><input type="radio" name="fill" value="full" checked><span>Full</span></label></div></fieldset>
+        <fieldset>
+          <label class="rb-row" for="ceiling"><span>Your ceiling</span><output for="ceiling" data-out="ceiling">6.0 m</output></label>
+          <input type="range" id="ceiling" name="ceiling" min="3" max="12" step="0.5" value="6">
+          <div class="rb-fit" role="status" tabindex="-1"><p>It fits, with 0.3 m to spare above the top load.</p><button class="rb-btn" type="button" hidden>Make it fit</button></div>
+        </fieldset>
+
+        <section class="rb-out" aria-labelledby="h-out">
+          <h2 id="h-out">What you get</h2>
+          <dl class="rb-sizes">
+            <div><dt>Floor it stands on</dt><dd><span class="f" data-src="Counted from the parts in the model" data-out="size">8.1 × 1.0 m</span></dd></div>
+            <div><dt>Height of the frames</dt><dd><span class="f" data-src="Counted from the parts in the model" data-out="tall">4.65 m</span></dd></div>
+            <div><dt>Floor area</dt><dd><span class="f" data-src="Counted from the parts in the model" data-out="area">8.1 m²</span></dd></div>
+            <div><dt>Pallet places</dt><dd><span class="f" data-src="Counted from the parts in the model" data-out="places">32</span></dd></div>
+          </dl>
+          <div class="carton rb-carton"><ul class="rb-parts">
+            <li><button type="button" data-part="frames" aria-pressed="false">Frames <b data-out="frames">5</b></button></li>
+            <li><button type="button" data-part="beams" aria-pressed="false">Beams <b data-out="beams">24</b></button></li>
+            <li><button type="button" data-part="plates" aria-pressed="false">Floor plates <b data-out="plates">10</b></button></li>
+            <li hidden><button type="button" data-part="spacers" aria-pressed="false">Row spacers <b data-out="spacers">0</b></button></li>
+            <li><button type="button" data-part="pallets" aria-pressed="false">Pallets on it <b data-out="pallets">32 of 32</b></button></li>
+          </ul></div>
+          <p class="rb-hint">Click a part to see only that part in the picture.</p>
+        </section>
+
+        <section class="rb-ask" aria-labelledby="h-ask">
+          <h2 id="h-ask">The quote request</h2>
+          <textarea id="ask" readonly aria-labelledby="h-ask"></textarea>
+          <div class="actions"><button class="btn rb-copy" type="button">Copy the request</button></div>
+          <p class="rb-copied" role="status"></p>
+          <p class="rb-hint">This is a sample, so nothing is sent.</p>
+        </section>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="prose" aria-labelledby="h-why">
+      <h2 id="h-why">Why build a page like this</h2>
+      <div class="body">
+        <p>A buyer who needs a rack has to describe it: how long, how high, how many pallets. Usually that takes a few messages before anyone can price it. Here the buyer builds it, sees it, and the request arrives with sizes and a parts list.</p>
+        <p>The same idea fits anything sold in sizes and options: shelving, doors and windows, kitchens, tents, packaging.</p>
+      </div>
+    </section>
+    <section class="prose" aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <div class="body">
+        <ul>
+          <li><strong>One set of rules.</strong> The picture draws each frame, beam and floor plate as its own part, and the list uses the same rules, so the two agree.</li>
+          <li><strong>It says no.</strong> If the top load is higher than the ceiling, those pallets turn orange and one button makes the rack fit.</li>
+          <li><strong>Words first.</strong> The choices, the list and the request work before the 3D loads, and also in a browser without 3D.</li>
+          <li><strong>Any input.</strong> Mouse, touch and keyboard all reach every choice. With reduced motion switched on, parts move without animation.</li>
+        </ul>
+        <p>Made with three.js. No 3D model files: every part is drawn from its size.</p>
+      </div>
+    </section>
+    <section class="prose" aria-labelledby="h-limits">
+      <h2 id="h-limits">Honest limits</h2>
+      <div class="body">
+        <ul>
+          <li>The rack, its sizes and its parts are made up for this sample. It is not a real product and not client work.</li>
+          <li>It gives no load rating and no price. A real one would use the maker’s own rules, checked by the maker’s engineer.</li>
+          <li>Leave bolts, floor fixings and safety parts to the maker: they are not in the list.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
+</aside>
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Junaid Ahmed</span>
+    <span>Sample product. No cookies, no trackers, nothing is sent. 3D: three.js, <a href="../../assets/home3d-LICENSE.txt">MIT licence</a>.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+<script src="../../assets/rack.js" defer></script>
+</body>
+</html>

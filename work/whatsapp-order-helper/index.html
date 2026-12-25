@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp order to draft bill: a working app · Quillfield Studio</title>
+<meta name="description" content="A working sample app: paste a customer's WhatsApp message in English, Roman Urdu or Urdu and get a draft bill with stock check, delivery and total. Runs in your browser, sample data.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/whatsapp-order-helper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="WhatsApp order to draft bill: a working app · Quillfield Studio">
+<meta property="og:description" content="A working sample app: paste a customer's WhatsApp message in English, Roman Urdu or Urdu and get a draft bill with stock check, delivery and total. Runs in your browser, sample data.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/whatsapp-order-helper/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <span class="links">
+      <a href="../../work.html" aria-current="page">Work</a>
+      </span>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / WhatsApp order helper</p>
+
+    <header class="cs-head">
+      <p class="what-it-is rise">My own app, sample data</p>
+      <h1 class="rise d1" style="text-wrap:balance">WhatsApp order to draft bill</h1>
+      <p class="lede rise d2">Paste a customer's WhatsApp message and get a draft bill: the items, the quantities, the city, a stock check and the total. It reads English, Roman Urdu and Urdu. The shop, its products and its prices are made up. The app is real, and you can use it here.</p>
+      <dl class="strip rise d3">
+        <div><dt>Status</dt><dd>Working app, sample data</dd></div>
+        <div><dt>Reads</dt><dd>English, Roman Urdu and Urdu</dd></div>
+        <div><dt>Runs in</dt><dd>Your browser, on a phone or a computer</dd></div>
+      </dl>
+      <div class="actions rise d4" style="margin-top:28px">
+        <a class="btn" href="app/index.html?sample=0">Open the app</a>
+        <a class="btn ghost" href="app/index.html?sample=2">Try it in Urdu</a>
+      </div>
+      <p class="note" style="margin-top:12px">Nothing you paste is sent anywhere. Drafts you save stay in your own browser.</p>
+    </header>
+
+    <section class="prose" aria-labelledby="h-prob">
+      <h2 id="h-prob">The problem</h2>
+      <div class="body">
+        <p>A shop that sells on WhatsApp gets its orders as messages: half a sentence, two languages, no item codes. Someone reads each one, checks the shelf, works out delivery and types a bill. A wrong size or a missed line becomes a return.</p>
+        <p>This is the problem as I framed it for the sample. It is not taken from a real shop, and I claim no results.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-screen">
+      <h2 id="h-screen">Screens</h2>
+      <figure class="shot">
+        <img src="img/app.webp" width="1280" height="1546" alt="Order Helper: a Roman Urdu message on the left, the name, phone, city and three items it read on the right, and a draft bill of Rs 301,000 below. Sample data." loading="lazy" decoding="async">
+        <figcaption><b>Sample data</b>One message in Roman Urdu, what the app read from it, and the draft bill. Taken from the app on this page on 2026-12-25.</figcaption>
+      </figure>
+      <figure class="shot" style="margin-top:22px;max-width:420px">
+        <img src="img/app-urdu-phone.webp" width="780" height="2206" alt="Order Helper on a phone: a message in Urdu script, the name and city filled in, and a note that the message has no phone number. Sample data." loading="lazy" decoding="async">
+        <figcaption><b>Sample data</b>A message in Urdu script, on a phone. It says that the phone number is missing.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose" aria-labelledby="h-built">
+      <h2 id="h-built">What was built</h2>
+      <div class="body">
+        <ul>
+          <li><strong>Reading the message.</strong> Items, sizes, quantities, name, phone, city, address and payment. It knows shop words: "plates" are solar panels, "do" is two, "pindi" is Rawalpindi.</li>
+          <li><strong>No silent guesses.</strong> A battery with no size gets the usual size and a note listing the others. Anything it cannot read is listed, so no line disappears.</li>
+          <li><strong>Stock check.</strong> Each line says in stock, only a few left, or out of stock, and offers another item of the same type.</li>
+          <li><strong>Draft bill.</strong> Delivery by city, a discount per item, a print view, and a reply to copy in English or Urdu.</li>
+          <li><strong>Hand-over to accounts.</strong> The draft can be saved as a file in the shape my billing software, <a href="../../penguin.html">Penguin</a>, uses.</li>
+          <li><strong>Works offline.</strong> After the first visit it opens without a connection and can be added to a phone's home screen.</li>
+        </ul>
+        <p>A person stays in charge. The app drafts the bill and the reply; you read them, change what is wrong and send them yourself.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-test">
+      <h2 id="h-test">Checks and figures</h2>
+      <table class="ledger">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td class="fig"><span class="f" data-src="Automated tests of the app, run 2026-12-25">16 of 16</span></td><td class="what">Automated tests passing: reading, stock check, bill and reply text.</td><td class="src">Test run, 2026-12-25</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Order Helper app, sample buttons">3 <small>ways</small></span></td><td class="what">English, Roman Urdu and Urdu script, each with a sample message in the app.</td><td class="src">The app</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Network log while the three samples were read, 2026-12-25">0</span></td><td class="what">Requests to other websites while it read the three sample messages.</td><td class="src">Browser network log</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The products, prices and stock are sample data, not a real price list.</p>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <h2 id="h-role">My role</h2>
+        <blockquote>My own app, not client work.</blockquote>
+        <p>I chose the problem and set the rule that it drafts and a person sends. I decided what the sample shows and how it is labelled.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-lim">
+      <div class="limits">
+        <h3 id="h-lim">Limits</h3>
+        <ul>
+          <li>It knows a short made-up product list. A real shop needs its own products, prices and stock in it.</li>
+          <li>It reads the words it has been taught. New words are listed as unread until they are added.</li>
+          <li>It is not connected to WhatsApp. You copy the message in and the reply out.</li>
+          <li>No shop uses it yet, so I have no time savings to report.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
+</aside>
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Websites and apps</span>
+    <span>Sample data only, not client work.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+</body>
+</html>
