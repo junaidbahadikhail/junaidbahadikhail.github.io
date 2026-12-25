@@ -13,7 +13,7 @@
 .wrap { max-width:1180px; margin:0 auto; padding:16px; }
 .tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
 .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .tile b { display:block; font-size:1.6rem; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; align-items:start; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:grid; gap:8px; align-content:start; }
 .card header { display:flex; justify-content:space-between; gap:8px; align-items:start; } .meta { margin:0; color:var(--muted); font-size:.88rem; }
 .status { font-size:.75rem; font-weight:800; padding:3px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:.04em; }
@@ -39,21 +39,50 @@ th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);
 .btn--go { background:var(--brand); color:#fff; } .btn:active { opacity:.72; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #C22C06; outline-offset:2px; }
 .do, .row { display:flex; flex-wrap:wrap; gap:8px; } .row { margin:16px 0 0; }
-details summary { padding:10px 0; } .card details { margin:-6px 0; }
+details summary { padding:10px 0; min-height:44px; box-sizing:border-box; } .card details { margin:-6px 0; }
 .try { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 16px; }
 .try h2 { margin:0 0 12px; } .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
 .fields label { display:grid; gap:4px; font-size:.88rem; font-weight:600; } .fields input:not([type=checkbox]) { min-height:44px; padding:8px 12px; border:1px solid #8a9199; border-radius:8px; font:inherit; font-weight:400; width:100%; background:#fff; color:inherit; }
 .fields .check { display:flex; align-items:center; gap:10px; min-height:44px; align-self:end; } .check input { width:20px; height:20px; }
 .say { min-height:1.5em; margin:12px 0 0; font-weight:600; } .new { outline:3px solid var(--brand); outline-offset:2px; }
+
+/* the belt: every order is a carton, and it stops at the gate until a person says yes */
+.belt { display:grid; grid-template-columns:1fr 74px minmax(250px,.8fr); gap:0; margin:0 0 10px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.belt h2 { margin:0 0 10px; font-size:.95rem; } .zone { padding:14px 16px 0; display:flex; flex-direction:column; min-width:0; }
+.lane { display:flex; flex-wrap:wrap; align-content:flex-end; align-items:flex-end; gap:6px; min-height:64px; flex:1; }
+.zone--wait .lane { justify-content:flex-end; padding-bottom:4px; } .roll { height:16px; margin:0 -16px; background:repeating-linear-gradient(90deg,#39434d 0 12px,#56626e 12px 24px); }
+.gate { position:relative; background:linear-gradient(#0000 calc(100% - 16px),#39434d 0); } .gate i { position:absolute; bottom:0; left:50%; width:12px; height:92px; margin-left:-6px; background:#0F2A3D; border-radius:4px 4px 0 0; }
+.gate b { position:absolute; bottom:74px; left:50%; width:62px; height:9px; margin-left:-56px; border-radius:5px; background:repeating-linear-gradient(115deg,#F2A900 0 9px,#1B1F24 9px 18px); transform-origin:calc(100% - 6px) 50%; transition:transform .35s ease; }
+.gate.up b { transform:rotate(72deg); }
+.truck { position:relative; z-index:1; display:flex; align-items:flex-end; margin-top:auto; transition:transform .7s cubic-bezier(.5,0,.8,.6); } .truck.gone { transform:translateX(130%); } .truck.back { transition:none; transform:translateX(130%); }
+.truck .lane { background:#EEF1F3; border:3px solid #0F2A3D; border-radius:8px 4px 0 0; min-height:76px; padding:6px; align-content:flex-end; } .truck svg { flex:none; width:58px; display:block; }
+.road { height:16px; margin:0 -16px; background:#39434d; } .truck::before, .truck::after { content:""; position:absolute; bottom:-19px; width:18px; height:18px; border:5px solid #1B1F24; border-radius:50%; background:#C9D6E2; } .truck::before { left:28px; } .truck::after { right:18px; }
+.zone--no { grid-column:1/-1; flex-direction:row; align-items:center; gap:14px; padding:8px 16px; border-top:1px solid var(--line); background:#FDF3F1; } .zone--no h2 { margin:0; min-width:74px; } .zone--no .lane { min-height:48px; align-items:center; }
+.box { position:relative; width:58px; height:48px; padding:16px 0 0; border:1px solid #8d6a43; border-radius:4px; background:linear-gradient(#0000 0 0),linear-gradient(90deg,#0000 42%,#E8D3B0 42% 58%,#0000 58%) #C99C6B; color:#1B1F24; font:700 13px/1 system-ui,"Segoe UI",sans-serif; cursor:pointer; box-shadow:inset 0 -6px 0 rgba(70,40,10,.14); }
+.box span { position:absolute; left:5px; right:5px; bottom:5px; padding:3px 0; border-radius:3px; background:#fff; } .box b { position:absolute; top:-7px; right:-5px; min-width:26px; padding:4px 5px; border-radius:999px; color:#fff; font-size:12px; line-height:1; }
+.box--low b { background:#1F7A4D; } .box--medium b { background:#B4532A; } .box--high b { background:#B42318; } .box:hover { filter:brightness(1.06); }
+.picked { outline:3px solid var(--brand); outline-offset:2px; }
+@media (max-width:760px) { .belt { grid-template-columns:1fr 40px 1.05fr; } .zone { padding:12px 10px 0; } .roll, .road { margin:0 -10px; } .zone--no { padding:8px 10px; } .box { width:48px; } .gate b { width:44px; margin-left:-38px; } .truck svg { width:40px; } .truck::after { right:8px; } .truck::before { left:12px; } }
+@media (prefers-reduced-motion:reduce) { .truck, .gate b { transition:none; } }
 </style>
 </head>
 <body>
 <p class="qs-bar"><span>Sample tool. The orders and customers are made up.</span> <a href="../index.html">About this project</a></p>
 <header class="top"><h1>Cash on delivery order check</h1><p>Each new order gets a risk score with reasons. Nothing goes to the courier until a person says yes.</p></header>
 <main class="wrap">
-  <p class="lead">Approve or reject the orders below, then download the courier sheet. Only approved orders go in it. Nothing is sent, and nothing you type leaves this page.</p>
+  <p class="lead">Press a carton to see why it has its score, then approve or reject it. The courier takes only what you approved, and you get the sheet as a file. Nothing is sent, and nothing you type leaves this page.</p>
   <noscript><p class="lead"><b>This demo needs JavaScript.</b> The project page has pictures of it.</p></noscript>
-  <form class="try" id="try" aria-labelledby="h-try">
+  <section class="belt" id="belt" aria-label="Where each order is. Press a carton to see why it has its score.">
+    <div class="zone zone--wait"><h2>Waiting for a yes</h2><div class="lane" id="lane-waiting"></div><div class="roll"></div></div>
+    <div class="gate" id="gate" aria-hidden="true"><i></i><b></b></div>
+    <div class="zone zone--go"><h2>Courier</h2><div class="truck" id="truck"><div class="lane" id="lane-approved"></div><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M0 14h30q6 0 9 6l13 22q4 3 4 8v14H0Z" fill="#0F2A3D"/><path d="M8 22h20q4 0 6 4l8 14H8Z" fill="#9FC3E3"/><path d="M50 52h7v6h-7z" fill="#F2A900"/></svg></div><div class="road"></div></div>
+    <div class="zone zone--no"><h2>Rejected</h2><div class="lane" id="lane-rejected"></div></div>
+  </section>
+  <div class="row" style="margin:0 0 18px"><button class="btn btn--go" type="button" id="more">Send in a new order</button><button class="btn" type="button" id="sheet">Send the courier off</button><button class="btn" type="button" id="again">Start again</button></div>
+  <p class="say" id="say" role="status" style="margin:-8px 0 14px"></p>
+  <section class="tiles" id="tiles" aria-label="Totals"></section>
+  <section class="grid" id="orders" aria-label="Orders"></section>
+  <form class="try" style="margin-top:20px" id="try" aria-labelledby="h-try">
     <h2 id="h-try">Try your own order</h2>
     <div class="fields">
       <label>Name<input name="name" value="Bilal" autocomplete="off"></label>
@@ -66,10 +95,6 @@ details summary { padding:10px 0; } .card details { margin:-6px 0; }
     </div>
     <div class="row"><button class="btn btn--go" type="submit">Check this order</button></div>
   </form>
-  <section class="tiles" id="tiles" aria-label="Totals"></section>
-  <section class="grid" id="orders" aria-label="Orders"></section>
-  <div class="row"><button class="btn btn--go" type="button" id="sheet">Download the courier sheet</button><button class="btn" type="button" id="again">Start again</button></div>
-  <p class="say" id="say" role="status"></p>
   <h2>What ran and what was refused</h2>
   <div class="log-wrap" tabindex="0" role="group" aria-label="Log"><table><thead><tr><th scope="col">Time</th><th scope="col">Step</th><th scope="col">Outcome</th><th scope="col">Order</th><th scope="col">Detail</th></tr></thead><tbody id="log"></tbody></table></div>
 </main>

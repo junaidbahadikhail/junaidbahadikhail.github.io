@@ -44,7 +44,7 @@
     <header class="cs-head">
       <p class="what-it-is rise">Sample project, fictional shop</p>
       <h1 class="rise d1" style="text-wrap:balance">Shopify theme for cash on delivery</h1>
-      <p class="lede rise d2">A Shopify theme for Jugnu Power, a made-up shop that sells batteries, inverters and solar panels. The delivery charge follows the city, every product can be ordered on WhatsApp, and the whole shop also reads in Urdu, right to left. Click through it here.</p>
+      <p class="lede rise d2">A Shopify theme for Jugnu Power, a made-up shop that sells batteries, inverters and solar panels. The delivery charge follows the city, every product can be ordered on WhatsApp, and the whole shop also reads in Urdu, right to left. New: tell it what must stay on when the power goes, and it picks the inverter and batteries. Click through it here.</p>
       <dl class="strip rise d3">
         <div><dt>Status</dt><dd>Theme built, sample shop</dd></div>
         <div><dt>Made for</dt><dd>Shopify (Online Store 2.0)</dd></div>
@@ -52,6 +52,7 @@
       </dl>
       <div class="actions rise d4" style="margin-top:28px">
         <a class="btn" href="shop/index.html">Open the sample shop</a>
+        <a class="btn ghost" href="shop/index.html#planner">Try the power planner</a>
         <a class="btn ghost" href="shop/index-ur.html">Open it in Urdu</a>
       </div>
       <p class="note" style="margin-top:12px">You can browse, change options and see the cart page. Nothing can be ordered, and the WhatsApp buttons only show the message a customer would send.</p>
@@ -69,7 +70,11 @@
       <h2 id="h-screen">Screens</h2>
       <figure class="shot">
         <img src="img/home.webp" width="1280" height="900" alt="Jugnu Power sample shop, home page: Batteries, inverters and solar, paid in cash at your door, with buttons for all products and for WhatsApp." loading="lazy" decoding="async">
-        <figcaption><b>Sample shop</b>The home page. The shop and its drawings are made up. Pictures taken on 2026-12-25.</figcaption>
+        <figcaption><b>Sample shop</b>The home page. The shop and its drawings are made up. Pictures taken on 2026-12-26.</figcaption>
+      </figure>
+      <figure class="shot" style="margin-top:22px">
+        <img src="img/planner.webp" width="1280" height="900" alt="Power planner: a drawn house at night with lights, TV, fridge and water pump on, buttons to add each one, and the suggested inverter and two batteries with their prices." loading="lazy" decoding="async">
+        <figcaption><b>Sample shop</b>The power planner. Add a fan or a fridge and it comes on in the house, the battery level drops, and the set changes when it is too small.</figcaption>
       </figure>
       <figure class="shot" style="margin-top:22px">
         <img src="img/product.webp" width="1280" height="900" alt="Product page for a tubular battery: price, a saving, only 4 left, options, Add to cart, Order on WhatsApp, and the delivery charge for Lahore." loading="lazy" decoding="async">
@@ -88,6 +93,7 @@
           <li><strong>Delivery by city.</strong> The shop owner types one line per city: name, charge, days. The product page shows it and remembers the city.</li>
           <li><strong>Order on WhatsApp.</strong> The message carries the product, the option, the quantity and the price, and changes with them.</li>
           <li><strong>Cash on delivery everywhere.</strong> On the top bar, on every product card and in a box beside the price.</li>
+          <li><strong>Power planner.</strong> The buyer adds what must stay on and for how long. The page picks the smallest set that can carry it and puts the whole set in the cart. The shop owner sets the watts and the sets in the theme editor.</li>
           <li><strong>Free delivery line, low stock and savings.</strong> Set once in the theme settings.</li>
           <li><strong>Two languages.</strong> English and Urdu, with a switch in the header. Urdu uses the Nastaliq style where the phone or computer has it.</li>
           <li><strong>Light.</strong> No paid apps, no trackers and no outside fonts.</li>
@@ -101,7 +107,7 @@
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><td class="fig"><span class="f" data-src="Shopify Theme Check on the theme, run 2026-12-25">0 <small>errors</small></span></td><td class="what">Shopify's own theme checker: 0 errors and 0 warnings.</td><td class="src">Theme Check, 2026-12-25</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Shopify Theme Check on the theme, run 2026-12-26">0 <small>errors</small></span></td><td class="what">Shopify's own theme checker: 0 errors and 0 warnings.</td><td class="src">Theme Check, 2026-12-26</td></tr>
           <tr><td class="fig"><span class="f" data-src="Theme files: no app blocks">0 <small>apps</small></span></td><td class="what">Paid or free Shopify apps needed for these features.</td><td class="src">The theme</td></tr>
           <tr><td class="fig"><span class="f" data-src="Count of pages in the sample shop">19 <small>pages</small></span></td><td class="what">Pages in the sample shop you can open here.</td><td class="src">Sample shop</td></tr>
         </tbody>
@@ -122,6 +128,7 @@
         <h3 id="h-lim">Limits</h3>
         <ul>
           <li>Jugnu Power is fictional. Nothing here is for sale.</li>
+          <li>The planner uses typical watts and sample sets. A real shop enters its own, and an electrician should confirm the size.</li>
           <li>These pages are a still copy of the theme. Search, updating the cart and checkout need a real Shopify store.</li>
           <li>The theme has passed Shopify's checker, but it has not run on a live store yet.</li>
         </ul>

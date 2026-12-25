@@ -53,7 +53,7 @@
       <div class="actions rise d4" style="margin-top:28px">
         <a class="btn" href="demo.html?go" rel="noopener">Open the live demo</a>
       </div>
-      <p class="note" style="margin-top:12px">The demo starts a fresh copy of the site in your browser and takes up to a minute. It opens on WordPress's own site, playground.wordpress.net. What you type stays in your browser, and the copy disappears when you close the tab.</p>
+      <p class="note" style="margin-top:12px">The demo starts a fresh copy of the site in your browser and takes up to a minute. It opens on WordPress's own site, playground.wordpress.net. What you type is kept only in your own browser. Book a visit, then follow the link in the green box to see it as the clinic does.</p>
     </header>
 
     <section class="prose" aria-labelledby="h-prob">
@@ -71,8 +71,12 @@
         <figcaption><b>Sample project</b>Home page of the live demo, taken on 2026-12-25.</figcaption>
       </figure>
       <figure class="shot" style="margin-top:22px">
-        <img src="img/booking.webp" width="1280" height="800" alt="Booking page after a test booking: Booked, Check-up, 30 minutes, 2026-12-26 at 10:00. This is a demo, so no clinic will call." loading="lazy" decoding="async">
-        <figcaption><b>Sample project</b>The booking page after a test booking. Times run every 30 minutes from 10:00 to 18:30.</figcaption>
+        <img src="img/booking.webp" width="1366" height="768" alt="Booking page after a test booking: Booked, Tooth filling, 30 minutes, on Monday 28 December at 12:00. This is a demo, so no clinic will call. Below it, a link: You are the clinic, see it in the dashboard." loading="lazy" decoding="async">
+        <figcaption><b>Patient</b>The booking page after a test booking. Times run every 30 minutes from 10:00 to 18:30.</figcaption>
+      </figure>
+      <figure class="shot" style="margin-top:22px">
+        <img src="img/dashboard.webp" width="1280" height="800" alt="The Bookings list in the WordPress dashboard: day and time, service, name and phone number for nine sample visits, with the next visit first." loading="lazy" decoding="async">
+        <figcaption><b>Clinic</b>The same booking in the clinic's list, next visit first. All names and numbers are made up.</figcaption>
       </figure>
     </section>
 
@@ -81,7 +85,8 @@
       <div class="body">
         <ul>
           <li><strong>Five pages.</strong> Home, Services and prices, Book an appointment, About and Contact. The clinic edits them in the normal WordPress editor.</li>
-          <li><strong>Booking.</strong> Three services, Monday to Saturday. The form refuses a past date, a Sunday, a time outside opening hours, a missing name or phone, and a time someone has already booked. Each booking is saved privately and listed in the dashboard.</li>
+          <li><strong>Booking.</strong> Three services, Monday to Saturday. The form refuses a past date, a Sunday, a time outside opening hours, a missing name or phone, and a time someone has already booked. Booked times cannot be chosen in the list. If two people press the button for the same time together, one gets it and the other is asked to pick again, with their name and number still in the form.</li>
+          <li><strong>The clinic's list.</strong> Each booking is saved privately and shown in the dashboard with the day, service, name and phone number. Move a booking to the bin and its time is free again.</li>
           <li><strong>Message form.</strong> Messages are saved in the dashboard too, so nothing depends on an email arriving.</li>
           <li><strong>WhatsApp link.</strong> A click-to-chat link on the Contact page. The demo has no number in it.</li>
           <li><strong>Search basics.</strong> A description for each page, one main heading per page, and structured data that tells search engines this is a dentist.</li>
@@ -94,13 +99,13 @@
     <section aria-labelledby="h-test">
       <h2 id="h-test">Checks</h2>
       <figure class="shot">
-        <img src="img/selftest.webp" width="1280" height="693" alt="A test page inside a copy of the demo: 13 of 13 passed, with a line marked PASS for each check, from free slot accepted to bad nonce ignored." loading="lazy" decoding="async">
+        <img src="img/selftest.webp" width="1280" height="835" alt="A test page inside a copy of the demo: 18 of 18 passed, with a line marked PASS for each check, from free slot accepted to binned booking frees the time." loading="lazy" decoding="async">
         <figcaption><b>Test copy</b>A separate test copy of the site runs these checks against the booking code. The public demo does not include the test page.</figcaption>
       </figure>
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><td class="fig"><span class="f" data-src="Self-test page in a test copy of the demo, run 2026-12-25">13 of 13</span></td><td class="what">Checks shown above, all passing.</td><td class="src">Test copy, 2026-12-25</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Self-test page in a test copy of the demo, run 2026-12-26">18 of 18</span></td><td class="what">Checks shown above, all passing.</td><td class="src">Test copy, 2026-12-26</td></tr>
           <tr><td class="fig"><span class="f" data-src="Demo site menu: Home, Services and prices, Book an appointment, About, Contact">5 <small>pages</small></span></td><td class="what">Pages in the site.</td><td class="src">Live demo</td></tr>
           <tr><td class="fig"><span class="f" data-src="Booking form: time list from 10:00 to 18:30">30 <small>min</small></span></td><td class="what">Length of each booking slot.</td><td class="src">Live demo, booking form</td></tr>
         </tbody>
@@ -122,7 +127,7 @@
         <ul>
           <li>Neem Leaf Dental is fictional. No clinic uses this site.</li>
           <li>The demo has no hosting, domain, email or text reminders. A real build adds those, with the clinic's own photos, prices and number.</li>
-          <li>Bookings made in the demo stay in your browser and are lost when you close it.</li>
+          <li>Bookings made in the demo stay in your own browser. No clinic and no other visitor sees them.</li>
         </ul>
       </div>
     </section>

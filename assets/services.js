@@ -4,7 +4,7 @@
 (function () {
   var pin = document.querySelector(".svc-pin"), root = document.documentElement;
   if (!pin) return;
-  var wide = matchMedia("(min-width: 1240px)"), SHAPES = [0, 2, 3, 4, 5], started = false;   /* stock room, two equal books, the checked line, a web page, a video */
+  var wide = matchMedia("(min-width: 1240px)"), SHAPES = [0, 2, 3, 4, 5, 6], started = false;   /* stock room, two equal books, the checked line, a web page, a video, a house */
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   function still() { root.classList.remove("s3d"); }
 

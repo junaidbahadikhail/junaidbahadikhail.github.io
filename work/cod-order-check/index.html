@@ -53,7 +53,7 @@
       <div class="actions rise d4" style="margin-top:28px">
         <a class="btn" href="demo/index.html">Open the tool</a>
       </div>
-      <p class="note" style="margin-top:12px">Try to fool it: the first form takes any order you type. Nothing is sent, and nothing you type leaves the page.</p>
+      <p class="note" style="margin-top:12px">Watch orders arrive on a belt and stop at the gate. You can also type your own order and try to fool it. Nothing is sent, and nothing you type leaves the page.</p>
     </header>
 
     <section class="prose" aria-labelledby="h-prob">
@@ -67,8 +67,8 @@
     <section aria-labelledby="h-screen">
       <h2 id="h-screen">Screens</h2>
       <figure class="shot">
-        <img src="img/board.webp" width="1280" height="1132" alt="Order check board: five sample orders with risk scores from 0 to 100, the reasons under each score, and Approve and Reject buttons." loading="lazy" decoding="async">
-        <figcaption><b>Sample orders</b>Five made-up orders. One is approved, one is rejected and three wait for a yes. Taken from the tool on this page on 2026-12-25.</figcaption>
+        <img src="img/board.webp" width="1280" height="1132" alt="Order check: cartons with risk scores wait on a belt behind a closed gate, two approved cartons are in the courier truck and one is rejected. Below, each order has its reasons and buttons." loading="lazy" decoding="async">
+        <figcaption><b>Sample orders</b>Every order is a carton with its score. Six wait for a yes, two are in the truck and one is rejected. Taken from the tool on this page on 2026-12-26.</figcaption>
       </figure>
     </section>
 
@@ -80,7 +80,8 @@
           <li><strong>A next step.</strong> Low risk: send the confirmation. Medium: call first. High: ask for part of the money in advance, or cancel.</li>
           <li><strong>The message.</strong> A confirmation in English and in Urdu, ready to send on WhatsApp. High-risk orders ask for an advance.</li>
           <li><strong>The gate.</strong> Every order starts as waiting. Asking for the courier sheet leaves waiting orders out and writes that in the log.</li>
-          <li><strong>The courier sheet.</strong> A file with the name, phone, address, city and the cash to collect. Paid orders say collect nothing.</li>
+          <li><strong>A door for a real shop.</strong> A small program takes new orders straight from Shopify. It checks the shop's signature on every order, refuses the rest, and never adds the same order twice.</li>
+          <li><strong>The courier sheet.</strong> A file with the name, phone, address, city and the cash to collect. Paid orders say collect nothing. A formula typed as a name stays plain text, so it cannot run in Excel.</li>
         </ul>
         <p>It is the same idea as my <a href="../../ops-system.html">approval gate for AI agents</a>: software prepares, a person decides, and the log keeps both.</p>
       </div>
@@ -91,7 +92,7 @@
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><td class="fig"><span class="f" data-src="Automated tests of the tool, run 2026-12-25">9 of 9</span></td><td class="what">Automated tests passing: scores, messages, the gate and the courier sheet.</td><td class="src">Test run, 2026-12-25</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Automated tests of the tool, run 2026-12-26">16 of 16</span></td><td class="what">Automated tests passing: scores, messages, the gate, the courier sheet and the door for Shopify orders.</td><td class="src">Test run, 2026-12-26</td></tr>
           <tr><td class="fig"><span class="f" data-src="Order check rules: phone number">+40</span></td><td class="what">The phone is not a valid Pakistani mobile number.</td><td class="src">The tool's rules</td></tr>
           <tr><td class="fig"><span class="f" data-src="Order check rules: repeat order">+25</span></td><td class="what">The same phone placed another order within 24 hours.</td><td class="src">The tool's rules</td></tr>
           <tr><td class="fig"><span class="f" data-src="Order check rules: high value">+20</span></td><td class="what">Cash on delivery over Rs 100,000.</td><td class="src">The tool's rules</td></tr>
@@ -115,7 +116,8 @@
       <div class="limits">
         <h3 id="h-lim">Limits</h3>
         <ul>
-          <li>It is not connected to a shop, WhatsApp or a courier. The page runs the same rules on sample orders.</li>
+          <li>The demo runs the same rules on sample orders. The door for Shopify orders is tested with signed samples, not yet with a live shop.</li>
+          <li>It does not send WhatsApp messages or book a courier. A person does both.</li>
           <li>It lowers risk; it cannot prove that an order is real.</li>
           <li>No shop uses it yet, so I have no drop in returns to report.</li>
         </ul>

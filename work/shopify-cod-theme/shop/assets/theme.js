@@ -23,7 +23,8 @@
     var qtyInput = section.querySelector('[data-qty]');
     var addButton = section.querySelector('[data-add]');
     var waLink = section.querySelector('[data-wa-order]');
-    var priceNow = section.querySelector('[data-price] .price__now');
+    var priceBox = section.querySelector('[data-price]');
+    var stockBox = section.querySelector('[data-stock]');
     var title = (section.querySelector('.product__title') || {}).textContent || '';
 
     function currentVariant() {
@@ -38,20 +39,14 @@
       return null;
     }
 
-    var words = document.documentElement.lang === 'ur'
-      ? { out: "ختم ہو گیا", low: "صرف {{ count }} باقی", ok: "اسٹاک میں موجود، 24 گھنٹے میں روانگی" }
-      : { out: 'Sold out', low: 'Only {{ count }} left', ok: 'In stock, ships in 24 hours' };
-    /* the old price, the saving and the stock line belong to one option, so they change with it */
+    /* The price, the old price, the saving and the stock line belong to one option, so they change together. */
     function showOffer(v) {
-      var was = section.querySelector('.price__was'), save = section.querySelector('.price__save'), stock = section.querySelector('[data-stock] > span');
-      var off = (v.compare_at_price || 0) > v.price;
-      if (was) { was.style.display = off ? '' : 'none'; if (off) was.lastChild.textContent = formatMoney(v.compare_at_price); }
-      if (save) { save.style.display = off ? '' : 'none'; if (off) save.textContent = save.textContent.replace(/[\d,]+/, formatMoney(v.compare_at_price - v.price).replace(/^\D+/, '')); }
-      if (stock) {
-        var state = !v.available ? 'out' : v.inventory_quantity <= 5 ? 'low' : 'in';
-        stock.className = 'stock--' + state;
-        stock.textContent = state === 'out' ? words.out : state === 'low' ? words.low.replace('{{ count }}', v.inventory_quantity) : words.ok;
-      }
+      var offer = section.querySelector('template[data-offer="' + v.id + '"]');
+      if (!offer) return;
+      var price = offer.content.querySelector('[data-offer-price]');
+      var stock = offer.content.querySelector('[data-offer-stock]');
+      if (priceBox && price) priceBox.innerHTML = price.innerHTML;
+      if (stockBox && stock) stockBox.innerHTML = stock.innerHTML;
     }
 
     function update() {
@@ -59,7 +54,6 @@
       var qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
       if (v) {
         if (idInput) idInput.value = v.id;
-        if (priceNow) priceNow.textContent = formatMoney(v.price);
         showOffer(v);
         if (addButton) addButton.disabled = !v.available;
       } else if (addButton) {

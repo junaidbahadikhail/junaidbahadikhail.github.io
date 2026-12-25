@@ -1,0 +1,4 @@
+.sample-bar { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: space-between; padding: 9px clamp(1rem, 4vw, 2.5rem); background: #13212e; color: #fff; font: 500 15px/1.4 "Anek Latin", system-ui, sans-serif; }
+.sample-bar a { color: #ffc21a; padding: 2px 0; }
+.sample-bar a:focus-visible { outline: 3px solid #ffc21a; outline-offset: 2px; }
+.dhoop-done:focus { outline: none; }

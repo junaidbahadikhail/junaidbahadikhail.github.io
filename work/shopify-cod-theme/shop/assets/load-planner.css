@@ -1,0 +1,67 @@
+/* Load planner section. Logical properties, so Urdu needs no extra rules. */
+.planner { background: var(--c-brand); color: #fff; padding-block: 48px; }
+.planner__inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 40px; align-items: start; }
+.planner__head { grid-column: 1 / -1; max-width: 44em; }
+.planner__head h2 { margin-bottom: .3em; }
+.planner__head p { margin: 0; color: #dbe5ee; }
+.planner__form { grid-column: 2; grid-row: 2 / span 2; }
+.planner__result { grid-column: 1; }
+.planner__note { grid-column: 1 / -1; }
+.house { width: 100%; border-radius: calc(var(--radius) * 1.5); }
+.planner__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .22); }
+.planner__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, .22); padding-block: 6px; }
+.planner__name span { display: inline-block; color: #b9cbd8; font-size: .92rem; margin-inline-start: 6px; }
+.planner__step { display: inline-flex; align-items: center; direction: ltr; }
+.planner__step button { width: 44px; height: 44px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 50%; background: transparent; color: #fff; font: 600 1.35rem/1 var(--font-body); cursor: pointer; }
+.planner__step button:hover:not([disabled]) { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-brand); }
+.planner__step button[disabled] { opacity: .35; cursor: default; }
+.planner__step output { min-width: 44px; text-align: center; font: 800 1.15rem/1 var(--font-body); font-variant-numeric: tabular-nums; }
+.planner__hours { display: block; margin-top: 18px; font-weight: 600; }
+.planner__hours span { display: flex; justify-content: space-between; gap: 12px; }
+.planner__hours input { width: 100%; height: 44px; margin: 0; accent-color: var(--c-accent); cursor: pointer; }
+.planner__result { background: #fff; color: var(--c-text); border-radius: var(--radius); padding: 18px; min-height: 128px; }
+.planner__result h3 { margin-bottom: .35em; font-size: 1.2rem; }
+.planner__result p { margin: 0 0 12px; }
+.planner__facts { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--c-muted); font-size: .95rem; }
+.planner__items { list-style: none; margin: 0 0 12px; padding: 0; }
+.planner__items li { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding-block: 8px; border-top: 1px solid var(--c-line); }
+.planner__items img { width: 52px; height: 52px; object-fit: contain; background: #f2eee4; border-radius: 8px; padding: 4px; }
+.planner__items a { font-weight: 650; }
+.planner__items small { display: block; color: var(--c-muted); font-size: .9rem; }
+.planner__items b, .planner__total b { unicode-bidi: isolate; white-space: nowrap; }
+.planner__total { display: flex; justify-content: space-between; font-size: 1.15rem; border-top: 2px solid var(--c-brand); padding-top: 10px; }
+.planner__do { display: flex; flex-wrap: wrap; gap: 10px; }
+.planner__do .btn { flex: 1 1 180px; }
+.planner__note { margin: 0; color: #b9cbd8; font-size: .92rem; }
+.planner__error { color: var(--c-sale); font-weight: 650; }
+
+/* the house */
+.house .glow { opacity: 0; transition: opacity .35s ease; }
+.house .bulb { fill: #5d7486; transition: fill .2s ease; }
+.house [data-part] { opacity: .34; transition: opacity .3s ease; }
+.house [data-part='light'], .house [data-part='fan'] { opacity: .5; }
+.house [data-part].is-on { opacity: 1; }
+.house [data-part='light'].is-on .glow { opacity: .62; }
+.house .is-on .bulb { fill: #ffe08a; }
+.house .blades { transform-box: fill-box; transform-origin: center; }
+.house .is-on .blades { animation: planner-turn .42s linear infinite; }
+.house .lamp { fill: #5d7486; } .house .is-on .lamp { fill: #37c776; }
+.house .screen { fill: #16293a; } .house .is-on .screen { fill: #7fb9e0; }
+.house .air, .house .waves, .house .water { opacity: 0; }
+.house .is-on .air, .house .is-on .waves, .house .is-on .water { opacity: 1; }
+.house .is-on .water, .house.is-running .wire { animation: planner-flow 1s linear infinite; }
+.house .wire { opacity: .4; } .house.is-running .wire { opacity: 1; }
+.house .lamp--set { fill: #5d7486; } .house.is-running .lamp--set { fill: #37c776; }
+.house .charge { fill: #37c776; transform-box: fill-box; transform-origin: bottom; transform: scaleY(var(--left, 1)); transition: transform .4s ease, fill .3s ease; }
+.house.is-low .charge { fill: var(--c-accent); }
+.house.is-flat .charge { fill: #e0533f; }
+@keyframes planner-turn { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes planner-flow { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) { .house .blades, .house .water, .house .wire { animation: none !important; } }
+@media (max-width: 900px) {
+  .planner { padding-block: 32px; }
+  .planner__inner { grid-template-columns: 1fr; gap: 18px; }
+  .planner__form, .planner__result { grid-column: 1; grid-row: auto; }
+  .planner__scene { position: sticky; top: 68px; z-index: 2; margin-inline: -16px; background: var(--c-brand); padding: 6px 16px 10px; }
+  .house { max-height: 38vh; }
+}
