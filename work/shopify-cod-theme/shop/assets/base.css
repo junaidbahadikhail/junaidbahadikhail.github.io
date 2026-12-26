@@ -214,8 +214,8 @@ html[lang="ur"] .rates thead th { text-transform: none; letter-spacing: 0; }
   .logo-mark { width: 30px; height: 30px; }
   .header__icon { min-width: 36px; }
   .lang button { padding: 4px 9px; }
-  .header__nav { order: 3; flex-basis: 100%; overflow-x: auto; }
-  .header__nav ul { flex-wrap: nowrap; gap: 18px; padding-bottom: 6px; white-space: nowrap; }
+  .header__nav { order: 3; flex-basis: 100%; }
+  .header__nav ul { justify-content: space-between; gap: 4px 8px; padding-bottom: 6px; white-space: nowrap; font-size: clamp(13px, 3.6vw, 16px); }
   .header__tools { margin-inline-start: auto; }
   .hero { padding-block: 28px 36px; }
   .grid { gap: 10px; }

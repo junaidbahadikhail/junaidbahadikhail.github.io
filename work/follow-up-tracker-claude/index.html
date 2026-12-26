@@ -87,7 +87,13 @@ have an author, a timestamp, and a score and comment count that keep changing af
 publication, which is exactly the shape that makes a snapshot table earn its
 place instead of being asserted.</p>
 
-<div class="plot"><svg class="diagram" viewBox="0 0 800 222" width="100%"
+<ol class="flow-list">
+<li><b>Two sources come in.</b> The outreach ledger, with 40 synthetic sends, and the feed, stored raw before any parsing.</li>
+<li><b>The matching rule joins them.</b> By handle and time window. The earliest qualifying post wins.</li>
+<li><b>Snapshots are added, never changed.</b> Score and comment history.</li>
+<li><b>Three results.</b> 30 linked, 2 flagged because they posted before we asked, and 8 owed a chase after 7 days with nothing.</li>
+</ol>
+<div class="plot has-list"><svg class="diagram" viewBox="0 0 800 222" width="100%"
   role="img" aria-label="Pipeline: sends and the feed are joined by a matching rule, producing linked posts, flagged out-of-order posts, and a chase list">
   <rect class="box" x="6" y="18" width="150" height="52" rx="7"/>
   <text class="t" x="20" y="41">Outreach ledger</text>

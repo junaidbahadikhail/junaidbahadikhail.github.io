@@ -1236,8 +1236,9 @@ h1, .cs-head h1 { line-height: 1.03; }
 @media (min-width: 761px) and (max-width: 999px), (min-width: 1240px) { .five-up { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 16px; } .five-up h3 { font-size: 1rem; } .five-up p { font-size: 14.5px; } }
 @media (hover: hover) { .reel:hover { transform: translateY(-5px); } .reel:hover .go { background: #0E0E0E; color: #fff; } }
 @media (max-width: 760px) {
-  .reels { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 calc(var(--edge, 20px) * -1); padding: 4px var(--edge, 20px) 26px; scroll-padding-left: var(--edge, 20px); }
-  .reels li { flex: 0 0 min(58vw, 250px); scroll-snap-align: start; }
+  .reels, .svc-part > .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }   /* two whole videos in a row, none cut off */
+  .reels h3, .reels h4 { font-size: 1rem; overflow-wrap: anywhere; hyphens: manual; }
+  .reels p, .recent .reels li p { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .reel { transition: none; } .reel:hover { transform: none; } }
 

@@ -1,0 +1,2 @@
+$(function(){$('.slider').slick({autoplay:true,autoplaySpeed:3000,arrows:false,fade:true});$('#year').text(moment().format('YYYY'));setInterval(function(){$('#clock').text(moment().format('dddd, D MMMM YYYY, h:mm:ss a'))},1000);});
+$(window).on('load',function(){$('#preloader').fadeOut(800);function show(){$('.wow').each(function(){if($(this).offset().top<$(window).scrollTop()+$(window).height()-40)$(this).addClass('animated fadeInUp')})}show();$(window).on('scroll',show)});

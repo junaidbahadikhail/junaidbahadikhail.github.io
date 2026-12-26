@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bakery page, slow and fast (Next.js sample) · Quillfield Studio</title>
+<meta name="description" content="Sample project for a made-up bakery in Lahore: the same shop page built twice, once the usual slow way and once fast, with Lighthouse scores measured on both.">
+<link rel="canonical" href="https://junaidbahadikhail.github.io/work/bakery-landing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quillfield Studio">
+<meta property="og:title" content="A bakery page, slow and fast (Next.js sample) · Quillfield Studio">
+<meta property="og:description" content="Sample project for a made-up bakery in Lahore: the same shop page built twice, once the usual slow way and once fast, with Lighthouse scores measured on both.">
+<meta property="og:url" content="https://junaidbahadikhail.github.io/work/bakery-landing/">
+<meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quillfield Studio wordmark in black on white.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211D1A'/%3E%3Crect x='6' y='21' width='20' height='3' fill='%23DB8A34'/%3E%3Crect x='6' y='26' width='20' height='1.5' fill='%23DB8A34'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/pages.css">
+<style>
+/* the comparison stays a table on a phone, so the two columns keep their names */
+.inner .ledger.duo { display: table; width: 100%; } .inner .duo thead { display: table-header-group; } .inner .duo tbody { display: table-row-group; } .inner .duo tr { display: table-row; }
+.inner .duo th, .inner .duo td { display: table-cell; width: auto; } .inner .duo th:nth-child(n+2), .inner .duo td.fig { text-align: right; white-space: nowrap; }
+@media (max-width: 760px) { .inner .duo th, .inner .duo td { padding: 12px 10px; border-bottom: 1px solid var(--rule); } .inner .duo td.fig { font-size: 1.05rem; } }
+</style>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="../../index.html">Quillfield Studio<span>Websites and apps</span></a>
+    <nav aria-label="Main">
+      <span class="links">
+      <a href="../../work.html" aria-current="page">Work</a>
+      </span>
+      <a class="cta" href="../../contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="crumb"><a href="../../index.html">Home</a> / <a href="../../work.html">Work</a> / Bakery page</p>
+
+    <header class="cs-head">
+      <p class="what-it-is rise">Sample project, fictional business</p>
+      <h1 class="rise d1" style="text-wrap:balance">One bakery page, built slow and built fast</h1>
+      <p class="lede rise d2">Chaar Baje means four o’clock. It is a made-up bakery in Lahore where a different tray comes out every hour, so the menu is a clock. I built its page twice with the same words and pictures: once the way many small shop sites are built, and once properly. Then I measured both.</p>
+      <dl class="strip rise d3">
+        <div><dt>Status</dt><dd>Live demo, fictional business</dd></div>
+        <div><dt>Built with</dt><dd>Next.js as static pages, plain CSS, no trackers</dd></div>
+        <div><dt>Runs on</dt><dd>Free hosting, no server</dd></div>
+      </dl>
+      <div class="actions rise d4" style="margin-top:28px">
+        <a class="btn" href="after/">Open the fast page</a>
+        <a class="btn ghost" href="before/">Open the slow page</a>
+      </div>
+      <p class="note" style="margin-top:12px">The slow page downloads 14 MB. On mobile data you may want to skip it.</p>
+    </header>
+
+    <section aria-labelledby="h-shot">
+      <h2 id="h-shot">Screens</h2>
+      <figure class="shot">
+        <img src="img/after.webp" width="1366" height="854" alt="The fast page. A white enamel tray holds twelve bakes, set out like the hours on a clock. The hand points at four: chicken patties, Rs 120. The heading says: a fresh tray every hour." loading="lazy" decoding="async">
+        <figcaption><b>Sample project</b>The fast page. Click an hour and the hand turns to that tray. The page knows the time in Lahore and names the next one. Pictures are my own computer renders. Taken on 2026-12-26.</figcaption>
+      </figure>
+      <figure class="shot" style="margin-top:22px">
+        <img src="img/both.webp" width="1366" height="800" alt="Both pages on a phone, 5 seconds after opening on a slow connection. The slow page still shows a loading sign. The fast page shows the clock and the menu button." loading="lazy" decoding="async">
+        <figcaption><b>Same moment, same connection</b>Left, the slow page. Right, the fast page. Both 5 seconds after opening on a slowed-down phone connection.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="h-test">
+      <h2 id="h-test">Measured on both</h2>
+      <table class="ledger duo">
+        <thead><tr><th scope="col">Lighthouse, phone setting</th><th scope="col">Slow page</th><th scope="col">Fast page</th></tr></thead>
+        <tbody><tr><td class="what">Performance score</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, performance score, slow page, 2026-12-26">56</span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, performance score, fast page, 2026-12-26">97</span></td></tr><tr><td class="what">Accessibility score</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, accessibility score, slow page, 2026-12-26">68</span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, accessibility score, fast page, 2026-12-26">100</span></td></tr><tr><td class="what">Best practices score</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, best practices score, slow page, 2026-12-26">96</span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, best practices score, fast page, 2026-12-26">100</span></td></tr><tr><td class="what">Search basics score</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, search basics score, slow page, 2026-12-26">82</span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, search basics score, fast page, 2026-12-26">100</span></td></tr><tr><td class="what">Main picture on screen, estimated</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, main picture on screen, estimated, slow page, 2026-12-26">55.8 <small>s</small></span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, main picture on screen, estimated, fast page, 2026-12-26">1.6 <small>s</small></span></td></tr><tr><td class="what">Page frozen while loading</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, page frozen while loading, slow page, 2026-12-26">560 <small>ms</small></span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, page frozen while loading, fast page, 2026-12-26">174 <small>ms</small></span></td></tr><tr><td class="what">Downloaded</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, downloaded, slow page, 2026-12-26">14.3 <small>MB</small></span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, downloaded, fast page, 2026-12-26">140 <small>KB</small></span></td></tr><tr><td class="what">Files asked for</td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, files asked for, slow page, 2026-12-26">31</span></td><td class="fig"><span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 5 runs, files asked for, fast page, 2026-12-26">16</span></td></tr></tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Middle of 5 runs each, taken in turn on my own laptop, 2026-12-26. Scores are out of 100. The performance score moves with how busy the laptop is: the slow page ran from 51 to 58, the fast page from 94 to 100. The copy you can open here also asks Google not to list it, because the shop is not real. That alone takes its search score to <span class="f" data-src="Lighthouse 13.9.1, mobile, middle of 1 runs, search basics, public copy, 2026-12-26">66</span>.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="h-slow">
+      <h2 id="h-slow">What made the first one slow</h2>
+      <div class="body">
+        <ul>
+          <li><strong>Pictures at camera size.</strong> Three slides and twelve products, saved as large as a camera makes them and shown in boxes a fifth as wide.</li>
+          <li><strong>Every library in the head.</strong> A slider, animations, icons, dates and a layout kit, all loaded before the first word. The date library is there to print the year.</li>
+          <li><strong>A loading screen.</strong> It hides the page until the last picture has arrived.</li>
+          <li><strong>A 1.5 MB font.</strong> It carries thousands of Korean letters the page never uses.</li>
+          <li><strong>Small things that shut people out.</strong> Pale grey text, pictures without descriptions, zoom switched off, and links that say “Click here”.</li>
+        </ul>
+        <p>None of these is exotic. I chose each one because it is common, and the page looks normal once it has loaded.</p>
+      </div>
+    </section>
+
+    <section class="prose" aria-labelledby="h-built">
+      <h2 id="h-built">What the second one does</h2>
+      <div class="body">
+        <ul>
+          <li><strong>The clock is the menu.</strong> Twelve hours, twelve bakes. It works by touch, mouse and keyboard, and without script each hour is a link to that item.</li>
+          <li><strong>The order writes itself.</strong> Add items and the page makes one WhatsApp message with the prices, the total and the time everything is ready. In this sample nothing is sent.</li>
+          <li><strong>3 KB of script.</strong> Next.js builds the page on my computer. My first version also sent its framework to the phone, about 140 KB, only to turn a clock hand. I took it out.</li>
+          <li><strong>Pictures sized for the screen.</strong> Three sizes of each. The clock comes first. The rest load, and are laid out, as you scroll.</li>
+          <li><strong>Fonts cut to the letters used.</strong> Two files, 26 KB together. The Urdu name and the map are drawings, so they need no font.</li>
+          <li><strong>Shop details for Google.</strong> Address, opening hours, and all twelve items with prices, in the format search engines read.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-check">
+      <h2 id="h-check">Checks</h2>
+      <table class="ledger">
+        <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
+        <tbody><tr><td class="fig"><span class="f" data-src="tests/try.mjs, 2026-12-26">44 of 44</span></td><td class="what">Checks in a browser: the clock at five times of day, the order and its total, seven screen sizes from 375 to 1920 px, keyboard, reduced motion, and no script.</td><td class="src">Test run, 2026-12-26</td></tr></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-role">
+      <div class="role">
+        <h2 id="h-role">My role</h2>
+        <blockquote>A sample I built, not client work.</blockquote>
+        <p>I made both pages, the pictures and the tests. The slow page is slow on purpose, so read the table as what these faults cost, not as a promise for your site.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-lim">
+      <div class="limits">
+        <h3 id="h-lim">Limits</h3>
+        <ul>
+          <li>Chaar Baje is fictional. So are its street, its prices and its phone number.</li>
+          <li>Lighthouse imitates a slow phone. It is not a count of real visitors.</li>
+          <li>A fast page helps people stay. It does not promise a place on Google.</li>
+          <li>Tested on a laptop in Chrome and in WebKit, the engine Safari uses. Not yet on a real phone or in Firefox.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<aside class="next" aria-label="Next step">
+  <div>
+    <h2>Need something like this?</h2>
+    <p>Say what you use today and what goes wrong. The brief opens in your own email, so you read it before you send.</p>
+    <div class="actions">
+      <a class="btn" href="../../contact.html#brief">Write a short brief</a>
+      <a class="btn ghost" href="../../work.html">See all work</a>
+    </div>
+  </div>
+</aside>
+<footer class="foot">
+  <div class="wrap">
+    <span>Quillfield Studio · Websites and apps</span>
+    <span>Sample project, fictional business.</span>
+  </div>
+</footer>
+
+<div class="bar" role="status" aria-label="Figure check for this page">
+  <span><b class="count">0</b> figures<span class="long"> on this page, each with its source</span></span>
+  <span class="track" aria-hidden="true"></span>
+  <span>Unexplained <b class="open">0</b> · <span class="ok">BALANCED</span></span>
+</div>
+<script src="../../assets/ledger.js" defer></script>
+</body>
+</html>

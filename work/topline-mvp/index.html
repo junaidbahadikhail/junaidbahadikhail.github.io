@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Topline Academy: a self-built MVP · Quillfield Studio</title>
-<meta name="description" content="Self-built MVP: Topline Academy, an online classroom for AI and tech students in Pakistan. Live and recorded classes, manual payment approval, role-based dashboards.">
+<meta name="description" content="Self-built MVP: Topline Academy, an online classroom for students in Pakistan. Live and recorded classes, manual payment approval, role-based dashboards.">
 <link rel="canonical" href="https://junaidbahadikhail.github.io/work/topline-mvp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quillfield Studio">
 <meta property="og:title" content="Topline Academy: a self-built MVP · Quillfield Studio">
-<meta property="og:description" content="Self-built MVP: Topline Academy, an online classroom for AI and tech students in Pakistan. Live and recorded classes, manual payment approval, role-based dashboards.">
+<meta property="og:description" content="Self-built MVP: Topline Academy, an online classroom for students in Pakistan. Live and recorded classes, manual payment approval, role-based dashboards.">
 <meta property="og:url" content="https://junaidbahadikhail.github.io/work/topline-mvp/">
 <meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -44,39 +44,43 @@
     <header class="cs-head">
       <p class="what-it-is rise">Self-built MVP, not client work</p>
       <h1 class="rise d1">Topline Academy, an online classroom MVP</h1>
-      <p class="lede rise d2">A web app for running online classes for AI and tech students in Pakistan: schedule live and recorded classes, approve payments by hand, and give students, instructors and admins their own dashboards. It is a first version. I built it as my own product, not for a client.</p>
+      <p class="lede rise d2">A web app for running online classes for students in Pakistan: schedule live and recorded classes, approve payments by hand, and give students, instructors and admins their own dashboards. It is a first version. I built it as my own product, not for a client.</p>
       <dl class="strip rise d3">
-        <div><dt>Status</dt><dd>Live MVP, new design ready</dd></div>
+        <div><dt>Status</dt><dd>Live MVP</dd></div>
         <div><dt>Built with</dt><dd>Next.js, TypeScript, Supabase, LiveKit</dd></div>
-        <div><dt>Live</dt><dd><a href="https://project-kv5ka.vercel.app" rel="noopener">project-kv5ka.vercel.app</a></dd></div>
+        <div><dt>Live</dt><dd><a href="https://topline-academy.vercel.app" rel="noopener">topline-academy.vercel.app</a></dd></div>
       </dl>
       <div class="actions rise d4" style="margin-top:28px">
-        <a class="btn" href="https://project-kv5ka.vercel.app" rel="noopener">Open the live MVP</a>
+        <a class="btn" href="https://topline-academy.vercel.app" rel="noopener">Open the live MVP</a>
       </div>
     </header>
 
     <section class="prose" aria-labelledby="h-prob">
       <h2 id="h-prob">The problem</h2>
       <div class="body">
-        <p>The live page describes the aim this way: a branded online classroom for AI and tech students in Pakistan, where a teacher can build, schedule and manage live classes, with payment verification and recordings in one place, designed for fast, lightweight delivery on Pakistani internet.</p>
+        <p>Run classes from a chat group and the meeting link is in one message, the fee screenshot in another, and nobody has a record of who came. Topline puts the timetable, the fee, the classroom and the attendance in one place.</p>
         <p>The MVP handles payment by having a person approve each one, for JazzCash, EasyPaisa or bank transfer, rather than through a card checkout.</p>
       </div>
     </section>
 
     <section aria-labelledby="h-screen">
       <h2 id="h-screen">Screens</h2>
-      <p class="note">These show the new design, on my computer, with sample classes. The live site still has the earlier version.</p>
+      <p class="note">Taken on my computer. The classes, teachers and student are samples.</p>
       <figure class="shot">
-        <img src="img/home.webp" width="1280" height="900" alt="Topline Academy home page: Live classes, on Pakistan time, a class on air now, and a timetable of the week from today to Friday." loading="lazy" decoding="async">
-        <figcaption><b>New design</b>The home page opens on the week. Times are Pakistan time, whatever the phone is set to. Pictures taken on 2026-12-26.</figcaption>
+        <img src="img/home.webp" width="1280" height="900" alt="Topline Academy home page: Live classes, on Pakistan time, 6:00 am, a date sheet of this week’s classes, and a yellow poster with the subject written large in Urdu." loading="lazy" decoding="async">
+        <figcaption><b>Home</b>The week is set out like an exam date sheet. Point at a class and the poster changes to it. Times are Pakistan time, whatever the phone is set to. Pictures taken on 2026-12-26.</figcaption>
       </figure>
       <figure class="shot" style="margin-top:22px">
-        <img src="img/classes.webp" width="1280" height="900" alt="All classes: a search field, filters for live and recorded, subject buttons, and class cards drawn as exercise books with the subject in Urdu." loading="lazy" decoding="async">
-        <figcaption><b>New design</b>Each class is an exercise book with its subject in Urdu. You can search by class, subject or teacher.</figcaption>
+        <img src="img/classes.webp" width="1280" height="900" alt="A class page: O-Level Mathematics Complete on a teal field, the word for mathematics in large Urdu lettering on guide lines, details, and a box with the fee." loading="lazy" decoding="async">
+        <figcaption><b>A class</b>Each subject is written in Urdu on the guide lines pupils practise on. No stock photos.</figcaption>
       </figure>
       <figure class="shot" style="margin-top:22px">
-        <img src="img/student.webp" width="1280" height="900" alt="Student page: Good morning Ahmed, counts of classes, a bar that says a class is on air now with a Join button, the list of classes and attendance." loading="lazy" decoding="async">
-        <figcaption><b>New design</b>A student’s page, with a made-up student. A class that is on air sits on top with one button.</figcaption>
+        <img src="img/challan.webp" width="1280" height="880" alt="From fee to classroom: a challan in four parts. You pay, you upload the receipt, the office checks it with an Approved stamp, you join." loading="lazy" decoding="async">
+        <figcaption><b>Enrolment</b>Four steps, drawn as a bank fee challan. The student on it is made up.</figcaption>
+      </figure>
+      <figure class="shot" style="margin-top:22px">
+        <img src="img/student.webp" width="1280" height="900" alt="Student page: Good morning Ahmed, a sentence with the number of classes, a yellow bar that says a class is on air now with a Join button, the list of classes and attendance." loading="lazy" decoding="async">
+        <figcaption><b>Student</b>A made-up student. A class that is on air sits on top with one button.</figcaption>
       </figure>
     </section>
 
@@ -90,11 +94,11 @@
           <li><strong>A role-based dashboard</strong> for students, instructors and admins.</li>
           <li><strong>Attendance tracking</strong> and a schedule shown in Pakistan time (PKT).</li>
         </ul>
-        <p>The new design adds:</p>
+        <p>The design, redrawn in December 2026, adds:</p>
         <ul>
-          <li><strong>A week you can read at a glance.</strong> Seven days on a laptop, one day at a time on a phone.</li>
-          <li><strong>A fee slip in three steps.</strong> Pick how to pay, send the proof, wait for a person to approve it.</li>
-          <li><strong>Less to download.</strong> The video code loads only when a student joins a class, so the student page loads 101 KB of code instead of 264 KB.</li>
+          <li><strong>A week you can read at a glance.</strong> Seven days in one list, with a line that marks the time now.</li>
+          <li><strong>The fee as a bank challan.</strong> Its four copies are the four steps: you pay, you upload the receipt, the office checks it, you join.</li>
+          <li><strong>Less to download.</strong> The video code loads only when a student joins a class, so the student page loads 100 KB of code instead of 264 KB.</li>
         </ul>
         <p>Next.js and TypeScript, hosted on Vercel. Supabase holds the data and LiveKit carries the video.</p>
       </div>
@@ -105,10 +109,10 @@
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><td class="fig"><span class="f" data-src="Live page, home, MVP features card, loaded 2026-11-28">4</span></td><td class="what">Features listed on the home page. Scheduling, manual payment approval, role dashboards, attendance.</td><td class="src">Live page, home</td></tr>
-          <tr><td class="fig"><span class="f" data-src="Live page, home, MVP features card: students, instructors and admins">3</span></td><td class="what">Roles with their own dashboard: student, instructor, admin.</td><td class="src">Live page, home</td></tr>
-          <tr><td class="fig"><span class="f" data-src="Live page, home, MVP features card: JazzCash, EasyPaisa, bank transfer">3</span></td><td class="what">Manual payment routes: JazzCash, EasyPaisa, bank transfer.</td><td class="src">Live page, home</td></tr>
-          <tr><td class="fig"><span class="f" data-src="Automated tests of the app, run 2026-12-26: 66 unit tests and 12 browser tests">78 of 78</span></td><td class="what">Automated tests passing: 66 on the code and 12 in a browser, at laptop and phone size.</td><td class="src">Test run, 2026-12-26</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Live page, home, section From fee to classroom, 2026-12-26">4</span></td><td class="what">Steps from the fee to the classroom: pay, upload the receipt, the office checks it, join.</td><td class="src">Live page, home</td></tr>
+          <tr><td class="fig"><span class="f" data-src="The app’s code, dashboards for student, instructor and admin, 2026-12-26">3</span></td><td class="what">Roles with their own dashboard: student, instructor, admin.</td><td class="src">The app’s code</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Live page, home, first paragraph: EasyPaisa, JazzCash or bank transfer, 2026-12-26">3</span></td><td class="what">Manual payment routes: JazzCash, EasyPaisa, bank transfer.</td><td class="src">Live page, home</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Automated tests of the app, run 2026-12-26: 66 unit tests and 15 browser tests">81 of 81</span></td><td class="what">Automated tests passing: 66 on the code and 15 in a browser, at laptop and phone size.</td><td class="src">Test run, 2026-12-26</td></tr>
         </tbody>
       </table>
       <p class="note">There are no user, revenue or class counts here because I have none to report.</p>
@@ -128,8 +132,8 @@
         <ul>
           <li>This is an MVP, a first version, and it is my own project. It is not client work.</li>
           <li>I have no figures for students, classes or payments, so none are shown.</li>
-          <li>The new design is not on the live site yet. The classes, teachers and fees in the pictures are samples.</li>
-          <li>Streaming and recordings are described on the live page as goals of the product. I have not tested video delivery on slow connections.</li>
+          <li>The live site shows sample classes until a teacher adds a real one. Its payment numbers are dummies, and the page asks people not to send money.</li>
+          <li>I have not tested video delivery on slow connections.</li>
         </ul>
       </div>
     </section>

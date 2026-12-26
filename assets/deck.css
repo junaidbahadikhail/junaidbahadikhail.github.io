@@ -147,3 +147,19 @@
 .recent .reels { --edge: var(--side); }
 @media (min-width: 761px) { .recent .reels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .recent .reels { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; } }
+
+/* ---------- phones: nothing is cut off at the edge. One whole carton at a time, and its side (9 px) stays inside the margin ---------- */
+/* phone held sideways, small tablet: two whole cartons, nothing sliced at the edge */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .deck:not(.d3) { --card: calc((100vw - 3 * var(--side) - 23px) / 2); }
+  .deck:not(.d3) ul { gap: calc(var(--side) + 14px); }
+}
+@media (max-width: 760px) {
+  .deck { --card: calc(100vw - 2 * var(--side) - 9px); }
+  .deck ul { gap: calc(var(--side) + 14px); scrollbar-width: none; }
+  .deck ul::-webkit-scrollbar { display: none; }
+  .deck li { scroll-snap-stop: always; }
+  .deck li:last-child { margin-right: 9px; }
+  .recent .lead-one .sheet { margin-right: 9px; }
+  .small-ones .sheet { margin-right: 5px; }
+}
