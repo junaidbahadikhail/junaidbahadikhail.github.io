@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dental office website with online booking (WordPress sample) · Quillfield Studio</title>
-<meta name="description" content="Sample project for a fictional dental office in Ohio: press the tooth that hurts, see its number and book the next open time. Five WordPress pages, no double bookings. Runs live in your browser.">
+<meta name="description" content="Sample project for a fictional dental office in Ohio: press every tooth that hurts on a 3D mouth, see the numbers and book the next open time. Five WordPress pages, no double bookings. Runs live in your browser.">
 <link rel="canonical" href="https://junaidbahadikhail.github.io/work/neem-leaf-dental/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quillfield Studio">
 <meta property="og:title" content="Dental office website with online booking (WordPress sample) · Quillfield Studio">
-<meta property="og:description" content="Sample project for a fictional dental office in Ohio: press the tooth that hurts and book the next open time. Runs live in your browser.">
+<meta property="og:description" content="Sample project for a fictional dental office in Ohio: press every tooth that hurts on a 3D mouth and book the next open time. Runs live in your browser.">
 <meta property="og:url" content="https://junaidbahadikhail.github.io/work/neem-leaf-dental/">
 <meta property="og:image" content="https://junaidbahadikhail.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -44,10 +44,10 @@
     <header class="cs-head">
       <p class="what-it-is rise">Sample project, fictional business</p>
       <h1 class="rise d1" style="text-wrap:balance">Dental office website with online booking</h1>
-      <p class="lede rise d2">A WordPress site for Harlow Falls Dental, a made-up office in a made-up Ohio town. Patients press the tooth that hurts on a drawing of the mouth, see its number, and book an open time. The front desk sees each booking in its WordPress dashboard. A time that is already taken cannot be booked twice. No client asked for this; I built it to show what a small American practice gets.</p>
+      <p class="lede rise d2">A WordPress site for Harlow Falls Dental, a made-up office in a made-up Ohio town. Patients press every tooth that hurts on a 3D model of a mouth, see the numbers, and book an open time. The front desk sees each booking in its WordPress dashboard. A time that is already taken cannot be booked twice. No client asked for this; I built it to show what a small American practice gets.</p>
       <dl class="strip rise d3">
         <div><dt>Status</dt><dd>Live demo, fictional business</dd></div>
-        <div><dt>Built on</dt><dd>WordPress and one small custom plugin that also draws the pages</dd></div>
+        <div><dt>Built on</dt><dd>WordPress, one small custom plugin that also draws the pages, and three.js for the 3D mouth</dd></div>
         <div><dt>Runs in</dt><dd>Your browser, through WordPress Playground</dd></div>
       </dl>
       <div class="actions rise d4" style="margin-top:28px">
@@ -67,16 +67,16 @@
     <section aria-labelledby="h-screen">
       <h2 id="h-screen">Screens</h2>
       <figure class="shot">
-        <img src="img/home.webp" width="1190" height="742" alt="Harlow Falls Dental home page on bright blue: the question Where does it hurt? beside a drawing of a mouth with 32 numbered teeth. Tooth 14 is red, and the middle reads Tooth 14, upper left first molar, next opening Monday, December 28, 8:00 AM, with a Book it button." loading="lazy" decoding="async">
-        <figcaption><b>Sample project</b>Home page of the demo after pressing tooth 14, taken on 2026-12-27. The numbers are the 1 to 32 that American dentists use.</figcaption>
+        <img src="img/home.webp" width="1190" height="742" alt="Harlow Falls Dental home page on bright blue: the question Where does it hurt? beside a 3D model of an open mouth with 32 numbered teeth. Three teeth are red, and the middle reads Teeth 14, 15 and 30, next opening Monday, December 28, 8:00 AM, with a Book it button." loading="lazy" decoding="async">
+        <figcaption><b>Sample project</b>Home page of the demo after pressing three teeth, taken on 2026-12-27. The numbers are the 1 to 32 that American dentists use.</figcaption>
       </figure>
       <figure class="shot" style="margin-top:22px">
-        <img src="img/booking.webp" width="1190" height="686" alt="Booking page: Exam and X-rays, Wednesday, December 30, with 1:00 PM circled in red and 10:00 AM crossed out as taken. On the right, the mouth drawing with tooth 14 in red." loading="lazy" decoding="async">
+        <img src="img/booking.webp" width="1190" height="686" alt="Booking page: Exam and X-rays, Wednesday, December 30, with 1:00 PM circled in red and 10:00 AM crossed out as taken. On the right, the 3D mouth with teeth 14, 15 and 30 in red." loading="lazy" decoding="async">
         <figcaption><b>Patient</b>The booking page. Only open days are listed, and a taken time is crossed out.</figcaption>
       </figure>
       <figure class="shot" style="margin-top:22px">
-        <img src="img/dashboard.webp" width="1190" height="686" alt="The Bookings list in the WordPress dashboard: day and time, service, tooth, patient, phone and insurance for sample visits, with the next visit first." loading="lazy" decoding="async">
-        <figcaption><b>Front desk</b>The same booking in the office’s list, with the tooth and the insurance plan. All names and numbers are made up.</figcaption>
+        <img src="img/dashboard.webp" width="1190" height="742" alt="The Bookings list in the WordPress dashboard: day and time, service, teeth, patient, phone and insurance for sample visits, with the next visit first." loading="lazy" decoding="async">
+        <figcaption><b>Front desk</b>The same booking in the office’s list, with the three teeth and the insurance plan. All names and numbers are made up.</figcaption>
       </figure>
     </section>
 
@@ -84,29 +84,30 @@
       <h2 id="h-built">What was built</h2>
       <div class="body">
         <ul>
-          <li><strong>The mouth.</strong> 32 teeth to press, numbered the way American dentists number them. The home page hands the tooth and the next open time to the booking form, so the patient does not choose them again.</li>
+          <li><strong>The mouth.</strong> 32 teeth to press, one or several, numbered the way American dentists number them. The home page hands the teeth and the next open time to the booking form, so the patient does not choose them again.</li>
+          <li><strong>The 3D model.</strong> The mouth closes and opens once when the page loads. A pressed tooth rises, turns red and throbs three times, then rests. It is drawn with three.js. If the browser cannot show 3D, a flat drawing takes its place and booking works the same. If the visitor’s device asks for less motion, nothing moves.</li>
           <li><strong>Five pages.</strong> Home, Services and prices, Book a visit, About and Contact. The office edits the page text in the normal WordPress editor.</li>
           <li><strong>Booking.</strong> Three services, Monday to Friday, one visit an hour, closed for lunch. Weekends, January 1, July 4 and December 25 are never offered. The form refuses a past date, a closed day, a missing name or phone, and a time someone has already booked. If two people press the button for the same time together, one gets it and the other is asked to pick again, with their name and number still in the form.</li>
-          <li><strong>The front desk’s list.</strong> Each booking is saved privately and shown in the dashboard with the day, service, tooth, name, phone number and insurance plan. Move a booking to the trash and its time is free again.</li>
+          <li><strong>The front desk’s list.</strong> Each booking is saved privately and shown in the dashboard with the day, service, teeth, name, phone number and insurance plan. Move a booking to the trash and its time is free again.</li>
           <li><strong>Message form.</strong> Messages are saved in the dashboard too, so nothing depends on an email arriving.</li>
           <li><strong>Call link.</strong> The phone number is at the top of every page, and a tap on a phone starts the call. The number in the demo is made up.</li>
           <li><strong>Search basics.</strong> A description for each page, one main heading per page, and structured data that tells search engines this is a dentist.</li>
-          <li><strong>Easy to tap.</strong> Buttons, form fields and times are at least 44 pixels tall. The teeth in the drawing are smaller than that on a phone.</li>
+          <li><strong>Easy to tap.</strong> Buttons, form fields and times are at least 44 pixels tall. The teeth are smaller than that on a phone.</li>
         </ul>
-        <p>The page design, booking and message features are one small custom plugin (GPL licence), instead of third-party plugins. That keeps the site light and means there is no plugin licence to renew.</p>
+        <p>The page design, booking and message features are one small custom plugin (GPL licence), instead of third-party plugins, so there is no plugin licence to renew. The 3D part is one extra file of about 550 KB, loaded only on the two pages that show the mouth.</p>
       </div>
     </section>
 
     <section aria-labelledby="h-test">
       <h2 id="h-test">Checks</h2>
       <figure class="shot">
-        <img src="img/selftest.webp" width="1280" height="597" alt="A test page inside a copy of the demo: 23 of 23 passed, with a line marked PASS for each check, from free slot accepted to trashed booking frees the time." loading="lazy" decoding="async">
+        <img src="img/selftest.webp" width="1280" height="597" alt="A test page inside a copy of the demo: 25 of 25 passed, with a line marked PASS for each check, from free slot accepted to trashed booking frees the time." loading="lazy" decoding="async">
         <figcaption><b>Test copy</b>A separate test copy of the site runs these checks against the booking code. The public demo does not include the test page.</figcaption>
       </figure>
       <table class="ledger">
         <thead><tr><th scope="col">Figure</th><th scope="col">What it is</th><th scope="col">Source</th></tr></thead>
         <tbody>
-          <tr><td class="fig"><span class="f" data-src="Self-test page in a test copy of the demo, run 2026-12-27">23 of 23</span></td><td class="what">Checks shown above, all passing.</td><td class="src">Test copy, 2026-12-27</td></tr>
+          <tr><td class="fig"><span class="f" data-src="Self-test page in a test copy of the demo, run 2026-12-27">25 of 25</span></td><td class="what">Checks shown above, all passing.</td><td class="src">Test copy, 2026-12-27</td></tr>
           <tr><td class="fig"><span class="f" data-src="Demo site: Home, Services and prices, Book a visit, About, Contact">5 <small>pages</small></span></td><td class="what">Pages in the site.</td><td class="src">Live demo</td></tr>
           <tr><td class="fig"><span class="f" data-src="Booking form: hourly times from 8:00 AM to 4:00 PM, none at noon">8 <small>visits</small></span></td><td class="what">Times offered on each open day, one an hour.</td><td class="src">Live demo, booking form</td></tr>
         </tbody>
