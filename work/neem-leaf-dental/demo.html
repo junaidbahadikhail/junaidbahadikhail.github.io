@@ -13,7 +13,7 @@
 <script>
 // ?go opens the demo at once.
 fetch("blueprint.json").then(function (r) { return r.json(); }).then(function (b) {
-  var url = "https://playground.wordpress.net/#" + encodeURIComponent(JSON.stringify(b));
+  var url = "https://playground.wordpress.net/?mode=seamless#" + encodeURIComponent(JSON.stringify(b));
   document.getElementById("go").href = url;
   if (location.search === "?go") { location.href = url; }
 });
